@@ -1,0 +1,13 @@
+# Hệ điều hành & Editor
+.DS_Store
+Thumbs.db
+*~
+.#*
+.vscode/
+.idea/
+
+# File tạm của Office (Word, Excel, PowerPoint)
+~$*.doc*
+~$*.xls*
+~$*.ppt*
+.~lock.*
