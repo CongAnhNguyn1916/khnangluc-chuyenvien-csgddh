@@ -1,0 +1,80 @@
+6. MIỄN 6: TRÍ TUỆ NHÂN TẠO (AI)
+Miền năng lực này đề cập đến việc giáo viên ứng dụng, tích hợp AI một
+.._ cách có hiệu quả và có đạo đức vào công việc giảng dạy, hô trợ học tập và phát triên chuyên môn, bao gôm: :
+6.1. Tư duy lấy con người làm trung tâm: Giáo viên xác định các giá trị và thái độ đôi với sự tương tác giữa con người và AI; ứng dụng AI đề hỗ trợ, tăng cường khả năng dạy học nhưng vân đảm bảo vai trò trung tâm của con người.
+6.2. Đạo đức AI: Giáo viên thể hiện sự hiểu biết và tuân thủ các nguyên tắc đạo đức khi sử dụng AI như tính minh bạch, công băng, tôn trọng quyên riêng tư, giải thích rõ ràng cho người học vê cách sử dụng AI.
+6.3. Sư phạm AI: Giáo viên có khả năng tích hợp AI vào phương pháp sư phạm một cách có chủ đích và hiệu quả đê hô trợ việc thiêt kê dạy học, hỗ trợ học tập. kiêm tra đánh giá và giao tiêp xã hội.
+6.4. AI cho phát triển chuyên môn: Giáo viên có khả năng ứng dụng AI để tự động hóa công việc, cập nhật tài liệu và xu hướng giáo dục, nâng cao năng lực chuyên môn và thúc đây học tập suôt đời.
+Có hiểu biết về các công cụ AI tạo sinh cơ bản và tiềm năng ứng dụng của chúng trong giáo dục mầm non
+Sử dụng được các công cụ AI đơn giản để hỗ trợ hoạt động chăm sóc, nuôi dưỡng và giáo dục
+Hướng dẫn được trẻ (mẫu giáo 5-6 tuổi) tương tác với các ứng dụng AI an toàn, phù hợp
+Khai thác hiệu quả các công cụ AI chuyên biệt cho giáo dục để tạo học liệu tương tác đa dạng, cá nhân hóa hoạt động học tập của trẻ
+Thực hiện được các hoạt động phòng chống rủi ro, đảm bảo sử dụng AI có đạo đức, trách nhiệm
+Triển khai đổi mới phương pháp dạy học, hoạt động giáo dục có tích hợp sâu AI đáp ứng cá nhân hóa và dạy học thích ứng
+Hướng dẫn được đồng nghiệp lựa chọn và để xuất sử dụng các công cụ AI phù hợp
+Nhận diện được khả năng thu thập dữ liệu và thông tin cá nhân khi sử dụng công cụ AI, những tiềm ấn rủi ro khi sử dụng AI không đúng cách
+Thể hiện sự cần trọng và có trách nhiệm đối với quyền riêng tư của trẻ và gia đình, có trách nhiệm khi giới thiệu công cụ AI
+Theo dõi, giám sát trẻ khi tương tác với công nghệ AI trong hoạt động chăm sóc, giáo dục
+Lựa chọn, đánh giá được các ứng dụng AI dựa trên tiêu chí về đạo đức, chính sách bảo mật, sự công bằng trong tiếp cận và tác động đến sự phát triển của trẻ
+Thiết kế và tích hợp hoạt động hướng dẫn trẻ nguyên tắc sử dụng AI an toàn và có đạo đức trong hoạt động học tập, vui chơi
+Chủ động cập nhật, hướng dẫn và chia sẻ với đồng nghiệp các vấn đề về đạo đức sử dụng AI
+Tham gia xây dựng chính sách, hướng dẫn về sử dụng AI có đạo đức trong nhà trường
+Nhận biết được tầm quan trọng của việc tương tác 3 chiều giữa giáo viên
+công cụ AI trong môi trường dạy học số, giáo dục số
+Nhận diện được các vấn đề có thê được giải quyết bằng công nghệ số và AI trong giáo dục mầm non
+Nhận biết được những giới hạn của AI trong giáo dục mầm non
+Sử dụng được các công cụ AI hỗ trợ các hoạt động giao tiếp, vui chơi, hoạt động nhận thức của trẻ
+Khai thác được các ứng dụng AI trong thử nghiệm, đổi mới tổ chức hoạt động trong môi trường số, kết nỗi số.
+Xây dựng, quản lí được nhóm, cộng đồng học tập trực tuyến cho giáo viên và cha mẹ trẻ thúc đây quá trình tương tác và chia sẻ
+Khai thác được các công cụ AI để cải thiện chất lượng dạy học, giáo dục trẻ trong môi trường số
+Hướng dẫn được đồng nghiệp tô chức hoạt động hợp tác trên các nền táng tương tác cho toàn trường hoặc cụm trường
+Biết cách tìm kiếm, khai thác khóa học trực tuyến về AI phục vụ phát triển chuyên môn
+Sẵn sàng thử nghiệm các công cụ, ứng dụng AI để hỗ trợ chuyên môn
+Vận dụng được tư duy phản biện và sáng tạo để xác định các vấn đẻ phức tạp trong dạy học và đề xuất giải pháp công nghệ số, AI phù hợp
+Ứng dụng được các công cụ AI đê cá nhân hóa hoạt động phát triển chuyên môn phù hợp với yêu cầu của ngành và nhu cầu bản thân
+Thường xuyên cập nhật xu hướng công nghệ AI và ứng dụng phù hợp trong chuyên môn
+Hướng dẫn được đồng nghiệp, đề xuất các sáng kiến đổi mới, áp dụng công nghệ số và AI để giải quyết các vấn đề mang tính hệ thống trong giáo dục mằm non
+Phân tích, đánh giá được các tác động của công cụ AI, bao gồm cả rủi ro và lợi ích, để đảm bảo sự phát triển của trẻ
+Nhận diện được cách vận hành của AI và các công nghệ có tích hợp AI
+Thiết kế được các hoạt động dạy học tích hợp AI một cách sáng tạo và có trách nhiệm
+Triển khai đổi mới phương pháp dạy học mới có tích hợp sâu AI đáp ứng cá nhân hóa và dav
+Nhận diện được các khả năng tích hợp sử dụng AI "trong hỗ trợ hoạt động dạy học
+Sử dụng được các công cụ AI đơn giản (chủ yếu là AI tạo sinh) để hỗ trợ dạy học và kiểm tra đánh giá
+Khai thác hiệu quả các công cụ AI chuyên biệt cho giáo dục để tạo học liệu số tương tác đa dạng, cá nhân hóa một phần nội dung/bài tập, hỗ trợ chấm điểm tự động
+Hướng dẫn được người học sử dụng AI có trách nhiệm, nhận biết ưu/nhược điểm và các rủi ro liên quan khi sử dụng AI
+Thực hiện được các biện pháp cần thiết phòng ngừa rủi ro và về các vấn đề đạo đức cơ bản khi sử dung AI
+học thích ứng
+Hướng dẫn, lựa chọn và đê xuât sử dụng các công cụ AI phù hợp cho đồng nghiệp
+Nhận diện được khả năng thu thập dữ liệu và thông tin cá nhân khi sử dụng công cụ AI, những tiềm ẩn rủi ro khi sử dụng AI không đúng cách
+Thể hiện sự cần trọng và có trách nhiệm đổi với quyển riêng tư của người học, có trách nhiệm khi sử dụng công cụ AI trong dạy học, kiểm tra
+Lựa chọn, đánh giá được các ứng dụng AI dựa trên tiêu chí về đạo đức, chính sách bảo mật, sự công bằng trong tiếp cận và tác động khác trong dạy học, kiểm tra đánh giá
+Thiết kế và tích hợp hoạt động hướng dẫn người học sử dụng AI an toàn và có đạo đức trong hoạt động học tập
+Đánh giá được ưu/nhược điểm và các vẫn đề đạo đức của công cụ AI trong giáo dục, cập nhật, hướng dẫn và chia sẻ với đồng nghiệp các vấn để về đạo đức sử dụng AI
+Tham gia xây dựng chính sách, hướng dẫn về sử dụng AI có đao đức
+Thiết kế các hoạt động giáo dục tích hợp AI, cân bằng giữa tương tác công nghệ và tương tác xã hội, phát triển tư duy phản biên
+trong nhà trường
+Nhận diện được khả năng tích hợp AI theo hướng cá nhân hóa và lấy người học làm trung tâm
+Có hiểu biết về lợi ích sư phạm của công cụ AI để hỗ trợ dạy học
+Ứng dụng được công cụ AI linh hoạt trong các bước dạy học đảm bảo nguyên tắc lấy người học làm trung tâm, giáo dục hòa nhập
+Lựa chọn và ứng dụng được các hệ thống, công cụ AI phù hợp, giảm thiểu rủi ro trong thiết kế dạy học, kiểm tra đánh giá
+Tổ chức và quản lý được hoạt động tương tác 3 chiều giữa giáo viên, người học với các công cu AI trong day hoc
+Xây dựng được nguyên tắc sư phạm sử dụng AI trong hoạt động dạy học
+Hướng dẫn được đồng nghiệp thiết kế và sử dụng AI theo tiếp cận đồng sáng tạo, lấy con người làm trung tâm trong các hoạt động sư phạm
+Nhận diện được sự cân bằng giữa vai trò của người giáo viên và nhiệm vụ phát triên năng lực số, năng lực AI trong dạy học
+Sử dụng được công cụ AI phù hợp đê lập kê hoạch, theo dõi và phân tích quá trình phát triên chuyên môn của bản thân
+Sử dụng được các công cụ AI đơn giản (chủ yếu là AI tạo sinh) để hỗ trợ học tập suốt đời và phát triển chuyên môn nghiệp vụ bản thân
+Đề xuất được các hướng sử dụng hiệu quả các nên tảng AI để tìm kiếm tài nguyên, tham gia cộng đồng thực hành hỗ trợ phát triển bản thân
+Đánh giá được các rủi ro đạo đức từ các nền tảng AI và triển khai các biện pháp phòng ngừa giảm thiểu tác đông tiêu cực
+Hướng dẫn đôi mới sáng tạo cho đồng nghiệp dựa trên các nẻn tảng AI phù hợp và tiếp cận sư phạm số
+Xây dựng hoặc sử dụng được các bộ công cụ AI tạo sinh hỗ trợ phát triển chuyên môn của đồng nghiệp
+Xây dựng được kế hoạch, tổ ch” ^ các Lháa hải dhưỡng
+Tô chức đánh giá, lựa chọn PhÒỒr(vC© các cÃng CIt †rí trrê nhân
+Xây dựng chiên lược mhát triềên rhôi frirYXnở làm
+hướng dẫn khai thác các công cụ trí tuệ nhân tạo hỗ trợ công "tác quản lý, giảng dạy và học tập trong nhà trường.
+Lựa chọn và triển khai được một số công cụ trí tuệ nhân tạo phù hợp với nhu cầu cơ bản của giáo viên, người học nhằm cải tiến phương pháp xây dựng kế hoạch, triển khai các hoạt động đạy và học trong nhà trường.
+Tuân thủ nguyên tắc sử dụng trí tuệ nhân tạo an toàn, đảm bảo bảo mật và quyên riêng tư.
+tạo chuyên biệt cho giáo dục để hỗ trợ thiết kế học liệu số, phân tích dữ liệu kết quả kiểm tra đánh giá của người học, hỗ trợ các hoạt động giảng dạy và học tập một cách tối ưu.
+Theo dõi, đánh giá và cải tiễn hoạt động giáo dục trong nhà trường dựa trên dữ liệu và phân hồi nhờ có ứng dụng trí tuệ nhân tạo.
+việc và học tập có ứng dụng trí tuệ nhân tạo (AI tạo sinh và trợ lý ảo).
+Dẫn dắt việc phát triển các giải pháp ứng dụng trí tuệ nhân tạo sáng tạo đề nâng cao hiệu quả quản lý và cải thiện chất lượng giáo dục.
+Thúc đây được văn hóa đổi mới, hợp tác và phát triển bền vững thông qua AI.

@@ -1,0 +1,25 @@
+Variable,Description,Values,Measure_Type
+Respondent_ID,Unique Respondent Identifier,String,Nominal
+Gender,Gender of Participant,Male/Female,Nominal
+Institution,University Affiliation,String,Nominal
+Year_Study,Year of Study,1-4,Ordinal
+AIL1,Item: AIL1,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+AIL2,Item: AIL2,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+AIL3,Item: AIL3,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+AIL4,Item: AIL4,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+AIL5,Item: AIL5,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+COM1,Item: COM1,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+COM2,Item: COM2,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+COM3,Item: COM3,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+COM4,Item: COM4,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+COM5,Item: COM5,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+ETH1,Item: ETH1,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+ETH2,Item: ETH2,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+ETH3,Item: ETH3,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+ETH4,Item: ETH4,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+ETH5,Item: ETH5,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+IDL1,Item: IDL1,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+IDL2,Item: IDL2,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+IDL3,Item: IDL3,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+IDL4,Item: IDL4,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal
+IDL5,Item: IDL5,"1=Strongly Disagree, 2=Disagree, 3=Agree, 4=Strongly Agree",Ordinal

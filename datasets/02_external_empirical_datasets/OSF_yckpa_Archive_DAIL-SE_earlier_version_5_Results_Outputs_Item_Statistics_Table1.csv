@@ -1,0 +1,21 @@
+"item","xsi.item","B.Cat1.Dim1","B.Cat2.Dim1","B.Cat3.Dim1"
+"IDL4: App Privacy",1.50,1.23,0.72,-
+"AIL3: AI Hallucination",0.45,1.04,1.00,-
+"COM1: Online Group",-2.44,0.96,1.02,-
+"AIL4: AI Tools",-2.45,0.71,0.79,-
+"ETH2: Disclosure",-2.45,0.85,1.04,-
+"ETH4: Copyright",-2.45,0.86,0.73,-
+"AIL5: Dependence",-2.45,0.74,1.16,-
+"COM5: Netiquette",-2.48,1.08,0.94,-
+"COM2: Sharing",-2.50,1.24,0.77,-
+"IDL1: Academic Ref",-2.52,1.07,1.29,-
+"AIL2: Prompt Eng",-2.56,0.93,1.37,-
+"ETH5: Cyberbullying",-2.56,0.79,1.04,-
+"ETH1: Plagiarism",-2.59,0.92,0.76,-
+"IDL3: Cloud Backup",-2.61,1.10,1.01,-
+"AIL1: AI for Lesson",-2.61,0.93,0.88,-
+"COM4: Collaboration",-2.62,0.93,0.88,-
+"IDL5: Credibility",-2.65,0.96,0.89,-
+"ETH3: Password",-2.67,1.05,0.61,-
+"COM3: Politeness",-2.70,1.12,1.08,-
+"IDL2: Hoax Check",-3.00,0.98,0.95,-

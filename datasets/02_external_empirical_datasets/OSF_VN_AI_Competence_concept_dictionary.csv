@@ -1,0 +1,28 @@
+﻿concept,english_regex,vietnamese_equivalents
+Human-centredness,human[- ]?\s?cent(e)?red,lấy con người làm trung tâm; vai trò trung tâm của con người
+Human agency/autonomy,\bagency\b|\bautonomy\b|self-determination|human determination,quyền tự quyết; tự chủ của con người; quyền tự chủ của con người; quyền kiểm soát của con người
+Human rights,human rights,quyền con người
+Teachers' rights & working conditions,teachers[’'] rights|rights of teachers|working conditions|obligations,quyền của giáo viên; quyền lợi của giáo viên; điều kiện làm việc; quyền và nghĩa vụ
+Privacy & data protection,privacy|data protection|personal data|data ownership|consent,quyền riêng tư; bảo vệ dữ liệu; dữ liệu cá nhân; thông tin cá nhân
+Ethics,ethic,đạo đức
+Inclusion & equity,inclusi|equit|disabilit|marginali|special needs,hòa nhập; công bằng; khuyết tật; nhu cầu đặc biệt
+Linguistic & cultural diversity,cultur(al|es)? (and linguistic )?(diversity|relevan|context)|linguistic|local (language|culture)|\blanguages?\b(?! models?),đa dạng văn hóa; bản sắc; văn hóa và cảm xúc; đa dạng ngôn ngữ; tiếng dân tộc; ngôn ngữ địa phương; tiếng việt
+Environmental sustainability,environmental(ly)?|climate|ecolog|planet,khí hậu; tác động môi trường; môi trường tự nhiên; sinh thái
+Critical stance,critical,phản biện; phê phán
+Bias & discrimination,\bbias|discriminat,thiên kiến; thiên lệch; thiên vị; phân biệt đối xử
+Transparency & explainability,transparen|explainab,minh bạch; giải thích
+Responsibility & accountability,accountab|responsib,trách nhiệm
+Safety & security,\bsafe|secur,an toàn; bảo mật; an ninh
+Risk,\brisk,rủi ro
+Regulation & compliance,regulat|complian|\blaws?\b|legal,quy định; pháp luật; tuân thủ
+Effectiveness & efficiency,effective|efficien,hiệu quả
+Personalisation & adaptivity,personali|adaptiv,cá nhân hóa; thích ứng
+Innovation & creativity,innovat|creativ,đổi mới; sáng tạo
+Co-creation & collaboration,co-?\s?creat|collaborat,đồng sáng tạo; hợp tác; cộng tác
+Professional & lifelong learning,lifelong|professional development|professional learning,suốt đời; phát triển chuyên môn; bồi dưỡng
+How AI works (foundations),algorithm|how ai (systems )?(work|are developed)|training data|trained|data and algorithms,cách vận hành; thuật toán; nguyên lý hoạt động; dữ liệu huấn luyện
+Generative AI,generative ai,ai tạo sinh; trí tuệ nhân tạo tạo sinh
+Open-source tools,open[- ]?source,mã nguồn mở
+Limits/refusal of AI use,should not|be banned|\bban\b|refrain|not to use|when not,không nên; không sử dụng ai; khi nào không
+Peers & colleagues,colleague|\bpeers?\b,đồng nghiệp
+Automation of work,automat,tự động hóa; tự động

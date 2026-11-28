@@ -1,0 +1,26 @@
+TT18_component,TT18_title_en,closest_counterpart,framework,correspondence
+1.1,Teaching in the digital environment,3.1 Teaching,DigCompEdu,direct
+1.2,Guidance and learning support,3.2 Guidance,DigCompEdu,direct
+1.3,Personalising learning,5.2 Differentiation and personalisation,DigCompEdu,direct
+1.4,Collaborative learning,3.3 Collaborative learning,DigCompEdu,direct
+2.1,Assessment methods,4.1 Assessment strategies,DigCompEdu,direct
+2.2,Analysing learning results,4.2 Analysing evidence,DigCompEdu,direct
+2.3,Feedback and improvement,4.3 Feedback and planning,DigCompEdu,direct
+3.1,Access and inclusion,5.1 Accessibility and inclusion,DigCompEdu,direct
+3.2,Problem solving,6.5 Digital problem solving,DigCompEdu,partial
+3.3,Encouraging active engagement,5.3 Actively engaging learners,DigCompEdu,direct
+4.1,Information and data,2.1 Selecting digital resources; 6.1 Information and media literacy,DigCompEdu,partial
+4.2,Creating digital content,2.2 Creating and modifying digital resources,DigCompEdu,direct
+4.3,Safety,6.4 Responsible use; 2.3 Managing and protecting,DigCompEdu,partial
+5.1,Organisational communication,1.1 Organisational communication,DigCompEdu,direct
+5.2,Professional collaboration,1.2 Professional collaboration; 1.4 Digital CPD,DigCompEdu,direct
+5.3,"Developing, using, sharing and managing digital learning resources","2.3 Managing, protecting and sharing",DigCompEdu,direct
+6.1,Human-centred thinking,Aspect 1 Human-centred mindset,UNESCO AI CFT,direct
+6.2,AI ethics,Aspect 2 Ethics of AI,UNESCO AI CFT,direct
+6.3,AI pedagogy,Aspect 4 AI pedagogy,UNESCO AI CFT,direct
+6.4,AI for professional development,Aspect 5 AI for professional development,UNESCO AI CFT,direct
+(none),—,Aspect 3 AI foundations and applications,UNESCO AI CFT,no counterpart
+(none),—,1.3 Reflective practice,DigCompEdu,no counterpart
+(none),—,3.4 Self-regulated learning,DigCompEdu,no counterpart
+(none),—,6.2 Communication and collaboration (facilitating learners' DC),DigCompEdu,no counterpart
+(none),—,6.3 Content creation (facilitating learners' DC),DigCompEdu,no counterpart

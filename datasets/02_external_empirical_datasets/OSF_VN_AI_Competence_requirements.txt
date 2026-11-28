@@ -1,0 +1,6 @@
+# Analysis (concept_and_verb_analysis.py, export_tables.py): Python >= 3.9, standard library only
+matplotlib>=3.7      # make_figure.py
+numpy>=1.24          # ocr_table_cells.py
+Pillow>=10.0         # ocr_table_cells.py
+pdfplumber>=0.10     # extraction of UNESCO specification tables (see README, step 0)
+# System tools for digitising Circular 18: poppler-utils (pdftoppm), tesseract-ocr with the 'vie' language pack

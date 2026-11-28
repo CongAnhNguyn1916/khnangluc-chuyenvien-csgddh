@@ -1,0 +1,94 @@
+QA1:Q941 - Which of the following most closely describes the part of your institution in which you work?Q1 - Which of the following most closely describes the part of your institution in which you work?,"Q2 - As you know, copyright owners and their agents sometimes send notices to institutions of higher learning, claiming that students or employees are using the institutionsÍ networks to infringe copyright. Such notices often include requests for the institution to take some action with regard to the alleged infringement. Approximately how many such notices per year does your institution typically receive? Please use the last five years as a reference.","Q3 - Institutions of higher learning respond to these notices in a variety of ways, including verifying the claim, corresponding with the claimant, taking down copyrighted materials, interacting with students and employees, and so forth. How many different individuals at your institution are routinely involved in such responses?","Q4 - On average, how much total time do you and others at your institution spend on such responses? (Please indicate average number of hours per notice. For fractions of an hour, use decimals„e.g., .5.)","Q5 - If you were to receive a notice alleging the following scenario, would you think you had a legal obligation to take action? Scenario: A student or employee is using the institutionÍs network to download material that infringes copyright from the Internet to his or her own computer (or to upload such material from his or her own computer). Example: A student uses a file-sharing program to download a song from a third-party website to her laptop, using your institutionÍs Internet connection.","Q6 - Of the notices that you receive, approximately what percentage allege conduct like that in the foregoing scenario?","Q7 - If you were to receive a notice alleging the following scenario, would you think you had a legal obligation to take action? Scenario: A student or employee is storing material that infringes copyright on the institutionÍs network. Example: A student is allocated a certain amount of storage space on a server controlled by your institution, and he uses it to store movie files.","Q8 - Of the notices that you receive, approximately what percentage allege conduct like that in the foregoing scenario?","Q9 - If you were to receive a notice alleging the following scenario, would you think you had a legal obligation to take action? Scenario: A student or employee is using the institutionÍs network to help others find material that infringes copyright. Example: A student is allowed to maintain a website or blog on a server controlled by your institution, and she uses it to maintain a list of hyperlinks to copyrighted material for illegal download.","Q10 - Of the notices that you receive, approximately what percentage allege conduct like that in the foregoing scenario?","Q11 - Have you used any of the following technology-based deterrents to inhibit or prevent the sort of scenarios listed above? (Choose all that apply, including those used in the past. Feel free to ask others at your institution if you need to.)",Q12_1 - Limiting the institution's exposure to legal liability.,Q12_2 - Limiting demands on the institution's information technology resources.,Q12_3 - Educating students.,Q12_4 - Disciplining students.,Q12_5 - Facilitating the free flow of ideas and information.,Q12_6 - Other:
+Library ,25,1,1,.,.,.,.,Yes,0,.,.,.,.,.,.,.
+ Information Technology,500,2,0.5,No,.,No,.,No,.,.,.,.,.,.,.,.
+Legal / General Counsel's Office,550,5,1,Yes,90,Yes,10,Yes,0,.,1,.,2,3,.,.
+ Information Technology,140,9,0.75,Yes,94,Yes,0.5,Yes,0.5,.,.,.,.,.,.,.
+ Information Technology,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,10,2,2,No,0,Yes,0,No,0,.,.,.,.,.,.,.
+ Information Technology,.,.,.,.,.,.,.,.,.,Port banning/firewalls,6,.,.,.,.,.
+Library ,75,3,1.5,Yes,20,Yes,75,No,0,"Traffic/packet shaping,User network registration/login",1,2,3,5,4,.
+Other:,2,4,2,Yes,100,Yes,0,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",.,3,.,6,1,.
+ Information Technology,0,.,.,Yes,.,Yes,.,No,.,"Port banning/firewalls,Traffic/packet shaping,User network registration/login",.,4,2,3,.,.
+ Information Technology,230,3,0.5,Yes,100,Yes,0,No,0,"Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",1,5,2,4,3,.
+Other:,10,4,0.25,Yes,80,Yes,10,Yes,10,Port banning/firewalls,.,.,.,.,.,.
+ Information Technology,2000,1,0,Yes,100,Yes,0,Yes,0,"Bandwidth throttling,Other:",.,.,.,.,.,1
+ Information Technology,1,1,0.25,Yes,100,Yes,0,Yes,0,"Traffic monitoring,User network registration/login",6,4,5,.,3,.
+Library ,30,4,1,Yes,90,No,0,Yes,90,"Port banning/firewalls,Traffic/packet shaping,Traffic monitoring",1,6,2,5,4,3
+ Information Technology,12,3,1,Yes,100,Yes,0,Yes,0,We have not used any technology-based deterrents.,1,6,.,4,2,.
+ Information Technology,3,2,1,Yes,100,No,0,No,0,"Port banning/firewalls,Bandwidth throttling",2,3,1,6,4,.
+ Information Technology,2,10,8,Yes,20,Yes,5,Yes,80,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",1,3,2,4,5,.
+ Information Technology,6,4,1,Yes,50,Yes,10,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",2,3,1,5,4,.
+ Information Technology,500,2,.,Yes,90,Yes,1,Yes,0,"Bandwidth throttling,Traffic/packet shaping,Traffic monitoring",1,3,.,5,4,.
+ Information Technology,10,2,1,Yes,90,Yes,10,Yes,0,"Port banning/firewalls,Traffic monitoring,User network registration/login",.,1,5,4,.,.
+Other:,350,1,0.1,Yes,90,No,0,Yes,0,We have not used any technology-based deterrents.,4,6,2,5,1,3
+ Information Technology,10,3,2,Yes,9,Yes,0,No,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",3,2,4,5,1,.
+Legal / General Counsel's Office,.,.,.,Yes,.,Yes,.,Yes,.,.,.,.,.,.,.,.
+ Information Technology,500,4,0.6,Yes,100,Yes,0,Yes,0,"Port banning/firewalls,Traffic/packet shaping,User network registration/login",1,.,2,3,.,.
+ Information Technology,115,4,3,No,0,No,0,Yes,4,"Port banning/firewalls,User network registration/login",3,.,1,.,2,.
+Student Affairs,22,2,0.5,Yes,60,Yes,40,Yes,0,"Port banning/firewalls,User network registration/login",2,3,1,5,4,.
+Student Affairs,100,3,0.25,Yes,95,Yes,1,No,0,"Port banning/firewalls,Traffic/packet shaping,User network registration/login",1,3,2,4,5,.
+ Information Technology,3,3,4,Yes,100,Yes,0,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping",1,3,2,5,4,.
+Library ,10,2,5,Yes,9,Yes,0,Yes,1,"Port banning/firewalls,User network registration/login",2,4,3,6,1,.
+ Information Technology,275,1,0.5,Yes,99,Yes,0,No,0,User network registration/login,1,3,2,5,4,.
+ Information Technology,950,3,0.75,Yes,20,Yes,10,Yes,50,"Bandwidth throttling,Traffic/packet shaping,User network registration/login",3,4,1,5,2,.
+ Information Technology,100,1,0.25,Yes,90,No,0,No,0,User network registration/login,3,4,2,5,1,.
+Library ,80,3,0.5,Yes,95,No,0,No,0,"Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",1,4,3,.,2,.
+ Information Technology,60,5,2.5,Yes,100,Yes,0,No,0,Other:,2,3,1,4,5,.
+ Information Technology,300,3,0.5,Yes,100,Yes,0,Yes,0,"Bandwidth throttling,User network registration/login",1,.,2,5,.,.
+Library ,.,3,0.2,No,.,Yes,.,No,.,User network registration/login,3,4,2,.,1,.
+ Information Technology,246,5,0.5,Yes,100,No,0,Yes,0,"Traffic/packet shaping,Traffic monitoring,User network registration/login",2,3,1,5,4,.
+Legal / General Counsel's Office,180,4,2,Yes,90,No,5,Yes,5,"Port banning/firewalls,Traffic monitoring,User network registration/login",4,6,5,3,2,.
+Library ,75,5,0.5,Yes,99,Yes,1,Yes,0,"Port banning/firewalls,Traffic/packet shaping,User network registration/login",1,3,2,5,4,.
+Library ,3,3,2,Yes,98,Yes,2,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring",6,4,.,3,.,.
+ Information Technology,500,1,0.15,Yes,0.15,Yes,0.15,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",1,3,2,5,4,.
+ Information Technology,500,4,0.1,No,0,Yes,0,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic monitoring,Other:,User network registration/login",.,5,3,.,.,.
+ Information Technology,20,3,2,Yes,60,Yes,30,Yes,5,"Port banning/firewalls,Traffic monitoring,User network registration/login",1,3,2,6,4,.
+ Information Technology,725,8,0.65,Yes,97,Yes,3,Yes,0,Other:,1,2,3,5,4,.
+Other:,25,3,2,Yes,.,Yes,.,No,.,"Port banning/firewalls,Traffic/packet shaping,User network registration/login",1,2,5,6,4,.
+ Information Technology,10,2,3,Yes,100,Yes,0,No,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,User network registration/login",6,.,5,1,.,.
+ Information Technology,5,6,3,Yes,0,No,0,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",6,5,3,2,4,.
+ Information Technology,105,2,0.25,Yes,100,No,0,Yes,0,"Port banning/firewalls,Traffic/packet shaping,User network registration/login",1,4,2,3,5,.
+Library ,25,2,1,Yes,100,Yes,0,Yes,0,User network registration/login,3,2,1,6,4,.
+ Information Technology,5,3,2,Yes,90,Yes,0,Yes,0,"Port banning/firewalls,Traffic/packet shaping,User network registration/login",1,.,.,5,3,.
+ Information Technology,597,35,62.4,Yes,99,No,0,Yes,1,"Port banning/firewalls,User network registration/login",3,4,2,5,1,.
+ Information Technology,164,4,2,Yes,95,Yes,0,Yes,0,Other:,1,5,2,4,3,.
+ Information Technology,171,2,0.75,Yes,100,Yes,10,No,0,"Bandwidth throttling,Traffic/packet shaping,User network registration/login",1,.,3,.,.,.
+ Information Technology,.,1,0.25,Yes,.,Yes,.,Yes,.,User network registration/login,1,3,2,4,.,.
+ Information Technology,400,1,0.1,Yes,100,Yes,0,No,0,Traffic/packet shaping,1,2,3,4,5,.
+Library ,2,5,8,Yes,50,Yes,50,No,.,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",2,3,1,4,5,.
+ Information Technology,150,4,1,Yes,10,No,0,Yes,0,"Port banning/firewalls,Traffic/packet shaping,Traffic monitoring,User network registration/login",1,2,3,.,.,.
+ Information Technology,400,2,0.1,Yes,100,Yes,0,No,0,"Traffic/packet shaping,User network registration/login",1,5,2,4,3,6
+ Information Technology,4,3,0.25,Yes,100,No,0,No,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",1,4,3,5,2,.
+ Information Technology,900,3,2,Yes,99,Yes,0,No,0,"Traffic monitoring,User network registration/login",1,3,2,6,4,.
+ Information Technology,8,3,0.5,Yes,0,Yes,0,Yes,0,"Port banning/firewalls,User network registration/login",3,4,1,5,2,.
+Other:,1000,5,1,Yes,100,Yes,0,No,0,"Bandwidth throttling,Traffic/packet shaping,User network registration/login",5,3,4,2,6,.
+Other:,1,2,1,Yes,100,Yes,0,No,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,User network registration/login",1,3,.,.,.,.
+Student Affairs,250,2,0.1,Yes,100,Yes,0,No,0,User network registration/login,1,4,3,5,2,.
+ Information Technology,500,3,2,Yes,100,No,0,No,0,We have not used any technology-based deterrents.,2,3,4,.,1,.
+ Information Technology,10,4,1.5,Yes,98,Yes,0,Yes,2,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,User network registration/login",2,3,1,4,5,.
+ Information Technology,57,1,1,Yes,99,Yes,0,No,0,"Bandwidth throttling,Traffic/packet shaping,User network registration/login",4,3,1,2,5,.
+ Information Technology,4,2,0.5,No,100,Yes,0,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",1,3,2,5,.,.
+ Information Technology,600,4,1.5,Yes,95,Yes,5,No,0,User network registration/login,6,.,.,1,5,.
+ Information Technology,10,3,1,Yes,10,Yes,0,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring",1,.,.,4,2,.
+Library ,0,.,.,Yes,.,Yes,.,Yes,.,"Port banning/firewalls,Traffic monitoring,User network registration/login",1,3,4,5,2,.
+ Information Technology,1,2,2,Yes,90,Yes,5,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",2,4,6,3,5,.
+ Information Technology,120,1,0.25,Yes,.,No,.,Yes,.,We have not used any technology-based deterrents.,2,6,5,3,1,.
+ Information Technology,10,1,1,Yes,.,Yes,.,Yes,.,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,Traffic monitoring,User network registration/login",1,.,2,3,.,.
+Library ,40,3,0.5,Yes,40,No,0,No,0,"Traffic/packet shaping,User network registration/login",2,4,1,5,3,.
+ Information Technology,20,3,2,Yes,90,Yes,0,Yes,0,"Port banning/firewalls,Bandwidth throttling,Traffic/packet shaping,User network registration/login",2,4,1,5,3,.
+ Information Technology,15,3,0.5,Yes,14,Yes,1,No,0,"Port banning/firewalls,Other:",2,3,1,4,5,.
+ Information Technology,700,3,0.15,Yes,0.5,Yes,0.4,No,0,"Bandwidth throttling,User network registration/login",2,3,4,5,.,.
+ Information Technology,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+Legal / General Counsel's Office,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+Library ,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,6,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+Legal / General Counsel's Office,5,1,0.2,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,100,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.
+ Information Technology,12,4,1,.,.,.,.,.,.,.,.,.,.,.,.,.
+Other:,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.,.

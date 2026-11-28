@@ -1,0 +1,4 @@
+"Model","chisq.scaled","df.scaled","pvalue.scaled","cfi.scaled","tli.scaled","rmsea.scaled","rmsea.ci.lower.scaled","rmsea.ci.upper.scaled","srmr"
+"1-factor",494.758,405,0.001,0.97,0.968,0.047,0.031,0.061,0.083
+"5 correlated factors",434.747,395,0.082,0.987,0.986,0.032,0,0.049,0.072
+"Second-order",445.142,400,0.059,0.985,0.984,0.034,0,0.05,0.075

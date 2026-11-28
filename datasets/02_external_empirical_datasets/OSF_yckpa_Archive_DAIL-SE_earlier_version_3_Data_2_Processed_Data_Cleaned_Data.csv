@@ -1,0 +1,100 @@
+Respondent_ID,Gender,Institution,Year_Study,AIL1,AIL2,AIL3,AIL4,AIL5,COM1,COM2,COM3,COM4,COM5,ETH1,ETH2,ETH3,ETH4,ETH5,IDL1,IDL2,IDL3,IDL4,IDL5
+R-001,Female,Universitas Negeri Jakarta,3,3,3,2,3,3,4,3,4,3,3,4,4,4,3,3,3,4,3,1,3
+R-002,Male,UHAMKA,3,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-003,Male,Universitas Negeri Jakarta,3,4,4,2,4,4,4,4,4,3,3,4,4,4,3,4,4,4,4,1,3
+R-004,Female,UHAMKA,2,4,3,1,4,4,3,4,4,4,4,4,3,4,3,3,4,4,3,1,3
+R-005,Female,Universitas Negeri Jakarta,3,4,4,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-006,Female,UHAMKA,2,3,3,1,2,3,3,3,3,2,3,3,3,3,3,3,3,3,3,1,3
+R-007,Female,Universitas Negeri Jakarta,2,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-008,Male,UHAMKA,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-009,Female,Universitas Negeri Jakarta,3,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-010,Male,UHAMKA,4,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,4
+R-011,Female,Universitas Negeri Jakarta,3,3,3,1,3,3,3,3,3,3,3,3,3,3,3,3,3,4,3,1,3
+R-012,Male,UHAMKA,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-013,Male,Universitas Negeri Jakarta,1,4,3,2,3,3,3,3,4,4,4,3,4,4,3,4,3,4,4,1,4
+R-014,Female,UHAMKA,2,3,3,1,3,4,3,4,3,3,3,2,2,3,3,2,3,3,3,1,3
+R-015,Female,Universitas Negeri Jakarta,2,4,3,2,4,4,4,3,3,4,4,4,4,3,4,3,3,4,4,2,4
+R-016,Female,UHAMKA,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-017,Female,Universitas Negeri Jakarta,4,4,3,2,4,4,4,4,3,4,4,4,4,4,4,3,4,4,4,1,4
+R-018,Female,UHAMKA,2,4,3,1,3,3,3,3,3,3,3,4,3,4,3,3,3,4,3,1,4
+R-019,Female,Universitas Negeri Jakarta,4,3,3,2,3,3,3,3,3,3,3,3,3,3,3,3,3,4,2,1,3
+R-020,Female,UHAMKA,3,3,4,1,4,4,4,4,4,4,4,4,4,3,4,4,3,4,4,1,4
+R-021,Female,Universitas Negeri Jakarta,3,3,2,1,3,3,3,3,2,3,3,2,2,2,3,2,2,3,2,1,2
+R-022,Female,UHAMKA,3,3,3,1,3,3,3,2,4,4,3,3,3,3,3,3,3,4,3,1,3
+R-023,Female,Universitas Negeri Jakarta,3,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-024,Female,UHAMKA,3,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-025,Female,Universitas Negeri Jakarta,2,4,4,1,4,4,4,3,4,4,3,4,4,4,4,4,4,4,4,1,4
+R-026,Male,UHAMKA,3,4,4,1,3,3,3,4,3,4,4,4,3,3,4,4,3,4,4,1,4
+R-027,Female,Universitas Negeri Jakarta,2,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-028,Female,UHAMKA,1,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,4
+R-029,Female,Universitas Negeri Jakarta,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-030,Female,UHAMKA,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-031,Female,Universitas Negeri Jakarta,4,4,4,2,3,4,4,3,3,4,4,4,3,4,3,4,4,4,4,1,4
+R-032,Female,UHAMKA,4,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,3
+R-033,Female,Universitas Negeri Jakarta,4,4,4,2,4,4,4,4,4,4,4,4,3,4,4,3,4,4,4,2,4
+R-034,Male,UHAMKA,2,3,4,2,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-035,Male,Universitas Negeri Jakarta,1,2,3,1,3,3,2,2,3,3,2,2,3,3,3,3,3,3,3,1,3
+R-036,Male,UHAMKA,4,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-037,Female,Universitas Negeri Jakarta,3,4,3,1,4,4,4,4,4,3,4,4,3,3,3,4,3,4,4,1,3
+R-038,Female,UHAMKA,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,4
+R-039,Female,Universitas Negeri Jakarta,4,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-040,Female,UHAMKA,4,4,4,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-041,Female,Universitas Negeri Jakarta,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-042,Female,UHAMKA,2,4,4,1,4,4,3,4,3,4,4,4,3,4,4,4,3,4,4,1,4
+R-043,Female,Universitas Negeri Jakarta,4,3,3,1,3,4,3,4,4,4,4,4,3,4,3,3,4,4,4,1,4
+R-044,Male,UHAMKA,2,4,4,2,4,3,4,4,4,4,4,4,3,4,4,4,4,4,4,1,4
+R-045,Female,Universitas Negeri Jakarta,2,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-046,Female,UHAMKA,3,4,4,2,4,3,3,4,4,4,3,3,3,3,4,3,4,4,4,1,4
+R-047,Female,Universitas Negeri Jakarta,4,3,4,1,3,4,3,3,3,4,3,3,4,3,4,3,3,4,4,1,4
+R-048,Female,UHAMKA,3,3,3,2,3,4,4,4,3,4,4,4,4,4,4,3,4,4,3,1,3
+R-049,Female,Universitas Negeri Jakarta,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-050,Female,UHAMKA,1,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-051,Male,Universitas Negeri Jakarta,3,4,4,2,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-052,Male,UHAMKA,4,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-053,Male,Universitas Negeri Jakarta,2,3,4,1,4,3,4,4,4,3,3,4,4,4,3,3,3,4,3,1,3
+R-054,Male,UHAMKA,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-055,Female,Universitas Negeri Jakarta,4,4,4,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-056,Male,UHAMKA,3,4,3,2,4,4,3,3,3,3,4,4,3,3,3,3,3,4,3,1,4
+R-057,Female,Universitas Negeri Jakarta,3,3,3,1,3,3,2,2,3,3,2,3,2,3,2,3,2,3,3,1,3
+R-058,Female,UHAMKA,3,3,3,1,4,3,3,3,3,3,3,3,3,3,3,3,4,3,3,1,3
+R-059,Female,Universitas Negeri Jakarta,2,3,3,1,3,3,4,4,4,3,3,3,3,3,3,4,3,3,4,1,3
+R-060,Female,UHAMKA,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-061,Female,Universitas Negeri Jakarta,4,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,4
+R-062,Female,UHAMKA,4,4,4,1,4,3,3,4,4,4,4,4,3,4,3,3,3,4,4,1,3
+R-063,Male,Universitas Negeri Jakarta,4,4,3,2,4,4,4,3,4,4,3,3,3,4,4,4,3,3,4,1,3
+R-064,Female,UHAMKA,4,4,4,2,3,4,4,4,4,4,3,4,4,4,4,4,4,4,4,1,4
+R-065,Female,Universitas Negeri Jakarta,3,4,4,3,4,4,4,3,4,4,4,4,4,4,4,4,4,4,4,1,3
+R-066,Female,UHAMKA,3,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-067,Female,Universitas Negeri Jakarta,3,3,3,2,3,4,3,3,4,4,4,3,3,3,4,3,4,4,3,1,3
+R-068,Male,UHAMKA,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-069,Female,Universitas Negeri Jakarta,3,4,4,2,3,4,3,4,4,3,4,4,3,4,4,4,4,4,4,1,4
+R-070,Male,UHAMKA,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-071,Male,Universitas Negeri Jakarta,4,4,3,2,4,4,3,4,4,4,4,3,4,3,3,3,3,4,3,1,4
+R-072,Female,UHAMKA,2,3,3,1,3,4,3,3,4,3,4,4,3,3,3,3,3,3,3,1,4
+R-073,Female,Universitas Negeri Jakarta,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-074,Male,UHAMKA,1,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-075,Male,Universitas Negeri Jakarta,3,2,2,1,3,2,2,3,2,3,3,3,3,3,2,3,3,3,3,1,2
+R-076,Male,UHAMKA,1,4,4,2,3,3,3,4,4,4,3,4,4,4,3,3,4,4,3,1,4
+R-077,Male,Universitas Negeri Jakarta,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-078,Female,UHAMKA,3,4,3,1,3,2,3,3,4,3,3,3,3,3,3,4,3,3,4,1,3
+R-079,Female,Universitas Negeri Jakarta,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-080,Female,UHAMKA,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-081,Male,Universitas Negeri Jakarta,1,4,3,1,3,4,3,3,4,3,3,3,3,4,3,4,3,4,3,1,3
+R-082,Female,UHAMKA,1,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,3
+R-083,Female,Universitas Negeri Jakarta,4,2,2,1,2,2,2,3,3,2,3,2,2,2,2,2,2,2,2,1,3
+R-084,Female,UHAMKA,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-085,Female,Universitas Negeri Jakarta,2,3,3,2,3,4,3,3,4,4,3,4,4,3,3,3,4,4,4,1,3
+R-086,Female,UHAMKA,3,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-087,Male,Universitas Negeri Jakarta,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,4
+R-088,Female,UHAMKA,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-089,Male,Universitas Negeri Jakarta,3,3,3,1,4,3,3,4,4,3,3,4,3,3,3,4,3,4,3,1,3
+R-090,Female,UHAMKA,1,4,4,2,4,4,4,4,4,4,4,3,4,4,4,4,4,4,4,1,4
+R-091,Female,Universitas Negeri Jakarta,1,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-092,Male,UHAMKA,3,4,4,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-093,Male,Universitas Negeri Jakarta,3,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-094,Female,UHAMKA,3,4,3,2,4,3,3,3,4,4,3,4,3,4,3,4,4,4,4,2,4
+R-095,Male,Universitas Negeri Jakarta,3,4,4,1,3,3,4,4,3,4,4,4,4,4,3,3,3,4,4,1,3
+R-096,Female,UHAMKA,4,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-097,Female,Universitas Negeri Jakarta,3,3,3,1,2,2,2,3,2,2,2,3,3,3,2,2,3,3,3,1,3
+R-098,Female,UHAMKA,2,4,4,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,4
+R-099,Female,Universitas Negeri Jakarta,3,3,3,2,3,3,3,4,3,3,4,4,4,4,4,3,3,4,4,1,4

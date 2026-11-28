@@ -1,0 +1,440 @@
+[
+{
+"section": "MN",
+"comp": "6.1. Tư duy lẫy con người làm trung tâm",
+"level": "Cơ bản",
+"text": "Có hiểu biết về các công cụ AI tạo sinh cơ bản và tiềm năng ứng dụng của chúng trong giáo dục mầm non"
+},
+{
+"section": "MN",
+"comp": "6.1. Tư duy lẫy con người làm trung tâm",
+"level": "Cơ bản",
+"text": "Sử dụng được các công cụ AI đơn giản để hỗ trợ hoạt động chăm sóc, nuôi dưỡng và giáo dục"
+},
+{
+"section": "MN",
+"comp": "6.1. Tư duy lẫy con người làm trung tâm",
+"level": "Thành thạo",
+"text": "Hướng dẫn được trẻ (mẫu giáo 5-6 tuổi) tương tác với các ứng dụng AI an toàn, phù hợp"
+},
+{
+"section": "MN",
+"comp": "6.1. Tư duy lẫy con người làm trung tâm",
+"level": "Thành thạo",
+"text": "Khai thác hiệu quả các công cụ AI chuyên biệt cho giáo dục để tạo học liệu tương tác đa dạng, cá nhân hóa hoạt động học tập của trẻ"
+},
+{
+"section": "MN",
+"comp": "6.1. Tư duy lẫy con người làm trung tâm",
+"level": "Thành thạo",
+"text": "Thực hiện được các hoạt động phòng chống rủi ro, đảm bảo sử dụng AI có đạo đức, trách nhiệm"
+},
+{
+"section": "MN",
+"comp": "6.1. Tư duy lẫy con người làm trung tâm",
+"level": "Nâng cao",
+"text": "Triển khai đổi mới phương pháp dạy học, hoạt động giáo dục có tích hợp sâu AI đáp ứng cá nhân hóa và dạy học thích ứng"
+},
+{
+"section": "MN",
+"comp": "6.1. Tư duy lẫy con người làm trung tâm",
+"level": "Nâng cao",
+"text": "Hướng dẫn được đồng nghiệp lựa chọn và để xuất sử dụng các công cụ AI phù hợp"
+},
+{
+"section": "MN",
+"comp": "6.2. Đạo đức AI",
+"level": "Cơ bản",
+"text": "Nhận diện được khả năng thu thập dữ liệu và thông tin cá nhân khi sử dụng công cụ AI, những tiềm ấn rủi ro khi sử dụng AI không đúng cách"
+},
+{
+"section": "MN",
+"comp": "6.2. Đạo đức AI",
+"level": "Cơ bản",
+"text": "Thể hiện sự cần trọng và có trách nhiệm đối với quyền riêng tư của trẻ và gia đình, có trách nhiệm khi giới thiệu công cụ AI"
+},
+{
+"section": "MN",
+"comp": "6.2. Đạo đức AI",
+"level": "Thành thạo",
+"text": "Theo dõi, giám sát trẻ khi tương tác với công nghệ AI trong hoạt động chăm sóc, giáo dục"
+},
+{
+"section": "MN",
+"comp": "6.2. Đạo đức AI",
+"level": "Thành thạo",
+"text": "Lựa chọn, đánh giá được các ứng dụng AI dựa trên tiêu chí về đạo đức, chính sách bảo mật, sự công bằng trong tiếp cận và tác động đến sự phát triển của trẻ"
+},
+{
+"section": "MN",
+"comp": "6.2. Đạo đức AI",
+"level": "Thành thạo",
+"text": "Thiết kế và tích hợp hoạt động hướng dẫn trẻ nguyên tắc sử dụng AI an toàn và có đạo đức trong hoạt động học tập, vui chơi"
+},
+{
+"section": "MN",
+"comp": "6.2. Đạo đức AI",
+"level": "Nâng cao",
+"text": "Chủ động cập nhật, hướng dẫn và chia sẻ với đồng nghiệp các vấn đề về đạo đức sử dụng AI"
+},
+{
+"section": "MN",
+"comp": "6.2. Đạo đức AI",
+"level": "Nâng cao",
+"text": "Tham gia xây dựng chính sách, hướng dẫn về sử dụng AI có đạo đức trong nhà trường"
+},
+{
+"section": "MN",
+"comp": "6.3. Sư phạm AI",
+"level": "Cơ bản",
+"text": "Nhận biết được tầm quan trọng của việc tương tác 3 chiều giữa giáo viên"
+},
+{
+"section": "MN",
+"comp": "6.3. Sư phạm AI",
+"level": "Cơ bản",
+"text": "công cụ AI trong môi trường dạy học số, giáo dục số"
+},
+{
+"section": "MN",
+"comp": "6.3. Sư phạm AI",
+"level": "Cơ bản",
+"text": "Nhận diện được các vấn đề có thê được giải quyết bằng công nghệ số và AI trong giáo dục mầm non"
+},
+{
+"section": "MN",
+"comp": "6.3. Sư phạm AI",
+"level": "Cơ bản",
+"text": "Nhận biết được những giới hạn của AI trong giáo dục mầm non"
+},
+{
+"section": "MN",
+"comp": "6.3. Sư phạm AI",
+"level": "Thành thạo",
+"text": "Sử dụng được các công cụ AI hỗ trợ các hoạt động giao tiếp, vui chơi, hoạt động nhận thức của trẻ"
+},
+{
+"section": "MN",
+"comp": "6.3. Sư phạm AI",
+"level": "Thành thạo",
+"text": "Khai thác được các ứng dụng AI trong thử nghiệm, đổi mới tổ chức hoạt động trong môi trường số, kết nỗi số."
+},
+{
+"section": "MN",
+"comp": "6.3. Sư phạm AI",
+"level": "Thành thạo",
+"text": "Xây dựng, quản lí được nhóm, cộng đồng học tập trực tuyến cho giáo viên và cha mẹ trẻ thúc đây quá trình tương tác và chia sẻ"
+},
+{
+"section": "MN",
+"comp": "6.3. Sư phạm AI",
+"level": "Nâng cao",
+"text": "Khai thác được các công cụ AI để cải thiện chất lượng dạy học, giáo dục trẻ trong môi trường số"
+},
+{
+"section": "MN",
+"comp": "6.3. Sư phạm AI",
+"level": "Nâng cao",
+"text": "Hướng dẫn được đồng nghiệp tô chức hoạt động hợp tác trên các nền táng tương tác cho toàn trường hoặc cụm trường"
+},
+{
+"section": "MN",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Cơ bản",
+"text": "Biết cách tìm kiếm, khai thác khóa học trực tuyến về AI phục vụ phát triển chuyên môn"
+},
+{
+"section": "MN",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Cơ bản",
+"text": "Sẵn sàng thử nghiệm các công cụ, ứng dụng AI để hỗ trợ chuyên môn"
+},
+{
+"section": "MN",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Thành thạo",
+"text": "Vận dụng được tư duy phản biện và sáng tạo để xác định các vấn đẻ phức tạp trong dạy học và đề xuất giải pháp công nghệ số, AI phù hợp"
+},
+{
+"section": "MN",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Thành thạo",
+"text": "Ứng dụng được các công cụ AI đê cá nhân hóa hoạt động phát triển chuyên môn phù hợp với yêu cầu của ngành và nhu cầu bản thân"
+},
+{
+"section": "MN",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Thành thạo",
+"text": "Thường xuyên cập nhật xu hướng công nghệ AI và ứng dụng phù hợp trong chuyên môn"
+},
+{
+"section": "MN",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Nâng cao",
+"text": "Hướng dẫn được đồng nghiệp, đề xuất các sáng kiến đổi mới, áp dụng công nghệ số và AI để giải quyết các vấn đề mang tính hệ thống trong giáo dục mằm non"
+},
+{
+"section": "MN",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Nâng cao",
+"text": "Phân tích, đánh giá được các tác động của công cụ AI, bao gồm cả rủi ro và lợi ích, để đảm bảo sự phát triển của trẻ"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm",
+"level": "Cơ bản",
+"text": "Nhận diện được cách vận hành của AI và các công nghệ có tích hợp AI"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm",
+"level": "Thành thạo",
+"text": "Thiết kế được các hoạt động dạy học tích hợp AI một cách sáng tạo và có trách nhiệm"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm",
+"level": "Nâng cao",
+"text": "Triển khai đổi mới phương pháp dạy học mới có tích hợp sâu AI đáp ứng cá nhân hóa và dav"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm Mămơ ",
+"level": "Cơ bản",
+"text": "Nhận diện được các khả năng tích hợp sử dụng AI \"trong hỗ trợ hoạt động dạy học"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm Mămơ ",
+"level": "Cơ bản",
+"text": "Sử dụng được các công cụ AI đơn giản (chủ yếu là AI tạo sinh) để hỗ trợ dạy học và kiểm tra đánh giá"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm Mămơ ",
+"level": "Thành thạo",
+"text": "Khai thác hiệu quả các công cụ AI chuyên biệt cho giáo dục để tạo học liệu số tương tác đa dạng, cá nhân hóa một phần nội dung/bài tập, hỗ trợ chấm điểm tự động"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm Mămơ ",
+"level": "Thành thạo",
+"text": "Hướng dẫn được người học sử dụng AI có trách nhiệm, nhận biết ưu/nhược điểm và các rủi ro liên quan khi sử dụng AI"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm Mămơ ",
+"level": "Thành thạo",
+"text": "Thực hiện được các biện pháp cần thiết phòng ngừa rủi ro và về các vấn đề đạo đức cơ bản khi sử dung AI"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm Mămơ ",
+"level": "Nâng cao",
+"text": "học thích ứng"
+},
+{
+"section": "PT",
+"comp": "6.1. Tư duy lấy con người làm trung tâm Mămơ ",
+"level": "Nâng cao",
+"text": "Hướng dẫn, lựa chọn và đê xuât sử dụng các công cụ AI phù hợp cho đồng nghiệp"
+},
+{
+"section": "PT",
+"comp": "6.2. Đạo đức AI",
+"level": "Cơ bản",
+"text": "Nhận diện được khả năng thu thập dữ liệu và thông tin cá nhân khi sử dụng công cụ AI, những tiềm ẩn rủi ro khi sử dụng AI không đúng cách"
+},
+{
+"section": "PT",
+"comp": "6.2. Đạo đức AI",
+"level": "Cơ bản",
+"text": "Thể hiện sự cần trọng và có trách nhiệm đổi với quyển riêng tư của người học, có trách nhiệm khi sử dụng công cụ AI trong dạy học, kiểm tra"
+},
+{
+"section": "PT",
+"comp": "6.2. Đạo đức AI",
+"level": "Thành thạo",
+"text": "Lựa chọn, đánh giá được các ứng dụng AI dựa trên tiêu chí về đạo đức, chính sách bảo mật, sự công bằng trong tiếp cận và tác động khác trong dạy học, kiểm tra đánh giá"
+},
+{
+"section": "PT",
+"comp": "6.2. Đạo đức AI",
+"level": "Thành thạo",
+"text": "Thiết kế và tích hợp hoạt động hướng dẫn người học sử dụng AI an toàn và có đạo đức trong hoạt động học tập"
+},
+{
+"section": "PT",
+"comp": "6.2. Đạo đức AI",
+"level": "Nâng cao",
+"text": "Đánh giá được ưu/nhược điểm và các vẫn đề đạo đức của công cụ AI trong giáo dục, cập nhật, hướng dẫn và chia sẻ với đồng nghiệp các vấn để về đạo đức sử dụng AI"
+},
+{
+"section": "PT",
+"comp": "6.2. Đạo đức AI",
+"level": "Nâng cao",
+"text": "Tham gia xây dựng chính sách, hướng dẫn về sử dụng AI có đao đức"
+},
+{
+"section": "PT",
+"comp": "6.2. Đạo đức AI T®TZœx~=«a Đdase>",
+"level": "Thành thạo",
+"text": "Thiết kế các hoạt động giáo dục tích hợp AI, cân bằng giữa tương tác công nghệ và tương tác xã hội, phát triển tư duy phản biên"
+},
+{
+"section": "PT",
+"comp": "6.2. Đạo đức AI T®TZœx~=«a Đdase>",
+"level": "Nâng cao",
+"text": "trong nhà trường"
+},
+{
+"section": "PT",
+"comp": "6.3. Sư phạm AI",
+"level": "Cơ bản",
+"text": "Nhận diện được khả năng tích hợp AI theo hướng cá nhân hóa và lấy người học làm trung tâm"
+},
+{
+"section": "PT",
+"comp": "6.3. Sư phạm AI",
+"level": "Cơ bản",
+"text": "Có hiểu biết về lợi ích sư phạm của công cụ AI để hỗ trợ dạy học"
+},
+{
+"section": "PT",
+"comp": "6.3. Sư phạm AI",
+"level": "Thành thạo",
+"text": "Ứng dụng được công cụ AI linh hoạt trong các bước dạy học đảm bảo nguyên tắc lấy người học làm trung tâm, giáo dục hòa nhập"
+},
+{
+"section": "PT",
+"comp": "6.3. Sư phạm AI",
+"level": "Thành thạo",
+"text": "Lựa chọn và ứng dụng được các hệ thống, công cụ AI phù hợp, giảm thiểu rủi ro trong thiết kế dạy học, kiểm tra đánh giá"
+},
+{
+"section": "PT",
+"comp": "6.3. Sư phạm AI",
+"level": "Thành thạo",
+"text": "Tổ chức và quản lý được hoạt động tương tác 3 chiều giữa giáo viên, người học với các công cu AI trong day hoc"
+},
+{
+"section": "PT",
+"comp": "6.3. Sư phạm AI",
+"level": "Nâng cao",
+"text": "Xây dựng được nguyên tắc sư phạm sử dụng AI trong hoạt động dạy học"
+},
+{
+"section": "PT",
+"comp": "6.3. Sư phạm AI",
+"level": "Nâng cao",
+"text": "Hướng dẫn được đồng nghiệp thiết kế và sử dụng AI theo tiếp cận đồng sáng tạo, lấy con người làm trung tâm trong các hoạt động sư phạm"
+},
+{
+"section": "PT",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Cơ bản",
+"text": "Nhận diện được sự cân bằng giữa vai trò của người giáo viên và nhiệm vụ phát triên năng lực số, năng lực AI trong dạy học"
+},
+{
+"section": "PT",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Cơ bản",
+"text": "Sử dụng được công cụ AI phù hợp đê lập kê hoạch, theo dõi và phân tích quá trình phát triên chuyên môn của bản thân"
+},
+{
+"section": "PT",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Thành thạo",
+"text": "Sử dụng được các công cụ AI đơn giản (chủ yếu là AI tạo sinh) để hỗ trợ học tập suốt đời và phát triển chuyên môn nghiệp vụ bản thân"
+},
+{
+"section": "PT",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Thành thạo",
+"text": "Đề xuất được các hướng sử dụng hiệu quả các nên tảng AI để tìm kiếm tài nguyên, tham gia cộng đồng thực hành hỗ trợ phát triển bản thân"
+},
+{
+"section": "PT",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Thành thạo",
+"text": "Đánh giá được các rủi ro đạo đức từ các nền tảng AI và triển khai các biện pháp phòng ngừa giảm thiểu tác đông tiêu cực"
+},
+{
+"section": "PT",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Nâng cao",
+"text": "Hướng dẫn đôi mới sáng tạo cho đồng nghiệp dựa trên các nẻn tảng AI phù hợp và tiếp cận sư phạm số"
+},
+{
+"section": "PT",
+"comp": "6.4. AI cho phát triên chuyên môn",
+"level": "Nâng cao",
+"text": "Xây dựng hoặc sử dụng được các bộ công cụ AI tạo sinh hỗ trợ phát triển chuyên môn của đồng nghiệp"
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ",
+"level": "Cơ bản",
+"text": "Xây dựng được kế hoạch, tổ ch” ^ các Lháa hải dhưỡng"
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ",
+"level": "Thành thạo",
+"text": "Tô chức đánh giá, lựa chọn PhÒỒr(vC© các cÃng CIt †rí trrê nhân"
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ",
+"level": "Nâng cao",
+"text": "Xây dựng chiên lược mhát triềên rhôi frirYXnở làm"
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ giáo dụ",
+"level": "Cơ bản",
+"text": "hướng dẫn khai thác các công cụ trí tuệ nhân tạo hỗ trợ công \"tác quản lý, giảng dạy và học tập trong nhà trường."
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ giáo dụ",
+"level": "Cơ bản",
+"text": "Lựa chọn và triển khai được một số công cụ trí tuệ nhân tạo phù hợp với nhu cầu cơ bản của giáo viên, người học nhằm cải tiến phương pháp xây dựng kế hoạch, triển khai các hoạt động đạy và học trong nhà trường."
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ giáo dụ",
+"level": "Cơ bản",
+"text": "Tuân thủ nguyên tắc sử dụng trí tuệ nhân tạo an toàn, đảm bảo bảo mật và quyên riêng tư."
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ giáo dụ",
+"level": "Thành thạo",
+"text": "tạo chuyên biệt cho giáo dục để hỗ trợ thiết kế học liệu số, phân tích dữ liệu kết quả kiểm tra đánh giá của người học, hỗ trợ các hoạt động giảng dạy và học tập một cách tối ưu."
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ giáo dụ",
+"level": "Thành thạo",
+"text": "Theo dõi, đánh giá và cải tiễn hoạt động giáo dục trong nhà trường dựa trên dữ liệu và phân hồi nhờ có ứng dụng trí tuệ nhân tạo."
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ giáo dụ",
+"level": "Nâng cao",
+"text": "việc và học tập có ứng dụng trí tuệ nhân tạo (AI tạo sinh và trợ lý ảo)."
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ giáo dụ",
+"level": "Nâng cao",
+"text": "Dẫn dắt việc phát triển các giải pháp ứng dụng trí tuệ nhân tạo sáng tạo đề nâng cao hiệu quả quản lý và cải thiện chất lượng giáo dục."
+},
+{
+"section": "QL",
+"comp": "4.5. Ưng dụng trí triê nhân †an †Frnơ giáo dụ",
+"level": "Nâng cao",
+"text": "Thúc đây được văn hóa đổi mới, hợp tác và phát triển bền vững thông qua AI."
+}
+]
