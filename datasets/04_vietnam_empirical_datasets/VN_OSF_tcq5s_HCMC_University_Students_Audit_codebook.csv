@@ -1,0 +1,55 @@
+﻿variable,wording_or_description,construct_or_role,scale_or_values
+SUP1,My parents talk to me about my vocational interests and abilities.,Support,1-5 self-descriptive
+SUP2,My parents encourage me to seek information about vocations I am interested in.,Support,1-5 self-descriptive
+SUP3,My parents give advice on the choice of careers available.,Support,1-5 self-descriptive
+INT1,My parents have their own ideas about my future vocation and try to influence me accordingly.,Interference,1-5 self-descriptive
+INT2,My parents interfere too much with my vocational preparation.,Interference,1-5 self-descriptive
+INT3,My parents try to put through their ideas of my future vocation.,Interference,1-5 self-descriptive
+INT4,My parents try to push me in a certain direction regarding my future vocation.,Interference,1-5 self-descriptive
+IRI,"To confirm that you are reading carefully, please select ""Not at all true of me"" (instructed-response item; 1 required)",Attention check,1-5 self-descriptive
+LOE1,My parents are not really interested in my future vocation.,Lack of engagement (DIS in Appendix B),1-5 self-descriptive
+LOE2,My parents don't care about my vocational preparation.,Lack of engagement (DIS in Appendix B),1-5 self-descriptive
+LOE3,My parents are not able to support my career preparation.,Lack of engagement (DIS in Appendix B),1-5 self-descriptive
+NORM1,My parents expect me to graduate from the university where I am studying.,Perceived parental norm,1-5 self-descriptive
+NORM2,Completing my degree at the university where I am studying is important to my parents.,Perceived parental norm,1-5 self-descriptive
+NORM3,My parents have told me that they want me to finish my degree at this university.,Perceived parental norm,1-5 self-descriptive
+EVAL1,"For me, completing my degree at the university where I am studying is worthwhile.",Own evaluation (OWN in Appendix B),1-5 agreement
+EVAL2,"This degree is valuable to me personally, regardless of what other people think.",Own evaluation (OWN in Appendix B),1-5 agreement
+EVAL3,"Considering only my own wishes, I still want to finish this programme.",Own evaluation (OWN in Appendix B),1-5 agreement
+AFP1,Give up my aspirations to meet my parents' expectations,Authoritarian filial piety,1-5 agreement
+AFP2,Do whatever my parents ask right away,Authoritarian filial piety,1-5 agreement
+AFP3,Disregard promises to friends in order to obey my parents,Authoritarian filial piety,1-5 agreement
+SAT1,I feel a sense of choice and freedom in the things I do in my studies.,Autonomy need satisfaction (ANS in Appendix B),1-5 self-descriptive
+SAT2,I feel that my decisions about my studies reflect what I really want.,Autonomy need satisfaction (ANS in Appendix B),1-5 self-descriptive
+SAT3,"In my studies, I feel I am doing what really interests me.",Autonomy need satisfaction (ANS in Appendix B),1-5 self-descriptive
+FRU1,"Most of my studying is something I feel forced to do, rather than something I want to do.",Autonomy need frustration (ANF in Appendix B),1-5 self-descriptive
+FRU2,What I do in my studies is often contrary to what I want.,Autonomy need frustration (ANF in Appendix B),1-5 self-descriptive
+DI1,I sometimes think about leaving the university where I am studying.,Dropout intention,1-7 agreement
+DI2,I intend to stop studying at my current university within the next 12 months.,Dropout intention,1-7 agreement
+DI3,I sometimes feel unsure about whether to continue studying at my current university.,Dropout intention,1-7 agreement
+id,"Sequential identifier (1 to N), unrelated to the order or time of submission in the source file",,integer
+align,Is your current major the one your parents wanted for you? (bilingual label as administered),Parental preference alignment,Yes fully / Partly / No / My parents have no preference
+gender,Your gender (bilingual label),Control,Male / Female / Prefer not to answer
+year,What year of study are you in? (bilingual label),Control,First / Second / Third / Fourth or above
+field,Your field of study (bilingual label),Control,Eleven named categories plus other
+living,Where do you currently live? (bilingual label),Control,With my parents / With other relatives / Dormitory / Renting / Other
+tuition,Who mainly pays your tuition? (bilingual label),Control,Entirely family / Mostly family / Shared / Mostly or entirely myself / Scholarship or other
+flag_incons,Flag: identical answers to all three satisfaction items and both frustration items,Screening flag,0/1 (TRUE/FALSE)
+md2,Squared Mahalanobis distance across the 27 indicators,Screening flag,numeric
+flag_md,Flag: Mahalanobis distance at p < .001,Screening flag,0/1 (TRUE/FALSE)
+female,Derived: female = 1,Control dummy,0/1
+gen_na,Derived: prefer not to answer = 1,Control dummy,0/1
+yr2,Derived: second year = 1,Control dummy,0/1
+yr3,Derived: third year = 1,Control dummy,0/1
+yr4,Derived: fourth year or above = 1,Control dummy,0/1
+fgrp,"Derived: field group (STE science, technology, engineering; BUS business and law; HLS health and life sciences; SSH social sciences, humanities, education, arts, services; OTH other)",Control,category
+f_ste,Derived: STE = 1,Control dummy,0/1
+f_hls,Derived: HLS = 1,Control dummy,0/1
+f_ssh,Derived: SSH = 1,Control dummy,0/1
+f_oth,Derived: OTH = 1,Control dummy,0/1
+live_par,Derived: lives with parents = 1,Control dummy,0/1
+fam_pay,Derived: tuition paid entirely or mostly by family = 1,Control dummy,0/1
+al_part,Derived: alignment partly = 1,Control dummy,0/1
+al_no,Derived: alignment no = 1,Control dummy,0/1
+al_nopref,Derived: parents have no preference = 1,Control dummy,0/1
+al_group,Derived: aligned (fully or partly) / notaligned / nopref (grouping for the multigroup analysis),Grouping,category

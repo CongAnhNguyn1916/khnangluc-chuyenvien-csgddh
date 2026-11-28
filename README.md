@@ -16,8 +16,9 @@ Dự án nghiên cứu, xây dựng bộ dữ liệu quy mô lớn (**55.000+ b�
 ├── Xây dựng khung năng lực cho chuyên viên hành chính tại CSGD ĐH/   # 28 tài liệu nghiên cứu gốc (PDF)
 ├── datasets/
 │   ├── 01_vietnam_frameworks/               # Bảng mã chỉ báo CV 3456, 10 mẫu biểu mẫu khảo sát cốt lõi & Danh mục 28 PDF
-│   ├── 02_external_empirical_datasets/      # 20+ bộ dữ liệu thực nghiệm thô từ Harvard Dataverse, OSF & GitHub (52.000+ dòng)
-│   └── 03_processed_benchmark_datasets/     # Bộ dữ liệu chuẩn hóa huấn luyện mô hình (N=1.500 Giáo viên, N=1.200 Chuyên viên, Delphi-AHP)
+│   ├── 02_external_empirical_datasets/      # 20+ bộ dữ liệu thực nghiệm thô quốc tế từ Harvard Dataverse, OSF & GitHub (52.000+ dòng)
+│   ├── 03_processed_benchmark_datasets/     # Bộ dữ liệu chuẩn hóa huấn luyện mô hình (N=1.500 Giáo viên, N=1.200 Chuyên viên, Delphi-AHP)
+│   └── 04_vietnam_empirical_datasets/       # 14 bộ dữ liệu thực nghiệm THÔ 100% tại Việt Nam (32.672 bản ghi sinh viên, học sinh, giáo viên, ĐH VN)
 ├── src/
 │   └── train_competency_framework.py        # Pipeline Python huấn luyện & kiểm định mô hình (Cronbach's Alpha, AHP, K-Means, Softmax 5-Fold CV)
 ├── models/
@@ -63,6 +64,23 @@ Dự án nghiên cứu, xây dựng bộ dữ liệu quy mô lớn (**55.000+ b�
 - **[`VN_Teachers_Digital_Competency_Survey_N1500.csv`](./datasets/03_processed_benchmark_datasets/VN_Teachers_Digital_Competency_Survey_N1500.csv)** ($N = 1.500$ giáo viên, 49 biến): Tích hợp 6 câu hỏi tình huống A/B/C/D và 24 chỉ báo của 6 miền năng lực số (`CV 3456` & `TT 18/2026`), Cronbach's Alpha = `0.9628`.
 - **[`HE_Admin_Specialist_Competency_Survey_N1200.csv`](./datasets/03_processed_benchmark_datasets/HE_Admin_Specialist_Competency_Survey_N1200.csv)** ($N = 1.200$ chuyên viên hành chính CSGD ĐH, 36 biến): 5 nhóm năng lực, 21 chỉ báo quan sát và chỉ số năng lực tổng hợp có trọng số AHP.
 - **[`Delphi_AHP_Weights_HE_Admin_Competency_Framework.csv`](./datasets/03_processed_benchmark_datasets/Delphi_AHP_Weights_HE_Admin_Competency_Framework.csv)**: Kết quả 3 vòng chuyên gia Delphi và trọng số địa phương / toàn cục AHP cho 21 chỉ báo.
+
+### 4. Các Bộ dữ liệu Thực nghiệm Thô 100% tại Việt Nam (`datasets/04_vietnam_empirical_datasets/` — Tổng cộng 32.672 bản ghi)
+| Tên tệp dữ liệu thực nghiệm Việt Nam | Số bản ghi ($N$) | Nguồn nghiên cứu tại Việt Nam & Nội dung biến quan sát |
+| :--- | :-: | :--- |
+| `VN_OSF_86nsz_VN_Secondary_STEM_Reading_SciData_STEM.csv` | **$N = 17.325$** | OSF (`osf.io/86nsz` & `cp35h` - *Scientific Data*): Dữ liệu khảo sát diện rộng học sinh phổ thông tại Việt Nam về năng lực STEM, công nghệ, thói quen đọc và định hướng nghề nghiệp. |
+| `VN_SSHPA_University_Researchers_Articles.csv` & `NVSS_*.csv` | **$N = 9.948$** | OSF (`osf.io/rvnz7` - Hệ thống cơ sở dữ liệu SSHPA Việt Nam): Dữ liệu mạng lưới năng suất khoa học của các trường đại học và giảng viên/nhà nghiên cứu KHXH&NV tại Việt Nam (666 tác giả chủ chốt, 3.927 công bố, 3.716 liên kết hợp tác). |
+| `VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv` | **$N = 789$** (1.357 dòng) | OSF (`osf.io/d2v5r`): Dữ liệu khảo sát thực nghiệm **Sinh viên Đại học Việt Nam** về mức độ chấp nhận và năng lực sử dụng AI trong giáo dục đại học (`edu_PU1..5` $\alpha=0.8826$, `edu_PEOU1..4` $\alpha=0.8390$, `edu_SE1..4` Năng lực tự chủ AI $\alpha=0.8788$). |
+| `VN_OSF_c42s3_VN_Students_Digital_Creativity_data.csv` & `DKAP_codebook.xlsx` | **$N = 1.061$** | OSF (`osf.io/c42s3` - GS. Lê Anh Vinh và cộng sự, Viện Khoa học Giáo dục Việt Nam - VNIES, DOI `10.3390/data4020069`): Bộ dữ liệu gốc khảo sát **Năng lực số và Sáng tạo số** của học sinh tại 5 tỉnh/thành Việt Nam (`a1..a14` Kỹ năng số, `b1..b14` An toàn số & `DigitalVulnerability`). |
+| `VN_OSF_tcq5s_HCMC_University_Students_Audit_survey_data_analysed.csv` & `codebook.csv` | **$N = 840$** | OSF (`osf.io/tcq5s`): Dữ liệu khảo sát 840 sinh viên các trường đại học tại **TP. Hồ Chí Minh** về mức độ hài lòng học tập, định hướng nghề nghiệp và tự đánh giá năng lực. |
+| `VN_Top_Universities_And_Research_Institutions.csv` & `data-bayes.csv` | **$N = 486$** | OSF (`osf.io/h3esk`): Dữ liệu thống kê năng lực nghiên cứu của các trường đại học hàng đầu Việt Nam (ĐH Kinh tế Quốc dân, ĐHQGHN, ĐHQG TP.HCM...). |
+| `VN_Southern_University_Students_Survey_QuocHoang.csv` | **$N = 341$** | OSF (`osf.io/v8kzt`): Dữ liệu khảo sát 341 sinh viên đại học khu vực miền Nam Việt Nam (gồm thang đo Tự tin năng lực bản thân `SE1..SE5`, Động lực `IM1..IM6`). |
+| `VN_TDMU_University_Students_AI_Tools_Survey.csv` | **$N = 322$** | OSF (`osf.io/9gcvy`): Dữ liệu thô từ Google Forms (`Dấu thời gian`, câu trả lời gốc) khảo sát 322 sinh viên **Trường Đại học Thủ Dầu Một (Bình Dương)** về việc ứng dụng công cụ AI (ChatGPT, Grammarly, QuillBot...) trong học tập đại học. |
+| `VN_HE_Students_Presentation_Competence_RawResponses.csv` & `Coded.csv` | **$N = 281$** | OSF (`osf.io/9tj4h`): Dữ liệu thô Google Forms và bản mã hóa khảo sát 281 sinh viên đại học Việt Nam về năng lực thuyết trình và ứng dụng công nghệ trình chiếu. |
+| `VN_OSF_rwa3t_Open_Education_Reform_VN_HE_JHEPM_OER_HE_Anonymised_Dataset_N227.omv` | **$N = 227$** | OSF (`osf.io/rwa3t`): Bộ dữ liệu khảo sát 227 cán bộ lãnh đạo, giảng viên và chuyên viên tại các **Cơ sở giáo dục đại học Việt Nam** về chính sách Học liệu mở (OER) và cải cách giáo dục số. |
+| `VN_University_Students_Intercultural_Communication_Survey.csv` | **$N = 192$** | OSF (`osf.io/67egk`): Khảo sát 192 sinh viên đại học Việt Nam theo mô hình Nhận thức (`KNO`) – Thái độ (`ATT`) – Kỹ năng (`SKI`) – Tự tin (`CON`). |
+| `VN_University_Learners_Survey_Raw.csv` & `Data.sav` | **$N = 134$** | OSF (`osf.io/5cvqr`): Dữ liệu khảo sát sinh viên tại một trường đại học Việt Nam (kèm file SPSS `.sav` và file câu trả lời gốc). |
+| `VN_OSF_yrudm_VN_Teachers_SJT_Competence_SEC.sav` | **File SPSS `.sav`** | OSF (`osf.io/yrudm`): Bộ dữ liệu kiểm định bài test phán đoán tình huống (Situational Judgement Test - SJT) đánh giá năng lực của **Giáo viên Việt Nam**. |
 
 ---
 

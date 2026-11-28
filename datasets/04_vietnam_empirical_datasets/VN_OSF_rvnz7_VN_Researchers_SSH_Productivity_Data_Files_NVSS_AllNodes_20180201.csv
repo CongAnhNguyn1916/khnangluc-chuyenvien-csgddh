@@ -1,0 +1,1640 @@
+id,Author Name,sex,nationality,ttlitems
+vm.1,Nguyen Ngoc Anh,m,Vietnam,7
+vf.2,Pham N. T. Loan,f,Vietnam,2
+vm.3,Vuong Quan Hoang,m,Vietnam,33
+vm.4,Nguyen Viet Cuong,m,Vietnam,52
+vm.5,Giang Thanh Long,m,Vietnam,16
+vm.7,Pham Hung Hiep,m,Vietnam,4
+vf.6,Nguyen Thi Tuyet Mai,f,Vietnam,6
+vm.12,Nguyen Van Thang,m,Vietnam,11
+vm.10,Pham Quang Minh,m,Vietnam,7
+vm.13,Vu Thanh Tu Anh,m,Vietnam,1
+vm.14,Huynh The Du,m,Vietnam,5
+vm.15,Vo Tri Thanh,m,Vietnam,2
+vf.17,Khuat Thu Hong,f,Vietnam,8
+vm.8,Pham Hoa Hiep,m,Vietnam,1
+vf.11,Tran Thi Tuyet,f,Vietnam,5
+vm.9,Nguyen Van Hiep,m,Vietnam,2
+vm.16,Luu Trong Tuan,m,Vietnam,67
+vm.18,Vo Xuan Vinh,m,Vietnam,23
+vm.19,Pham The Anh,m,Vietnam,1
+vm.20,Nguyen Duc Thanh,m,Vietnam,2
+vf.21,Pham Thi Thu Tra,f,Vietnam,6
+vm.22,Dinh Tuan Minh,m,Vietnam,1
+vm.23,To Trung Thanh,m,Vietnam,2
+vf.24,Le Thi Bich Ngoc,f,Vietnam,2
+vf.25,Tran Thu Hien,f,Vietnam,7
+vm.26,Phan Anh Tu,m,Vietnam,2
+vf.27,Tran Thi Bich,f,Vietnam,6
+vm.28,Nguyen Huu Chi,m,Vietnam,1
+vf.29,Nguyen Thi Xuan Mai,f,Vietnam,1
+vf.30,Ngo Thi Phuong Thao,f,Vietnam,1
+vm.31,Nguyen Phi Lan,m,Vietnam,7
+vm.32,Nguyen Hong Son,m,Vietnam,3
+vm.33,Le Quoc Hoi,m,Vietnam,2
+vm.34,Vu The Long,m,Vietnam,4
+vm.35,Vu Hoang Linh,m,Vietnam,7
+vm.36,Ha Nguyen,m,Vietnam,3
+vf.37,Vuong Thu Trang,f,Vietnam,9
+vm.38,Le Long Hau,m,Vietnam,1
+vm.39,Vuong Quoc Duy,m,Vietnam,1
+vm.40,Truong Dong Loc,m,Vietnam,1
+vm.41,Cao Hao Thi,m,Vietnam,3
+vf.42,Tran Hoang Nhi,f,Vietnam,5
+vm.43,Nguyen Trong Khang,m,Vietnam,1
+vm.44,Truong Minh Huy Vu,m,Vietnam,1
+vm.45,Pham Duy Nghia,m,Vietnam,1
+vm.46,Tran Ngoc Anh,m,Vietnam,12
+vm.47,Nguyen Khac Minh,m,Vietnam,2
+vm.48,Le Dang Trung,m,Vietnam,4
+vm.49,Do Quy Toan,m,Vietnam,9
+vm.50,Phung Duc Tung,m,Vietnam,4
+vm.51,Nguyen Dinh Chuc,m,Vietnam,2
+vm.52,Nguyen Khanh Duy,m,Vietnam,2
+vf.53,Nguyen Thi Hoang Oanh,f,Vietnam,2
+vf.54,Nguyen Thu Hang,f,Vietnam,1
+vm.55,Nguyen Duc Nhat,m,Vietnam,1
+vm.56,Vu Thanh Hung,m,Vietnam,5
+vf.57,Vu Thi Hong Nhung,f,Vietnam,1
+vm.58,Pham Van Dai,m,Vietnam,4
+vm.59,Pham Van Ha,m,Vietnam,7
+vf.60,Nguyen Thi Minh Hoa,f,Vietnam,11
+vm.61,Che Nhu Tuong,m,Vietnam,7
+vm.62,Bui Trinh,m,Vietnam,2
+vf.63,Nguyen Thu Thuy,f,Vietnam,6
+vm.64,Tran Toan Thang,m,Vietnam,2
+vf.65,Tran Giang Linh,f,Vietnam,2
+vm.66,Nguyen Hoang Giang,m,Vietnam,1
+vm.67,Pham Hoang Hai,m,Vietnam,7
+vm.68,Nguyen Quang Phuc,m,Vietnam,2
+vf.69,Truong Thi Thuy Hang,f,Vietnam,1
+vm.70,Nguyen Cong Phuong,m,Vietnam,2
+vm.71,Tran Dinh Khoi Nguyen,m,Vietnam,1
+vf.72,Nguyen Thi Ha Trang,f,Vietnam,1
+vf.73,Nguyen Ngoc Minh,f,Vietnam,3
+vm.74,Tran Nam Binh,m,Vietnam,8
+vm.75,Vu Minh Khuong,m,Vietnam,15
+vm.76,Tran Quang Tuyen,m,Vietnam,23
+vm.77,Bui Anh Tuan,m,Vietnam,3
+vf.78,Pham Thu Phuong,f,Vietnam,5
+vm.79,Vu Van Huong,m,Vietnam,18
+vm.80,Vu Thieu,m,Vietnam,3
+vm.81,Nguyen Thang,m,Vietnam,1
+vm.82,Tran Ngoc Truong,m,Vietnam,1
+vm.83,Tran Tri Dung,m,Vietnam,1
+vf.84,Dau Thuy Ha,f,Vietnam,1
+vm.85,Bui Hai Dang,m,Vietnam,1
+vm.86,Tran Bach Hieu,m,Vietnam,1
+vm.87,Pham Van Duc,m,Vietnam,2
+vm.88,Ho Si Quy,m,Vietnam,1
+vm.89,Dang Hoang Giang,m,Vietnam,1
+vm.90,Nguyen Van Huy,m,Vietnam,2
+vf.91,Pham Lan Huong,f,Vietnam,2
+vf.92,Pham Lan Huong,f,Vietnam,1
+vf.93,Pham Lan Huong,f,Vietnam,1
+vm.94,Nguyen Van Huy,m,Vietnam,2
+vf.95,Nguyen Thi Thu Huong,f,Vietnam,4
+vm.96,Tran Van Kham,m,Vietnam,5
+vf.97,Phuong To Tam,f,Vietnam,3
+vf.98,Quach Thuy Quynh,f,Vietnam,2
+vf.99,Pham Thi Hong Thanh,f,Vietnam,7
+vm.100,Pham Nguyen Huy Hoang,m,Vietnam,1
+vm.101,Pham Anh Tuan,m,Vietnam,1
+vm.102,Nguyen Tho,m,Vietnam,2
+vf.103,Nguyen Thi Minh Trang,f,Vietnam,10
+vm.104,Nguyen Ngoc Thang,m,Vietnam,2
+vm.105,Nguyen Dang Minh,m,Vietnam,6
+vm.106,Nguyen Dinh Tho,m,Vietnam,15
+vf.107,Dang Thuy Duong,f,Vietnam,1
+vm.108,Doan Thanh Tinh,m,Vietnam,9
+vm.109,Tran Thanh Thuy,m,Vietnam,5
+vf.110,Dao Hien Chi,f,Vietnam,1
+vf.111,Hoang Doan Phuong Thao,f,Vietnam,1
+vf.112,Ngo Quynh Chau,f,Vietnam,1
+vm.113,Vu Hoang Nam,m,Vietnam,4
+vm.114,Dang Tung Lam,m,Vietnam,3
+vm.115,Le Quan,m,Vietnam,5
+vm.116,Tran Huu Tuan,m,Vietnam,11
+vm.117,Phung Xuan Nha,m,Vietnam,2
+vm.118,Pham Xuan Hoan,m,Vietnam,2
+vm.119,Ta Huy Hung,m,Vietnam,2
+vf.120,Luu Thi Minh Ngoc,f,Vietnam,2
+vm.121,Cao Dinh Kien,m,Vietnam,4
+vf.122,Le Thai Ha,f,Vietnam,12
+vm.123,Pham Quang Ngoc,m,Vietnam,1
+vm.124,Tran Le Huu Nghia,m,Vietnam,4
+vm.125,Hoang Van Kinh,m,Vietnam,1
+vm.126,Le Hong Hiep,m,Vietnam,6
+vm.127,Nguyen Vu Hong Thai,m,Vietnam,5
+vf.128,Tran Thi Bich Ngoc,f,Vietnam,1
+vm.129,Vu Lam,m,Vietnam,1
+vm.130,Hoang Khac Lich,m,Vietnam,3
+vm.131,Le Van Chon,m,Vietnam,2
+vm.132,Nguyen Anh Quan,m,Vietnam,3
+vf.133,Nguyen Thi Nhung,f,Vietnam,2
+vm.134,Nguyen Tien Thong,m,Vietnam,7
+vf.135,Pham Thi Ly,f,Vietnam,2
+vm.136,Tran Quang Tien,m,Vietnam,2
+vf.137,Vu Thi Thuong,f,Vietnam,1
+vm.138,Chu Minh Hoi,m,Vietnam,0
+vf.139,Luu Thi Bich Ngoc,f,Vietnam,4
+vf.140,Luu Hoang Mai,f,Vietnam,4
+vf.141,Vo Thanh Thao,f,Vietnam,3
+vf.142,Nguyen Thi Dung,f,Vietnam,1
+vm.143,Le Bach Duong,m,Vietnam,3
+vf.144,Bui Thu Huong,f,Vietnam,5
+vf.145,Nguyen Thi Van Anh,f,Vietnam,2
+vf.146,Nguyen Ngoc Huong,f,Vietnam,14
+vm.147,Nguyen Tuan Anh,m,Vietnam,2
+vf.148,Luong Thi Thu Huong,f,Vietnam,2
+vf.149,Dinh Thi Dieu,f,Vietnam,2
+vm.150,Vu Hong Phong,m,Vietnam,1
+vm.151,Bui Ngoc Son,m,Vietnam,5
+vm.152,Le Toan,m,Vietnam,3
+vf.153,Pham Lan Phuong,f,Vietnam,1
+vm.154,Nguyen Quy Thanh,m,Vietnam,3
+vf.155,Nguyen Thi Mai Huong,f,Vietnam,1
+vf.156,Trinh Thi Chung,f,Vietnam,1
+vm.157,Ha Minh TUan,m,Vietnam,4
+vf.158,Dang Phuong Thao,f,Vietnam,1
+vf.159,Ho Thi Thanh Nga,f,Vietnam,4
+vm.160,Le Quoc Vi,m,Vietnam,1
+vm.161,Le Thanh Hai,m,Vietnam,2
+vm.162,Le Van Tinh,m,Vietnam,1
+vm.163,Ly Bao Hiep,m,Vietnam,1
+vf.164,Nguyen Thi Van Ha,f,Vietnam,1
+vf.165,Nguyen Thi Hong Dao,f,Vietnam,2
+vm.166,Truong Dinh Thang,m,Vietnam,5
+vf.167,Vu Thanh Huong,f,Vietnam,2
+vf.168,Nguyen Thi Ngan Hoa,f,Vietnam,2
+vf.169,Nguyen Thi Thanh Tam,f,Vietnam,2
+vm.170,Dao Nguyen Thang,m,Vietnam,3
+vf.171,Nguyen Thi Quynh Trang,f,Vietnam,5
+vm.172,Luong Dinh Hai,m,Vietnam,1
+vm.173,Nguyen Duy Tam,m,Vietnam,1
+vm.174,Pham Tien Thanh,m,Vietnam,3
+vm.175,Truong Thanh Vu,m,Vietnam,1
+vm.176,Le Thanh Tung,m,Vietnam,1
+vm.177,Le Quang Duong,m,Vietnam,1
+vm.178,Kieu Thanh Binh,m,Vietnam,3
+vf.179,Nghiem Thi Ha Van,f,Vietnam,2
+vf.180,Khuat Thi Hong Giang,f,Vietnam,3
+vm.181,Pham Duc Cuong,m,Vietnam,3
+vf.182,Bui Thi Mai,f,Vietnam,2
+vf.183,Nguyen Thi Mai Huong,f,Vietnam,1
+vm.184,Phan Xuan Hao,m,Vietnam,1
+vm.185,Nguyen Lan Cuong,m,Vietnam,5
+vf.186,Lam Thi My Dung,f,Vietnam,2
+vf.187,Nguyen Thi Kim Thuy,f,Vietnam,8
+vm.188,Nguyen Xuan Trach,m,Vietnam,1
+vm.189,Nguyen Huu Nam,m,Vietnam,1
+vm.190,Vu Ngoc Thanh,m,Vietnam,1
+vf.191,Nguyen Thi Thanh Van,f,Vietnam,1
+vm.192,Nguyen Thien Duy,m,Vietnam,1
+vf.193,Nguyen Vu Tu Uyen,f,Vietnam,1
+vf.194,Pham Thi Huong,f,Vietnam,1
+vm.195,Pham Cat Lam,m,Vietnam,1
+vf.196,Phan Hoang Thu Thao,f,Vietnam,1
+vm.197,Phan Ngoc Thach,m,Vietnam,1
+vf.198,Duong Bich Hang,f,Vietnam,1
+vm.199,Tran Ky Phuong,m,Vietnam,2
+vm.200,Vong Thinh Nam,m,Vietnam,1
+vm.201,Nguyen Bao Thanh,m,Vietnam,4
+vm.202,Nguyen The Hue,m,Vietnam,1
+vf.203,Nguyen Thi Tan Loc,f,Vietnam,6
+vf.205,Phan Thi Giac Tam,f,Vietnam,2
+vm.206,Dao The Anh,m,Vietnam,2
+vm.207,Vu Trong Binh,m,Vietnam,2
+vm.208,Hoang Bang An,m,Vietnam,2
+vm.209,Ho Thanh Son,m,Vietnam,1
+vf.210,Khuat Thi Hai Oanh,f,Vietnam,11
+vf.211,Do Quynh Chi,f,Vietnam,3
+vf.212,Pham Quynh Anh,f,Vietnam,1
+vf.213,Nguyen Thi Thuy Minh,f,Vietnam,14
+vf.214,Bui Thi Hong Minh,f,Vietnam,8
+vm.215,Nguyen Pham Muoi,m,Vietnam,1
+vm.216,Ho Dac Nguyen Nga,m,Vietnam,1
+vm.217,Nguyen Minh Tuan,m,Vietnam,4
+vf.218,Nguyen Phuong Anh,f,Vietnam,2
+vm.219,Le Trinh Hai,m,Vietnam,10
+vm.220,Nguyen Ngoc Khanh,m,Vietnam,1
+vf.221,Nguyen Khanh Van,f,Vietnam,1
+vm.222,Tran Van Thuy,m,Vietnam,1
+vf.223,Le Thi Thu Hien,f,Vietnam,1
+vm.224,Vuong Quoc Chien,m,Vietnam,1
+vm.225,Lai Vinh Cam,m,Vietnam,2
+v?.226,Hoang Bac,?,Vietnam,1
+vm.227,Nguyen Thanh Liem,m,Vietnam,3
+vm.228,Nguyen Huu Minh,m,Vietnam,3
+vf.229,La Hai ANH,f,Vietnam,3
+vm.230,Hoang Xuan Trung,m,Vietnam,2
+vm.231,Pham Si Cong,m,Vietnam,7
+vm.232,Nguyen Ngoc Trung,m,Vietnam,2
+vm.233,Pham Thanh Nghi,m,Vietnam,2
+vf.234,Vu Pham Nguyen Thanh,f,Vietnam,2
+vm.235,Le Thuc Duc,m,Vietnam,3
+vf.236,Nguyen Phuong Anh,f,Vietnam,3
+vm.237,Nguyen Ngoc Tho,m,Vietnam,1
+vf.238,Nguyen Le Mai,f,Vietnam,9
+vf.239,Nguyen Phuong An,f,Vietnam,1
+vf.240,Nguyen Quynh Trang,f,Vietnam,16
+vf.241,Nguyen Hai Yen,f,Vietnam,2
+vf.242,Vu Kieu Chau Loan,f,Vietnam,2
+vf.243,Nguyen Thi Thu Nam,f,Vietnam,4
+vm.244,Tran Viet Hoi,m,Vietnam,1
+vm.245,Vu Hoang Duong,m,Vietnam,2
+vf.246,Nham Thi Tuyet Thanh,f,Vietnam,2
+vm.247,Nguyen Viet Hung,m,Vietnam,3
+vm.248,Gian Tu Trung,m,Vietnam,1
+vf.249,Nguyen Thi Thinh,f,Vietnam,1
+vf.250,Vu Song Ha,f,Vietnam,11
+vf.251,Hoang Tu Anh,f,Vietnam,13
+vf.252,Quach Thi Thu Trang,f,Vietnam,5
+vm.253,Tran Hung Minh,m,Vietnam,5
+vf.254,Tran Thanh Tam,f,Vietnam,1
+vf.255,Do Thi Thanh Ha,f,Vietnam,1
+vf.256,Nguyen Thi Hanh,f,Vietnam,9
+vm.257,Nguyen Tuan Anh,m,Vietnam,1
+vf.258,Pham Minh Tam,f,Vietnam,4
+vf.259,Pham Thi Hanh,f,Vietnam,2
+vf.260,Pham Thi Thanh Thuy,f,Vietnam,2
+vf.261,Ho Gia Anh Le,f,Vietnam,4
+vm.262,Le Van Canh,m,Vietnam,2
+vf.263,Ha Quynh Hoa,f,Vietnam,0
+vf.264,Nguyen Thi Hien,f,Vietnam,3
+vm.265,Pham Van Khanh,m,Vietnam,0
+vf.266,Vu Thi Ha,f,Vietnam,1
+vf.267,Vu Thi Thanh Tam,f,Vietnam,3
+vm.268,Nguyen Quang Ha,m,Vietnam,1
+vm.269,Vu Quang Hoi,m,Vietnam,2
+vf.270,Nguyen Tu Phuong,f,Vietnam,5
+vm.271,Bui Hai Thiem,m,Vietnam,4
+vm.272,Tran Thanh Nam,m,Vietnam,5
+vm.273,Vu Manh Loi,m,Vietnam,1
+vm.274,Vu Tuan Huy,m,Vietnam,1
+vf.275,Hoang Lan Anh,f,Vietnam,14
+vm.276,Nguyen Thanh Binh,m,Vietnam,2
+vf.278,Nguyen Thi Lan Huong,f,Vietnam,6
+vf.279,Nguyen Thi Van Hanh,f,Vietnam,1
+vf.280,Nguyen Thi Minh,f,Vietnam,2
+vf.281,Nguyen Vo Thu Huong,f,Vietnam,3
+vm.282,Pham Van Cu,m,Vietnam,5
+vf.283,Vu Kim Chi,f,Vietnam,5
+vm.284,Pham Ngoc Hai,m,Vietnam,1
+vf.285,Pham Thi Thanh Hien,f,Vietnam,7
+vf.286,Tong Thi Huyen Ai,f,Vietnam,2
+vf.287,Nguyen Thi Thuy Hang,f,Vietnam,2
+vm.288,Nguyen An Thinh,m,Vietnam,6
+vm.289,Vu Anh Dung,m,Vietnam,4
+vm.290,Hoang Huy Anh,m,Vietnam,1
+vm.291,Nguyen Cao Huan,m,Vietnam,2
+vf.292,Dang Thi Ngoc Yen,f,Vietnam,2
+vf.293,Thai Quynh Chau,f,Vietnam,1
+vf.294,Tran Thi Ly,f,Vietnam,19
+vf.295,Phan Thi Thanh Hang,f,Vietnam,1
+vf.296,Pham Thi Song Hanh,f,Vietnam,4
+vm.297,Duong Trong Hue,m,Vietnam,4
+vm.298,Vu Hong Tien,m,Vietnam,6
+vm.299,Pham Duy khanh,m,Vietnam,2
+vm.300,Pham Hien,m,Vietnam,1
+vm.301,Tran Ky,m,Vietnam,1
+vm.302,Truong Bach Le,m,Vietnam,1
+vm.303,Bui Phu Hung,m,Vietnam,1
+vf.304,Tran Thi Hai,f,Vietnam,1
+vf.305,Nguyen Thi Nhai,f,Vietnam,3
+vf.306,Pham Thi Lien,f,Vietnam,5
+vf.307,Vu Thi Phuong Thao,f,Vietnam,3
+vm.308,Dang Ha Son,m,Vietnam,2
+vm.309,Ly Trong Dai,m,Vietnam,1
+vm.310,Nguyen Duc Duong,m,Vietnam,1
+vm.311,Nguyen Manh Ha,m,Vietnam,2
+vm.312,Nguyen Phong,m,Vietnam,1
+vm.313,Nguyen Thanh Xuan,m,Vietnam,14
+vf.314,Nguyen Thi Diu,f,Vietnam,1
+vm.315,Phung Thanh Xuan,m,Vietnam,1
+vm.316,Ninh Quang Hai,m,Vietnam,1
+vm.317,Doan Quang Hung,m,Vietnam,2
+vm.318,Nguyen Dang Lam,m,Vietnam,9
+vf.319,To Minh Thu,f,Vietnam,0
+vm.320,Nguyen Cao Nam,m,Vietnam,19
+vm.321,Tran Duc Hiep,m,Vietnam,2
+vf.322,Le Viet Ha,f,Vietnam,1
+vm.323,Nguyen Tu Anh,m,Vietnam,3
+vf.324,Dao Thi Thu Giang,f,Vietnam,1
+vm.325,Nguyen Van Giap,m,Vietnam,5
+vf.326,Tran Ngo Thi Minh Tam,f,Vietnam,1
+vf.327,Nguyen Thi Thuy Dung,f,Vietnam,1
+vf.328,Nguyen Thi Minh Hue,f,Vietnam,2
+vm.329,Nguyen Quoc Viet,m,Vietnam,1
+vm.330,Nguyen Van Phat,m,Vietnam,1
+vm.331,Do Nam,m,Vietnam,1
+vf.332,Nguyen Hoang Diem My,f,Vietnam,2
+vm.333,Bui Duc Tinh,m,Vietnam,3
+vf.334,Bui Thi Tam,f,Vietnam,1
+vm.335,Nguyen Van Toan,m,Vietnam,1
+vm.336,Tran Van Giai Phong,m,Vietnam,10
+vm.337,Bui Dung The,m,Vietnam,2
+vm.338,Mai Van Xuan,m,Vietnam,1
+vf.339,Nguyen Thi Hong Diep,f,Vietnam,1
+vm.340,Bui Dai Thu,m,Vietnam,1
+vm.341,Bach Ngoc Thang,m,Vietnam,1
+vm.342,Le Quang Thanh,m,Vietnam,14
+vm.343,Nguyen Thanh Binh,m,Vietnam,1
+vm.344,Ho Dinh Bao,m,Vietnam,1
+vm.345,Nguyen Phuc Canh,m,Vietnam,2
+vf.346,Bui Hong Thu,f,Vietnam,2
+vm.347,Nguyen Anh Duong,m,Vietnam,1
+vm.348,Le Dong Tam,m,Vietnam,1
+vm.349,Nguyen Trong Co,m,Vietnam,1
+vm.350,Huynh Truong Huy,m,Vietnam,2
+vm.351,Nguyen Hai Hong,m,Vietnam,2
+vm.352,Nguyen Hung Quang,m,Vietnam,1
+vm.353,Phan Tat Hien,m,Vietnam,1
+vm.354,Nguyen Le The Trung,m,Vietnam,1
+vm.355,Chu Lam Thai,m,Vietnam,1
+vm.356,Vu Van Hieu,m,Vietnam,1
+vf.357,Pham Thi Thu Ha,f,Vietnam,1
+vm.358,Tran Van Y,m,Vietnam,1
+vm.359,Bui Quang Thang,m,Vietnam,1
+vf.360,Truong Huyen Chi,f,Vietnam,1
+vm.361,Dao Quang Vinh,m,Vietnam,1
+vf.362,Nguyen Kim Dung,f,Vietnam,4
+vm.363,Pham Trung Ha,m,Vietnam,2
+vm.364,Tran Ngoc Ca,m,Vietnam,1
+vm.365,Nguyen Duc Chinh,m,Vietnam,4
+vm.366,Nguyen Thanh Long,m,Vietnam,1
+vm.367,Nguyen Van Long,m,Vietnam,3
+vf.368,Nguyen Thanh Thuy,f,Vietnam,1
+vm.369,Phan Hao,m,Vietnam,1
+vf.370,Phan Thanh Tu,f,Vietnam,2
+vm.371,Van Ngoc Sang,m,Vietnam,1
+vm.372,Truong Ngoc Thang,m,Vietnam,2
+vf.373,Do Thi Phuong Thao,f,Vietnam,3
+vm.374,Tran Duy Thi,m,Vietnam,1
+vf.375,Tran Thu Thanh,f,Vietnam,1
+vf.376,Trinh Thi Thu,f,Vietnam,5
+vm.377,Huynh Van Phuc,m,Vietnam,1
+vm.378,Hoang Anh Tuan,m,Vietnam,1
+vm.379,Le Quang Canh,m,Vietnam,4
+vm.380,Hoang Truong Giang,m,Vietnam,1
+vm.381,Dang Quang Vinh,m,Vietnam,2
+vm.382,Pham Bao Duong,m,Vietnam,2
+vm.383,Vu Xuan Binh,m,Vietnam,1
+vm.384,Tran Ha Minh Quan,m,Vietnam,2
+vm.385,Tran Duc Vien,m,Vietnam,7
+vm.386,Pham Chi Quang,m,Vietnam,1
+vm.387,Nguyen Quang Vinh,m,Vietnam,1
+vm.388,Dang Xuan Chuong,m,Vietnam,1
+vf.389,Ngo My Tran,f,Vietnam,2
+vm.390,Ngo Quang Mien,m,Vietnam,1
+vm.391,Tran Trong Ha,m,Vietnam,1
+vf.392,Tran Tuyet Nhung,f,Vietnam,1
+vm.393,Nguyen Dong Phong,m,Vietnam,6
+vm.394,Tran Mai Dong,m,Vietnam,2
+vm.395,Nguyen Thanh Lam,m,Vietnam,9
+vf.396,Ly Thi Minh Chau,f,Vietnam,1
+vf.397,Nguyen Thi Phuong Thao,f,Vietnam,3
+vf.398,Vo Thi Ngoc Thuy,f,Vietnam,1
+vf.399,Dang Hoang Minh,f,Vietnam,5
+vm.400,Tran Tuan,m,Vietnam,35
+vf.401,Tran Thu Ha,f,Vietnam,22
+vm.402,Tran Duc Thach,m,Vietnam,50
+vf.403,Nguyen Thi My Loc,f,Vietnam,1
+vf.404,Do Ngoc Khanh,f,Vietnam,1
+vm.405,Nguyen Cao Minh,m,Vietnam,2
+vm.406,Tran Thanh Nam,m,Vietnam,3
+vm.407,Tran Van Cong,m,Vietnam,3
+vf.408,Dang Thi Hai Tho,f,Vietnam,3
+vf.409,Nguyen Thu Trang,f,Vietnam,7
+vf.410,Hoang Thi Tho,f,Vietnam,1
+vm.411,Ho Manh Tung,m,Vietnam,7
+vm.412,Nguyen To Viet Ha,m,Vietnam,4
+vf.204,Bui Thanh Huong,f,Vietnam,8
+vm.277,Nguyen Van Trao,m,Vietnam,1
+vm.413,Pham Thai Hung,m,Vietnam,6
+vm.414,Dang Hoang Hai Anh,m,Vietnam,13
+vf.415,Diep Phan,f,Vietnam,4
+vm.416,Do Huu Hai,m,Vietnam,2
+vf.417,Do Thi Ngoc Quyen,f,Vietnam,2
+vm.418,Duong Minh Duc,m,Vietnam,4
+vm.419,Doan Thanh Tuan,m,Vietnam,0
+vf.420,Nguyen Ha,f,Vietnam,1
+vf.421,Hoang Thi Phuong Thao,f,Vietnam,2
+vf.422,Hoang Thi Thu Huong,f,Vietnam,4
+vf.423,Huong Dinh,f,Vietnam,4
+vm.424,Huynh Ngoc Tai,m,Vietnam,1
+vm.425,Vo Van Lai,m,Vietnam,3
+v?.426,Lam Pham,?,Vietnam,1
+vm.427,Le Nguyen Hau,m,Vietnam,10
+vf.428,Le Thi Thu Huong,f,Vietnam,3
+vm.429,Le Van Ut,m,Vietnam,1
+vm.430,Le Vinh Danh,m,Vietnam,1
+vm.431,Le Van An,m,Vietnam,4
+vm.432,Le Van Cuong,m,Vietnam,22
+vm.433,Leu Tho Bach,m,Vietnam,1
+vf.434,Nguyen Linh,f,Vietnam,4
+vm.435,Luu Quoc Dat,m,Vietnam,3
+vm.436,Nguyen Nam,m,Vietnam,5
+vf.437,Nghiem Phuong Tuyen,f,Vietnam,2
+vm.438,Ngo Vi Dung,m,Vietnam,4
+vm.439,Ngo Viet Liem,m,Vietnam,23
+vm.440,Nguyen Dang Toan,m,Vietnam,3
+vm.441,Nguyen Duy Tung,m,Vietnam,1
+vf.442,Tran Nguyen Minh Hai,f,Vietnam,1
+vf.443,Nguyen Nhu Ngoc,f,Vietnam,2
+vf.444,Nguyen Thanh Huong,f,Vietnam,4
+vf.445,Nguyen Thi Ngoc Diep,f,Vietnam,4
+vf.446,Nguyen Thi Nhan,f,Vietnam,1
+vf.447,Nguyen Thi Phuong Linh,f,Vietnam,1
+vf.448,Nguyen Thi Tuyet Mai,f,Vietnam,2
+vf.449,Nguyen Thi Viet Nga,f,Vietnam,1
+vf.450,Nguyen Thuy Linh,f,Vietnam,2
+vm.451,Nguyen Van Minh,m,Vietnam,1
+vm.452,Nguyen Van Tuan,m,Vietnam,7
+vm.453,Nguyen Van Thanh,m,Vietnam,3
+vm.454,Nguyen Hieu,m,Vietnam,2
+vm.455,Nguyen Khac Giang,m,Vietnam,0
+vm.456,Nguyen Quang Thai,m,Vietnam,0
+vf.458,Nguyen Thi Lan Anh,f,Vietnam,1
+vm.459,Nham Phong Tuan,m,Vietnam,13
+vm.460,Nguyen Nhat Nguyen,m,Vietnam,1
+vm.461,Pham Anh Tuan,m,Vietnam,0
+vm.462,Pham Duy Hien,m,Vietnam,1
+vm.498,Pham Gia Tran,m,Vietnam,2
+vf.463,Pham Huong Giang,f,Vietnam,2
+vm.464,Pham Khanh Nam,m,Vietnam,4
+vf.465,Pham Ngoc Thuy,f,Vietnam,7
+vf.466,Pham Ngoc Tram Anh,f,Vietnam,1
+vm.467,Pham Van Tuan,m,Vietnam,1
+vm.468,Pham Viet hoa,m,Vietnam,1
+vm.469,Phan Chi Anh,m,Vietnam,11
+vf.470,Phan Le Ha,f,Vietnam,6
+vf.471,Pho Phuong Dung,f,Vietnam,3
+vm.472,Phung Minh Tuan,m,Vietnam,1
+vm.473,Tran Anh Dung,m,Vietnam,2
+vm.474,Tran Hoai Nam,m,Vietnam,1
+vm.475,Tran Kien,m,Vietnam,1
+vm.476,Tran Quang Huy,m,Vietnam,4
+vf.477,Tran Thi Minh Phuong,f,Vietnam,1
+vm.478,Dao Minh Truong,m,Vietnam,3
+vm.479,Vu Cong Giao,m,Vietnam,1
+vm.480,Phan Son,m,Vietnam,2
+vm.481,Phan Van Que,m,Vietnam,0
+vm.482,Chu Hoang Long,m,Vietnam,8
+vf.483,Nguyen Quynh Hoa,f,Vietnam,1
+vm.484,Le Anh Duc,m,Vietnam,1
+vf.485,Nguyen Thi Phuong Thao,f,Vietnam,1
+vm.486,Tran Van Thanh,m,Vietnam,1
+v?.487,Le Khanh Ngoc,?,Vietnam,1
+vf.488,Nguyen To Hong Kong,f,Vietnam,2
+vm.489,Dam Quang Minh,m,Vietnam,1
+vf.490,Ngo Thi Phuong Lan,f,Vietnam,1
+vm.491,Nguyen Thanh Tuan,m,Vietnam,1
+vm.492,Bui Tien Dat,m,Vietnam,3
+vf.493,Nguyen Cuc,f,Vietnam,1
+vm.494,Do Ba Khang,m,Vietnam,7
+vf.495,Ngoc Luu,f,Vietnam,1
+vm.496,Pham Ngoc Sang,m,Vietnam,2
+vm.497,Trinh Cong Tam,m,Vietnam,1
+vm.499,Nguyen Duc Lam,m,Vietnam,1
+vm.500,Ho Manh Toan,m,Vietnam,1
+vm.501,Ho Manh Dung,m,Vietnam,1
+vm.502,Nguyen Van Dung,m,Vietnam,1
+vm.503,Nguyen Cong Khuong,m,Vietnam,5
+vm.504,Tran Manh Tuong,m,Vietnam,1
+vf.505,Nguyen Thi Trang,f,Vietnam,1
+vm.506,Pham Minh Tuan,m,Vietnam,1
+vf.507,Do Thi Thu Huyen,f,Vietnam,1
+vm.508,Tran Quang Phuc,m,Vietnam,3
+vf.509,Nong Thi Tien,f,Vietnam,2
+vm.510,Ha Huy Thai,m,Vietnam,3
+vm.511,Phan Duy Thuc,m,Vietnam,1
+vm.512,Le Thanh Tuyen,m,Vietnam,1
+vm.513,Tran Thanh Ha,m,Vietnam,1
+vm.514,Nguyen Van Thich,m,Vietnam,3
+vf.515,Pham Thi Dung,f,Vietnam,1
+v?.516,Pham The Phuong,?,Vietnam,1
+vm.517,Dang Dinh Thoang,m,Vietnam,5
+vm.518,Nguyen Manh Hung,m,Vietnam,3
+vf.519,Hau Nguyen,f,Vietnam,4
+vf.520,Nguyen Thu Huong,f,Vietnam,1
+vm.521,Hieu Pham,m,Vietnam,2
+vm.522,Nguyen Phuong Thai,m,Vietnam,2
+vm.523,Vu Xuan Luong,m,Vietnam,1
+vf.524,Nguyen Thi Minh Huyen,f,Vietnam,1
+vm.525,Le Hong Phuong,m,Vietnam,1
+vf.526,Tran Thai Minh,f,Vietnam,1
+vm.527,Nguyen Trong Can,m,Vietnam,1
+vf.528,Dang Thi Bac Ly,f,Vietnam,1
+vm.529,Trinh Luong Tran,m,Vietnam,11
+vm.530,Lam Tu Trung,m,Vietnam,12
+vf.531,Nguyen Thanh Tam,f,Vietnam,11
+vf.532,La Thi Buoi,f,Vietnam,14
+vm.533,Do Ba Khai,m,Vietnam,1
+vm.534,Truong Trung Kien,m,Vietnam,1
+vm.535,Tran Tuan Anh,m,Vietnam,1
+vf.536,Do Thuy Duong,f,Vietnam,1
+vf.537,Nguyen Kim Thuy,f,Vietnam,3
+vm.538,Tran Dang Hoa,m,Vietnam,1
+vm.539,Tran Dang Khoa,m,Vietnam,1
+vm.540,Le Khac Phuc,m,Vietnam,1
+vm.541,Hoang Duc Binh,m,Vietnam,1
+vf.542,Le Dao Thanh Binh An,f,Vietnam,1
+vm.543,Lam Quoc Dung,m,Vietnam,1
+vf.544,Nguyen Phuong Lien,f,Vietnam,1
+vm.545,Pham Quoc Loc,m,Vietnam,1
+vf.546,Nguyen Phuong Quynh,f,Vietnam,1
+vf.547,Nguyen Thi Hong Diep,f,Vietnam,3
+vm.548,Ho Huu Loc,m,Vietnam,4
+vf.549,Truong Thi Cam Tien,f,Vietnam,1
+vf.550,Nguyen Hoang My Lan,f,Vietnam,1
+vm.551,Do Quoc Anh,m,Vietnam,1
+vf.553,Nguyen Kieu Trang,f,Vietnam,1
+vf.552,Nguyen Thi Kim Quyen,f,Vietnam,2
+vm.554,Nguyen Ngoc Tue,m,Vietnam,1
+vm.555,Nguyen Tuan Phong,m,Vietnam,1
+vf.556,Nguyen Mai Huong,f,Vietnam,1
+vm.557,Chau Thi Da,m,Vietnam,2
+vf.558,Nguyen Thu Nga,f,Vietnam,3
+vm.559,Le Thanh Hung,m,Vietnam,1
+vm.560,Nguyen Thanh Tam,m,Vietnam,4
+vf.561,Dinh Thi Phuong Hoa,f,Vietnam,3
+vm.562,Pham Minh Duyen,m,Vietnam,1
+vm.563,Tran Viet Tiep,m,Vietnam,1
+vf.564,Vu Thi Thu Thuy,f,Vietnam,1
+vf.568,Nguyen T. Thuy,f,Vietnam,1
+vm.565,Nguyen Thanh Phuong,m,Vietnam,1
+vm.566,Nguyen Phuoc Thien,m,Vietnam,1
+vm.567,Huynh Trung Luong,m,Vietnam,1
+vf.569,Le Huynh Nhu,f,Vietnam,1
+vf.570,Pham Thi Tran Huyen,f,Vietnam,1
+vm.571,Nguyen Quang Thuan,m,Vietnam,1
+vf.572,Nguyen Thi Hai Minh,f,Vietnam,1
+vm.573,Do Ta Khanh,m,Vietnam,1
+vm.574,Nguyen An Ha,m,Vietnam,1
+vm.457,Pham Tuan,m,Vietnam,1
+vm.576,Truong Van Tuyen,m,Vietnam,1
+vm.575,Nguyen Truc Le,m,Vietnam,1
+vm.577,Nguyen Duc Lam,m,Vietnam,1
+vf.578,Le Thi Hong Minh,f,Vietnam,2
+vm.579,Le Anh Cuong,m,Vietnam,1
+vm.580,Ho Tu Bao,m,Vietnam,1
+vm.581,Hoang Van Minh,m,Vietnam,1
+vf.582,Kim Bao Giang,f,Vietnam,1
+vf.583,Le Thi Quynh Anh,f,Vietnam,1
+vf.584,Duong Thi Huong,f,Vietnam,2
+vm.585,Pham Minh Khue,m,Vietnam,2
+vf.586,Mai Thi Thuy My,f,Vietnam,1
+vm.587,Bui Quang Thong,m,Vietnam,1
+vm.588,Tran Gia Trung Dinh,m,Vietnam,1
+vm.589,Nguyen Viet Khoi,m,Vietnam,4
+vf.590,Dang Thi Phuong Hoa,f,Vietnam,1
+vf.591,Nguyen Quynh Nga,f,Vietnam,1
+vf.592,Ho Le Phuong Thao,f,Vietnam,1
+vf.593,Lien Le Monkhouse,f,Vietnam,2
+vm.594,Ha Anh Duc,m,Vietnam,1
+vf.595,Luong B Phu,f,Vietnam,1
+vm.596,Tran Vu Hoang,m,Vietnam,1
+vf.597,Dang Thi Huong Giang,f,Vietnam,1
+vm.600,Vu Van Phai,m,Vietnam,1
+vm.601,Nguyen Ngoc Thanh,m,Vietnam,1
+vm.602,Vu Duc Thanh,m,Vietnam,1
+vm.604,Nguyen Viet Thanh,m,Vietnam,1
+vf.605,Nguyen Song Tung,f,Vietnam,1
+vf.606,Luong Thi Tuyen,f,Vietnam,1
+vm.607,Trinh Ngoc Phuong,m,Vietnam,1
+vf.608,Le Thi Hai Ha,f,Vietnam,2
+vf.609,Ta Thi Tinh,f,Vietnam,1
+vf.610,Le Thi Nga,f,Vietnam,1
+vm.611,Nguyen Quy Nghi,m,Vietnam,1
+vf.612,Huong T Thanh,f,Vietnam,1
+vf.613,Phung Thai Minh Trang,f,Vietnam,1
+vf.614,Mai Ngoc Khuong,f,Vietnam,1
+vf.615,Bui Kim Chi,f,Vietnam,5
+vf.616,Vu Thi Thanh Nhan,f,Vietnam,1
+vf.598,Nguyen Thi Thuy Hanh,f,Vietnam,4
+vf.599,Vu Mai Trang,f,Vietnam,1
+vf.603,Le Thi Minh Phuong,f,Vietnam,1
+vf.617,Le Thi Hong Tam,f,Vietnam,1
+vf.618,Hoang Thi Giang,f,Vietnam,1
+vm.619,Vu Vinh Hai,m,Vietnam,1
+vf.620,Ta Quynh Hoa,f,Vietnam,1
+vf.621,Phung Thi My Hanh,f,Vietnam,1
+vf.622,Le Thi Thu Ha,f,Vietnam,1
+vm.623,Nguyen Quang Minh,m,Vietnam,1
+vm.624,Tran Anh Tuan,m,Vietnam,1
+vm.625,Dao Dinh Cham,m,Vietnam,1
+vm.626,Luu The Anh,m,Vietnam,1
+vf.627,Hoang Luu Thu Thuy,f,Vietnam,1
+vm.628,Tran Quoc Bao,m,Vietnam,1
+vm.629,Le Van Huong,m,Vietnam,1
+vm.630,Uong Dinh Khanh,m,Vietnam,1
+vm.631,Tong Phuc Tuan,m,Vietnam,1
+vm.632,Hoang Hai,m,Vietnam,1
+vm.633,Truong Quang Hai,m,Vietnam,1
+vm.634,Pham Van Hoi,m,Vietnam,1
+vm.635,Ngo Duc Tung,m,Vietnam,1
+vf.640,Vo Thi Hien,f,Vietnam,1
+vm.636,Hoang The Ky,m,Vietnam,1
+vf.637,Le Thi Nga,f,Vietnam,1
+vm.641,Nguyen Huu Thanh,m,Vietnam,2
+vm.642,Vu Manh Chien,m,Vietnam,1
+vf.643,Le Nhu Tuyen,f,Vietnam,1
+vm.644,Phan The Cong,m,Vietnam,2
+vm.645,Nguyen Quang Hiep,m,Vietnam,1
+vf.646,Huynh Thi Hong Hanh,f,Vietnam,1
+vm.647,Nguyen Manh Toan,m,Vietnam,1
+vf.649,Nguyen Thu Ha,f,Vietnam,1
+vf.650,Nguyen Hue Minh,f,Vietnam,1
+vf.651,Tran Thi Le Ha,f,Vietnam,1
+vf.648,Dam Thi Phuong Thao,f,Vietnam,1
+vf.638,Tran Thu Huong,f,Vietnam,1
+vf.639,Le Xuan Quynh,f,Vietnam,1
+vm.652,Tran Nhuan Kien,m,Vietnam,4
+vf.653,Tran Thi Hoang Yen,f,Vietnam,1
+vm.654,Le Van Hung,m,Vietnam,1
+vm.655,Dao Le Thanh,m,Vietnam,1
+vf.656,Nguyen Thu Trang,f,Vietnam,1
+vm.657,Le Tuan Anh,m,Vietnam,1
+vf.658,Nguyen Pham Hong Lien,f,Vietnam,1
+vm.659,Huynh Trung Hai,m,Vietnam,1
+vm.660,Tran Thanh Do,m,Vietnam,1
+vf.661,Tran Thi Ngan,f,Vietnam,1
+vm.662,Hoang Anh Tuan,m,Vietnam,2
+vf.663,Do Thi Thuy,f,Vietnam,1
+vm.664,Nguyen Tai Dong,m,Vietnam,1
+vm.665,Tran Tuan Phong,m,Vietnam,1
+vf.666,Nguyen Thi Phuong Mai,f,Vietnam,1
+ff.1001,Nancy K Napier,f,United States,8
+fm.1002,Kirk Smith,m,United States,2
+fm.1003,Johnson R Cao,m,China,1
+fm.1004,Andre Anugerah Pekerti,m,Australia,7
+fm.1005,Mohamed Arouri,m,France,3
+fm.1006,Adel Ben Youssef,m,France,3
+fm.1007,Daniel Westbrook,m,United States,3
+ff.1008,Mardi Dungey,f,Australia,1
+fm.1009,Edmund Malesky,m,United States,3
+fm.1010,Daniel Mont,m,United States,2
+ff.1011,Marrit Van den Berg,f,Netherlands,3
+fm.1012,Robert Lensink,m,Netherlands,6
+fm.1013,Roy Van Der Weide,m,Netherlands,1
+ff.1014,Marleen Marra,f,United Kingdom,1
+fm.1015,Peter Lanjouw,m,Netherlands,4
+fm.1016,Getinet Astatike Haile,m,Ethiopia,1
+ff.1017,Nicola Jones,f,United Kingdom,1
+ff.1019,Monica J. Favia,f,United States,1
+fm.1020,Wade Donald Pfau,m,United States,5
+fm.1021,Yoichi Okita,m,Japan,0
+ff.1022,Bussarawan Puk Teerawichitchainan,f,Thailand,2
+ff.1999,Wiraporn Pothisiri,f,Thailand,1
+fm.1023,Don R. Rahtz,m,United States,1
+fm.1024,Clifford J Shultz,m,United States,2
+ff.1025,Siok Kuan Tambyah,f,Singapore,1
+f?.1026,Kwon Jung,?,South Korea,1
+ff.1027,Sue Ling Lai,f,Taiwan,1
+ff.1028,Hannah Soong,f,Australia,1
+fm.1029,Garry D. Bruton,m,United States,1
+fm.1030,Scott E. Bryant,m,United States,3
+fm.1031,Jacky Fok Loi Hong,m,Macau,2
+fm.1032,Nick J. Freeman,m,United Kingdom,1
+fm.1033,Jerman Rose,m,United States,2
+ff.1034,Chiung-Hui Tseng,f,Taiwan,1
+ff.1035,Supara Kapasuwan,f,Thailand,1
+fm.1036,Dwight H. Perkins,m,United States,0
+fm.1037,David Dapice,m,United States,0
+fm.1038,Eli Mazur,m,United States,0
+fm.1039,Richard Peiser,m,United States,1
+fm.1040,Sanghoon Jung,m,South Korea,1
+fm.1041,Peter Rowe,m,United States,1
+fm.1042,Chris Rowley,m,United Kingdom,2
+ff.1043,Daniele Belanger,f,Canada,4
+ff.1044,Kayoko Ueno,f,Japan,1
+ff.1045,Emiko Ochiai,f,Japan,1
+ff.1046,Melissa Hardesty,f,United States,4
+ff.1047,Melissa Jardine,f,Australia,2
+fm.1048,Timothy Moore,m,Australia,1
+fm.1049,Nick Crofts,m,Australia,1
+ff.1050,Harriet Moseley Phinney,f,United States,1
+ff.1051,Jennifer Hirsch,f,United States,1
+fm.1052,Jonathan A. Batten,m,Australia,3
+fm.1053,Kevin Daly,m,Australia,1
+fm.1054,Craig Ellis,m,Australia,1
+fm.1055,Stephane Guimbert,m,France,1
+ff.1056,Keiko Miwa,f,Japan,1
+fm.1057,James Riedel,m,United States,2
+ff.1058,Paulette Castel,f,France,1
+fm.1059,Enrico Santarelli,m,Italy,7
+fm.1060,Enrico Zaninotto,m,Italy,1
+fm.1061,Gjalt de Jong,m,Netherlands,2
+fm.1062,Hans van Ees,m,Netherlands,2
+fm.1063,R. Quentin Grafton,m,Australia,11
+fm.1064,Tom Kompas,m,Australia,23
+fm.1065,Sajid Anwar,m,Australia,8
+fm.1066,Richard Pomfret,m,Australia,1
+ff.1067,Bacon Anne Marie,f,France,2
+fm.1068,Demeter Fabrice,m,France,1
+fm.1069,Maksim Bano,m,France,1
+fm.1070,Philippe Duringer,m,France,2
+ff.1071,Catherine Helm,f,France,1
+fm.1072,Pierre-Olivier Antoine,m,France,1
+fm.1073,Yukio Dodo,m,Japan,4
+fm.1074,Chabaux François,m,France,1
+ff.1075,Sophie Rihs,f,France,1
+ff.1076,Jun Kimura,f,Japan,1
+fm.1077,Randall Sasaki,m,Japan,1
+fm.1078,Bahaudin G. Mujtaba,m,United States,4
+ff.1079,Natalia Ermasova,f,United States,2
+ff.1080,Dina Clark,f,United States,1
+fm.1081,Sergey Ermasov,m,Russian Federation,1
+ff.1082,Andrea Whittaker,f,Australia,3
+ff.1083,Sri Soejatminah,f,Australia,1
+ff.1084,Brenda S.A. Yeoh ,f,Singapore,8
+ff.1085,Lisa J. Messersmith,f,United States,1
+ff.1086,Katherine Semrau,f,United States,1
+fm.1087,Theodore M. Hammett,m,United States,6
+fm.1088,Douglas Glandon,m,France,1
+ff.1089,Pranee Liamputtong,f,Australia,1
+fm.1090,Philip Hallinger,m,United States,9
+fm.1998,Guy Kellogg,m,United States,1
+fm.1092,Stephen J. Appold,m,United States,2
+fm.1093,Charles Anthony Howard Knight,m,Australia,1
+fm.1091,Curtis M. Jolly,m,United States,3
+fm.1095,Erwin Van der Krabben,m,Netherlands,4
+fm.1096,D. Ary A. Samsura,m,Netherlands,3
+fm.1097,David Christensen,m,Denmark,1
+fm.1098,Hans Schnitzer,m,Austria,2
+fm.1099,James Andrew Giesecke,m,Australia,5
+fm.1100,Gerald Anthony Meagher,m,Australia,1
+ff.1101,Felicity Pang,f,China,1
+fm.1102,Terrill R. Hanson,m,United States,3
+fm.1103,Stuart Locke,m,New Zealand,3
+fm.1104,Krishna Reddy,m,New Zealand,3
+fm.1105,Gerard John Casey,m,Australia,7
+fm.1106,Lachlan MacGregor,m,Australia,1
+fm.1107,Antonio Montresor,m,Italy,3
+ff.1108, Seema Mihrshahi,f,Australia,2
+ff.1109,Beverley-Ann Biggs,f,Australia,16
+fm.1110,Shuo-Yan Chou,m,Taiwan,1
+ff.1111,Tiffany Hui-Kuang Yu,f,Taiwan,1
+ff.1112,Hsiu Mei Wang Chen,f,Taiwan,1
+fm.1113,Luc Hens,m,Belgium,11
+fm.1114,Sizhong Sun,m,Australia,1
+fm.1115,Alain Ayong Le Kama,m,France,1
+ff.1116,Katheline Schubert,f,France,2
+fm.1117,Ali Salman Saleh,m,Qatar,1
+fm.1118,Denis Vinen,m,Australia,1
+fm.1119,Arsalan Safari,m,Qatar,1
+ff.1120,Barbara Barnett,f,United States,2
+fm.1121,Tien-Tsung Lee,m,South Korea,4
+f?.1123,Cheng Shi Shiu,?,China,3
+fm.1124,Dexter Rommell Voisin,m,United States,1
+ff.1125,Wei-Ti Chen,f,China,1
+ff.1126,Yi-An Lo,f,China,1
+ff.1127,S. Catherine Cole,f,United States,1
+fm.1128,Ockie J. H. Bosch,m,Australia,19
+f?.1129,Fung Yen Ong,?,Singapore,1
+f?.1130,Jin Shan Seah,?,Singapore,1
+f?.1131,Athena Succu,?,Singapore,1
+fm.1132,Kwamina E. Banson,m,Australia,6
+ff.1133,Karen Bandeen-Roche,f,United States,3
+ff.1134,Judith K. Bass,f,United States,1
+ff.1135,Danielle German,f,United States,4
+ff.1136,Amy R. Knowlton,f,United States,11
+fm.1137,David A. Ralston,m,United States,5
+ff.1138,Carolyn P. Egri,f,Canada,5
+ff.1139,Reynaud Emmanuelle,f,France,2
+f?.1139,Basil Hetzel,?,Australia,2
+ff.1140,Jane Rosamond Woodward Fisher,f,Australia,37
+ff.1141,Tania Bucic,f,Australia,4
+fm.1142,Aron O'Cass,m,Australia,14
+fm.1143,Nima Heirati,m,United Kingdom,3
+ff.1144,Pip Nicholson,f,Australia,1
+fm.1018,Bahr Weiss,m,United States,6
+ff.1145,Amie Pollack,f,United States,3
+fm.1146,Vurain Tabvuma,m,Zimbabwe,1
+fm.1147,Fabian Homberg,m,United Kingdom,2
+fm.1148,Peter Renshaw,m,Australia,2
+fm.1149,Mark Speece,m,United States,0
+fm.1150,Guus van Westen,m,Netherlands,2
+ff.1151,Annelies Zoomers,f,Netherlands,2
+ff.1152,Roslyn Hickson,f,Australia,1
+fm.1153,Markus Schmidt,m,Austria,1
+fm.1154,Wei Wei,m,China,1
+f?.1155,Anan Polthanee,?,Thailand,1
+fm.1156,Sophal Chuong,m,Cambodia,1
+f?.1157,Li-juan Qiu,?,China,1
+fm.1158,Poramate Banterng,m,Thailand,1
+fm.1159,Stefan Glaser,m,Austria,1
+f?.1160,Ralph Gretzmacher,?,Austria,1
+ff.1161,Veronika Hager,f,Austria,1
+f?.1162,Edwin de Korte,?,Cambodia,1
+ff.1163,Ying-hui Li,f,China,1
+fm.1164,Ro Sophoanrith,m,Cambodia,1
+fm.1165,Zeng-yan Zhang,m,China,1
+fm.1166,Hai-fei Zhou,m,China,1
+fm.1168,Dietrich Schmidt-Vogt,m,Germany,3
+fm.1169,Stephen J. Leisz,m,United States,6
+fm.1167,Agyenim Boateng,m,United Kingdom,5
+fm.1170,Ole Mertz,m,Denmark,5
+fm.1171,Andreas Heinimann,m,Switzerland,3
+fm.1172,Thiha Thiha,m,Thailand,2
+fm.1173,Peter Messerli,m,Switzerland,2
+fm.1174,Michael Epprecht,m,Switzerland,3
+fm.1175,Martin Hardiono,m,Indonesia,1
+fm.1176,Christopher Gan,m,New Zealand,2
+fm.1177,Baiding Hu,m,New Zealand,2
+fm.1178,Stephen T.T. Teo,m,Australia,4
+ff.1179,Terri Mylett,f,Australia,1
+fm.1180,Frank Janssen,m,Belgium,3
+ff.1181,Marine Falize,f,Belgium,1
+fm.1182,Tetsushi Sonobe,m,Japan,4
+fm.1183,Keijiro Otsuka,m,Japan,2
+fm.1184,Gerhart Braunegg,m,Austria,1
+fm.1185,P. Joakim Westerholm,m,Australia,1
+fm.1186,Georg Cadisch,m,Germany,5
+ff.1187,Sarah Hanieh,f,Australia,11
+ff.1188,Alysha de Livera,f,Australia,1
+ff.1189,Julie Anne Simpson,f,Australia,11
+fm.1190,Ib Christian Bygbjerg,m,Denmark,1
+ff.1191,Hanne Overgaard Mogensen,f,Denmark,1
+ff.1193,Nancy L Van Devanter,f,United States,2
+ff.1194,Pritika Kumar,f,United States,1
+ff.1195,Frances Stillman,f,United States,2
+fm.1196,Bryan Weiner,m,United States,1
+ff.1197,Donna Shelley,f,United States,5
+ff.1198,Nigar Hashimzade,f,United Kingdom,1
+fm.1199,Gareth Myles,m,United Kingdom,1
+ff.1200,Sarah Turner,f,Canada,2
+ff.1201,Kate Trincsi,f,Canada,1
+fm.1202,Chia-Nan Wang,m,Taiwan,1
+f?.1203,Han-Sung Lin ,?,Taiwan,1
+fm.1204,Hsien-Pin Hsu,m,Taiwan,1
+f?.1205,Tsung-Fu Lin,?,Taiwan,1
+fm.1206,Stale Navrud,m,Norway,7
+fm.1207,Bob Baulch,m,United States,4
+fm.1208,Paul Shaffer,m,Canada,1
+fm.1209,Lee Hiro,m,Japan,0
+fm.1210,Philip Bodman,m,Australia,3
+ff.1211,Maria Emilinda T. Mendoza,f,Philippines,1
+f?.1212,Heng Naret,?,Cambodia,1
+fm.1213,"Vicente G. Ballaran, Jr.",m,Philippines,1
+ff.1214,Jaimie Kim B. Arias,f,Philippines,1
+ff.1215,Sylvia Rodger,f,Australia,1
+fm.1216,Stefano Bosi,m,France,4
+fm.1217,Svein Ottar Olsen,m,Norway,1
+fm.1218,Dale Weldeau Jorgenson,m,United States,6
+ff.1219,Laurel Kendall,f,United States,3
+fm.1220,Jonathan Rigg,m,Singapore,2
+fm.1221,Ray Hilborn,m,United States,1
+fm.1222,Nigel J. Barrett,m,Australia,2
+fm.1223,Kenneth E. Miller,m,Australia,1
+fm.1224,Edward Cohen,m,United States,1
+ff.1225,Alice M Hines,f,United States,1
+f?.1226,M. Lippe,?,Germany,1
+fm.1227,Andreas Neef,m,Germany,1
+ff.1228,Thomas H. Hilger,f,Germany,4
+ff.1230,Linda Brennan,f,Australia,1
+fm.1231,Lukas Parker,m,Australia,1
+fm.1232,Michael Florian,m,Germany,1
+fm.1233,Julio Davila Muro,m,France,2
+ff.1234,Helen Ross ,f,Australia,5
+fm.1235,Jeffrey Coutts,m,Australia,4
+fm.1236,Abe de Jong,m,Netherlands,1
+fm.1237,Rezaul Kabir,m,United Kingdom,1
+ff.1238,Kelcey Jane Stratton,f,United States,3
+ff.1239,Alexis Christine Edwards,f,United States,1
+ff.1240,Cassie Overstreet,f,United States,1
+ff.1241,Lisa Richardson,f,Australia,9
+ff.1242,Ananda Beth Amstadter,f,United States,10
+fm.1243,Fausto Marincioni,m,Italy,2
+fm.1244,Rajib Shaw,m,India,3
+ff.1245,Amanda R Cooklin,f,Australia,1
+ff.1246,Lyndall Strazdins,f,Australia,2
+ff.1247,Elizabeth Mary Westrupp,f,Australia,1
+ff.1248,Liana S Leach,f,Australia,1
+ff.1249,Jan M Nicholson`,f,Australia,1
+ff.1250,Veerle Vanacker,f,Belgium,3
+fm.1251,Anton Van Rompaey,m,Belgium,2
+ff.1252,Christine Hall,f,United Kingdom,1
+ff.1253,Roxann Roberson-Nay,f,United States,1
+ff.1254,Erin C. Berenz,f,United States,4
+fm.1255,Ron Acierno,m,United States,9
+f?.1256,Frederic Tournemaine,?,Thailand,1
+ff.1257,Zarah Rahman,f,United States,1
+fm.1258,Mark Ross Emerson,m,United States,1
+ff.1259,Laurie Schwab Zabin,f,United States,2
+fm.1285,David Saltmarsh,m,Australia,2
+fm.1260,Sumeet Saksena,m,United States,1
+fm.1261,Jefferson M. Fox,m,United States,4
+fm.1286,Chris Nyland,m,Australia,2
+ff.1287,Margaret Vickers,f,Australia,2
+fm.1262,James H. Spencer,m,United States,2
+f?.1263,Miguel Castrence,?,United States,1
+fm.1264,Michael R. DiGregorio,m,United States,1
+f?.1265,Nargis Sultana,?,United States,1
+ff.1266,Melissa L. Finucane,f,United States,1
+fm.1267,Roger Few,m,United Kingdom,2
+ff.1268,Inka Barnett,f,United Kingdom,1
+ff.1269,Proochista Ariana,f,United Kingdom,1
+fm.1270,Stavros Petrou,m,United Kingdom,1
+ff.1271,Mary E. Penny,f,United Kingdom,2
+fm.1272,S. Galab,m,India,1
+fm.1274,Javier A Escobal,m,Peru,1
+ff.1275,Emma Plugge,f,United Kingdom,1
+ff.1276,Jo Boyden,f,United Kingdom,1
+fm.1277,Timothy Jeonglyeol Lee,m,Japan,1
+fm.1278,Fariborz Moshirian,m,Australia,2
+fm.1279,Bohui Zhang,m,China,2
+fm.1280,Martin Mulenga,m,United Kingdom,1
+fm.1281,Andrei A. Levchenko,m,United States,2
+fm.1282,Claudio Raddatz,m,Chile,1
+fm.1283,Yoshiki Matsui,m,Japan,8
+fm.1284,Udomsak Seenprachawong,m,Thailand,1
+fm.1300,Michael Graeme Garner,m,Australia,1
+fm.1301,Iain J. East,m,Australia,1
+ff.1302,Sharon E. Roche,f,Australia,1
+fm.1288,Fredric William Swierczek,m,United States,2
+fm.1289,Ian Coxhead,m,United States,4
+fm.1303,Conrado Jr R Ruiz,m,Philippines,2
+fm.1290,Atif Rahman,m,Pakistan,3
+ff.1304,Sujitra Chodnok,f,South Korea,2
+ff.1305,Nor Hidayu binti Mohd Salimi,f,Malaysia,2
+fm.1291,Peter Bower,m,United Kingdom,1
+ff.1306,Christine Powell Ogbue,f,United States,1
+fm.1292,Stanley Luchters,m,Australia,3
+fm.1307,Colin P. Flynn,m,United States,1
+fm.1293,Mohammad Taghi Yasamy,m,Iran,1
+fm.1294,Shekhar Saxena,m,India,1
+fm.1295,Waquas Waheed,m,United Kingdom,1
+fm.1296,Ayman Bahjat Abdallah,m,Jordan,2
+ff.1297,Nilmini Wickramasinghe,f,Australia,4
+fm.1298,Jeff Madura,m,United States,2
+fm.1308,Kabini Sanga,m,New Zealand,2
+ff.1309,Ellen J. Van Loo,f,Belgium,1
+ff.1310,Zuzanna Pieniak,f,Belgium,1
+fm.1311,Wim Verbeke,m,Belgium,1
+fm.1312,Wolfgang Haider,m,Canada,2
+fm.1313,Hans Stubbe Solgaard,m,Denmark,4
+fm.1314,Lars Ravn-Jonsen,m,Denmark,2
+ff.1315,Eva Roth,f,Denmark,3
+fm.1316,Alan G. Robinson,m,United States,2
+fm.1317,Shuangge Steven Ma,m,United States,2
+ff.1318,Jennifer Prah Ruger,f,United States,3
+fm.1319,Mathijs A. van Dijk,m,Netherlands,1
+fm.1320,Steven Lim,m,New Zealand,6
+fm.1321,Toshiro Kiura,m,Japan,1
+fm.1322,Seiko Shirasaka,m,Japan,1
+fm.1323,Takashi Maeno,m,Japan,1
+fm.1324,Kambiz E. Maani,m,Australia,2
+fm.1336,Yehuda Baruch ,m,United Kingdom,3
+fm.1337,Jacob L. Cybulski,m,Australia,1
+ff.1338,Susan Keller,f,Australia,1
+fm.1339,Rui Pedroso,m,Germany,1
+fm.1340,Lars Ribbe,m,Germany,1
+fm.1341,Chi-Chur Chao,m,Australia,4
+fm.1342,Pasquale Sgro,m,Australia,9
+fm.1343,Munirul Nabin,m,Australia,8
+ff.1344,Claudia Koon Ghee Wee,f,Australia,1
+fm.1345,Mathew Chylinski,m,Australia,1
+fm.1346,Gavin Northey,m,Australia,2
+fm.1347,Yi-Hsien Wang,m,China,1
+ff.1348,Fu-Ju Yang,f,China,1
+f?.1349,Watcharamon Kongkhunthian,?,Thailand,1
+fm.1350,Supunnee Leauboonshoo,m,Thailand,2
+fm.1351,Barry Reilly,m,United Kingdom,4
+fm.1352,Marijke D'Haese,m,Belgium,1
+ff.1353,Jacinta Lemba,f,Kenya,1
+fm.1354,Luc D'Haese,m,Belgium,1
+ff.1355,Yoko Niimi,f,Japan,1
+fm.1356,Yoshi Takahashi,m,Japan,5
+ff.1357,Martha Starr,f,United States,1
+ff.1358,Karen Wynter,f,Australia,5
+fm.1299,David Newton,m,United Kingdom,1
+fm.1325,Terry Dwyer,m,Australia,7
+ff.1326,Siew Mee Barton,f,Australia,1
+ff.1359,Heather Rowe,f,Australia,4
+fm.1327,Ryan Kling,m,United States,3
+fm.1328,Trevor Breusch,m,Australia,2
+fm.1329,Michael Ward,m,United States,3
+fm.1330,Mark J. Holmes,m,New Zealand,2
+fm.1331,Massimo Sarti,m,Italy,1
+ff.1332,Ying Xu,f,China,2
+fm.1333,Yuqing Xing,m,China,1
+fm.1334,Ari Kokko,m,Sweden,1
+ff.1360,Jill Zarestky,f,United States,1
+ff.1335,Tina Sanghvi,f,Bangladesh,1
+ff.1361,Luann Martin,f,United States,1
+ff.1362,Nemat Hajeebhoy,f,United States,2
+fm.1363,Mohammad Faisal Ahammad,m,India,1
+fm.1364,Afam Ituma,m,Nigeria,1
+fm.1365,Elena Antonacopoulou,m,United Kingdom,1
+fm.1366,Teweldebrhan Hailu Abrha,m,Ethiopia,1
+ff.1367,Yewelsew Abebe,f,Ethiopia,1
+fm.1368,Mohammad Raisul Haque,m,Bangladesh,1
+fm.1369,Sumitro Roy,m,Bangladesh,1
+fm.1370,Robert Funnell,m,Australia,1
+fm.1371,Thongsa Sayavongkhamdy,m,Lao People's Democratic Republic,1
+fm.1372,Vincent Lynn Meek,m,Australia,1
+fm.1373,Steven Grover,m,United States,1
+ff.1374,Sylvie Fanchette,f,France,1
+ff.1375,Lakshmi Iyer,f,India,2
+fm.1374,Romel M.Carlos,m,Philippines,1
+fm.1376,Gerard Govers,m,Belgium,1
+ff.1377,Birgit Schmook,f,United States,2
+fm.1377,Tun Lin Moe,m,United States,1
+fm.1378,Obaid Hamid,m,Australia,2
+fm.1379,Howard H. Frederick,m,United States,1
+fm.1380,Hamish Muray,m,Australia,1
+fm.1381,Harminder Singh,m,India,1
+fm.1382,Khaled Hussainey,m,Egypt,1
+ff.1384,Marry Mitchell,f,United States,1
+ff.1385,Mary D Bruce,f,United States,1
+fm.1386,Tobias Boehmer,m,Germany,1
+fm.1387,Wayne Fallon,m,Australia,1
+ff.1388,Eleanor Marschke,f,United States,1
+fm.1389,Frank J. Cavico,m,United States,1
+ff.1412,Phavaphan Sivaraks,f,Thailand,1
+fm.1390,Won Joong Kim,m,South Korea,2
+ff.1391,Leona Little Soldier,f,United States,1
+fm.1391,Chokchai Yuenyong,m,Thailand,3
+ff.1413,Anna Edgerton,f,United States,1
+fm.1414,Nick Ditmore,m,United States,1
+fm.1392,Alexander Yuskavage,m,United States,1
+fm.1393,Jason DeBacker,m,United States,2
+fm.1394,Bradley T. Heim,m,United States,2
+fm.1395,Narasimhan Srinivasan,m,India,4
+fm.1396,Olivier Furrer,m,Switzerland,3
+fm.1397,David Brock,m,South Africa,3
+ff.1398,Ruth Alas,f,Estonia,2
+fm.1399,Florian Wangenheim,m,Germany,4
+fm.1400,Fidel León Darder,m,Spain,3
+ff.1401,Christine Kuo,f,Taiwan,3
+fm.1402,Vojko Potocan,m,Slovenia,3
+ff.1403,Audra I. Mockaitis,f,New Zealand,2
+ff.1404,Erna Szabo,f,Austria,2
+fm.1405,Jaime Ruiz Gutiérrez,m,Colombia,3
+fm.1406,Arif Butt,m,Pakistan,4
+fm.1407,Ian Palmer,m,Australia,3
+ff.1408,Irina Naoumova,f,United States,4
+fm.1409,Tomasz Lenartowicz,m,United States,3
+ff.1410,Arunas Starkus,f,Lithuania,3
+fm.1411,Tevfik Dalgic,m,United States,3
+fm.1426,Mario Molteni,m,Italy,3
+fm.1415,Winai Wongsurawat,m,Thailand,1
+ff.1416,Suwatana Charoensuk,f,Thailand,1
+ff.1427,María Teresa de la Garza Carranza,f,Mexico,3
+ff.1417,Kelsi Kriitmaa,f,Canada,1
+ff.1418,Doreen Rosenthal,f,Australia,2
+ff.1428,Isabelle Maignan,f,United States,3
+fm.1429,Francisco Barros Castro,m,Portugal,3
+fm.1430,Yong-lin Moon,m,South Korea,4
+ff.1431,Jane Tersptra Tong Lai Yee,f,Malaysia,3
+ff.1432,Marina Dabi?,f,Croatia,3
+fm.1433,Yongjuan Li,m,China,3
+fm.1434,Wade Danis,m,United States,3
+ff.1435,Maria Kangasniemi,f,Finland,2
+fm.1419,Dilal Saundage,m,Australia,1
+ff.1420,Emanuela Carbonara,f,Italy,1
+ff.1421,Victoria K. Ngo,f,United States,2
+fm.1422,David L. Sang,m,Australia,1
+fm.1423,Walter Nonneman,m,Belgium,2
+fm.1424,Marcus Ho,m,Australia,1
+ff.1425,Penny Frow,f,United Kingdom,1
+fm.1436,Mahfooz Ansari,m,Canada,4
+ff.1437,Liesl Riddle,f,United States,2
+ff.1438,Laurie Milton,f,Canada,3
+fm.1439,Sarath Delpachitra,m,Sri Lanka,4
+fm.1440,Detelin Elenkov,m,United States,2
+ff.1441,Ilya Girson,f,United Kingdom,3
+fm.1470,Simon Cottrell,m,Australia,1
+fm.1442,Modesta Gelbuda,m,Denmark,1
+ff.1443,Prem Ramburuth,f,Australia,3
+ff.1444,Tania Casado,f,Brazil,4
+fm.1471,Chris Ryan,m,Australia,5
+ff.1472,Jenny Cave,f,Australia,2
+ff.1445,Ana Maria Rossi,f,Brazil,3
+ff.1446,Malika Richards,f,United States,4
+ff.1447,Cheryl Van Deusen,f,United States,1
+fm.1473,Adrian Payne,m,Australia,1
+ff.1448,Ping-Ping Fu,f,Hong Kong,4
+ff.1449,Moureen Tang,f,Hong Kong,2
+ff.1450,Paulina Man Kei Wan,f,Hong Kong,2
+ff.1451,Chay-Hoon Lee,f,Singapore,3
+fm.1452,Ho-Beng Chia,m,Singapore,4
+fm.1453,Yongquin Fan,m,Singapore,3
+fm.1474,Martin Hayden,m,Australia,1
+fm.1454,Alan Wallace,m,United States,2
+fm.1475,Irvine Kim Neil,m,United States,3
+fm.1476,Yoshihisa Shimizu,m,Japan,3
+fm.1455,Jorge C. Jesuino,m,Portugal,2
+fm.1456,Katsuhiko Shimizu,m,Japan,1
+fm.1457,Jose Pla-Barber,m,Spain,1
+fm.1458,Joel Nicholson,m,United States,1
+fm.1459,Mark Webber,m,United States,2
+ff.1460,Sylvia Schroll-Machl,f,Germany,1
+ff.1477,Caroline Herbelin,f,France,1
+ff.1478,Danielle Labbé,f,Canada,2
+fm.1479,Ragui Assaad,m,Egypt,1
+ff.1480,Deborah Levison,f,United States,1
+ff.1461,Charlotte M. Karam,f,Lebanon,1
+fm.1481,Thomas J. Ballatore,m,United States,2
+ff.1482,Cathy Dichmont,f,South Africa,1
+fm.1483,André Eric Punt,m,South Africa,1
+fm.1484,An Deng,m,China,1
+fm.1485,Huseyin Cagri Saglam,m,Turkey,3
+fm.1486,Agah Turan,m,Turkey,1
+ff.1487,Christine Padoch,f,United States,4
+ff.1462,Janet Bishop,f,Australia,1
+fm.1463,Peter Gooday,m,Austria,1
+fm.1488,Rob Cramb,m,Australia,2
+ff.1464,Yemin Ye,f,Australia,1
+fm.1465,Shijie Zhou,m,China,1
+ff.1466,Nathalie Van Vliet,f,Denmark,1
+fm.1467,Tobias Langanke,m,Denmark,1
+fm.1468,Unai Pascual,m,United Kingdom,1
+ff.1469,Cristina Adams,f,Brazil,1
+fm.1500,Jean-Christophe Castella,m,France,1
+fm.1501,Lars Jørgensen,m,Denmark,1
+fm.1502,Torben Birch-Thomsen,m,Denmark,1
+ff.1503,Cornelia Hett,f,Germany,1
+ff.1504,Thilde Bech-Bruun,f,Denmark,3
+ff.1505,Amy Ickowitz,f,United States,1
+fm.1506,Kono Yasuyuki,m,Japan,3
+fm.1507,Wolfram Dressler,m,Australia,2
+fm.1508,Alan D. Ziegler,m,United States,3
+ff.1509,Kanok Rerkasem,f,Thailand,1
+fm.1489,Håkan Berg,m,Sweden,6
+fm.1491,Wenresti G. Gallardo,m,Philippines,1
+fm.1490,Volker Hoffmann,m,Germany,1
+ff.1492,Jane Torr,f,Australia,1
+fm.1493,Lars-Åke Persson,m,Sweden,3
+fm.1494,Jan Erik Lindberg,m,Sweden,1
+fm.1495,Torbjörn Lundh,m,Sweden,1
+fm.1496,Mats Målqvist,m,Sweden,3
+ff.1510,Carol J. P. Colfer,f,United States,1
+fm.1497,Leif Eriksson,m,Sweden,4
+ff.1498,Charlotte Berg,f,Sweden,1
+fm.1499,Lars Wallin,m,Sweden,4
+ff.1600,Katarina Ekholm Selling,f,Sweden,2
+fm.1511,Michael Hitchcock,m,Ireland,1
+fm.1601,Ashim Das Gupta,m,India,1
+ff.1512,Simone Wesner,f,United Kingdom,1
+ff.1602,Agnes Ekman Söderholm,f,Sweden,1
+fm.1603,Uwe Ewald,m,Sweden,2
+ff.1604,Anna-Sara Söderström,f,Sweden,1
+ff.1514,Donyaprueth Krairit,f,Thailand,1
+ff.1513,Aya Suzuki,f,Japan,1
+ff.1605,Ann Catrine Eldh,f,Sweden,1
+ff.1515,Emily F. Gregory,f,United States,1
+ff.1516,Susan M. Gross,f,United States,1
+ff.1517,Arlene Manns Butz,f,United States,1
+fm.1606,Sena De Silva,m,Sri Lanka,1
+ff.1518,Sara B. Johnson,f,United States,1
+fm.1519,Olivier Bruno,m,France,1
+fm.1520,Benoît Masquin,m,France,1
+fm.1521,Paul Glewwe,m,United States,4
+ff.1607,Rose Anne Dana,f,France,3
+ff.1522,Catherine Locke,f,United States,2
+ff.1523,Kathryn M.Yount,f,United States,6
+fm.1608,Vatcharapol Sukhotu,m,Thailand,1
+ff.1524,Kathleen H. Krause,f,United States,2
+ff.1525,Sydney Ruth Schuler,f,United States,1
+ff.1526,Kristin VanderEnde,f,United States,4
+fm.1527,Michael R. Kramer,m,United States,1
+ff.1609,Sidney Schuler,f,United States,6
+ff.1610,Eleni Petraki,f,Greece,1
+ff.1611,Melissa Marschke,f,Canada,1
+fm.1612,Derek Armitage,m,Canada,1
+fm.1613,Antonio Angelino,m,Italy,1
+fm.1614,Hein Mallee,m,Netherlands,1
+ff.1615,Felicitas Evangelista,f,Australia,2
+ff.1620,Sarah Bilsky,f,United States,1
+ff.1616,Isaline Jadin,f,Belgium,1
+fm.1621,David A. Cole,m,United States,2
+ff.1617,Eleanor Hayes-Larson,f,United States,1
+ff.1623,Tammy L. Dukewich,f,United States,1
+ff.1618,Lauretta E Grau,f,United States,1
+fm.1619,Kaveh Khoshnood,m,United States,1
+fm.1630,Russell C Barbour,m,United States,1
+fm.1631,Robert Heimer,m,United States,1
+ff.1624,Nina C. Martin,f,United States,1
+f?.1632,Buddhi U. W. P. Lokuketagoda,?,Sri Lanka,1
+ff.1622,Keneisha Sinclair-McBride,f,United States,1
+fm.1633,Neil Thalagala,m,Sri Lanka,1
+ff.1625,Kathryn Roeder,f,United States,1
+f?.1634,Pushpa Fonseka,?,Sri Lanka,1
+ff.1626,Julia Felton,f,United States,1
+fm.1627,Carlos Tilghman-Osborne,m,United States,1
+ff.1628,Amy Weitlauf,f,United States,1
+ff.1629,Melissa A. Maxwell,f,United States,1
+fm.1635,Kent Olson,m,United States,1
+ff.1640,Huaiyu Wang,f,China,1
+ff.1636,Emilia Bellucci,f,Australia,1
+ff.1641,Paule Moustier,f,France,6
+ff.1637,Mandy Lupton,f,Australia,1
+fm.1528,Gerald W Fry,m,United States,1
+fm.1638,James Watters,m,Australia,1
+ff.1643,Maite Guardiola,f,Spain,1
+fm.1644,Thomas W. Giambelluca,m,United States,1
+fm.1639,Philippe Apparicio,m,Canada,3
+ff.1645,Deborah Lawrence,f,United States,1
+ff.1650,Anne-Marie Séguin,f,Canada,1
+fm.1651,Shawn M. Landry,m,United States,2
+ff.1529,Sununta Siengthai,f,Thailand,1
+fm.1646,Nizar Allouch,m,United Kingdom,1
+fm.1652,Dean G Kilpatrick,m,United States,7
+fm.1530,Henrik Lindhjem,m,Norway,1
+fm.1531,Steven H. Aggen,m,United States,2
+fm.1653,Mario Thomas Gaboury,m,United States,5
+fm.1647,Michael Palmer,m,Australia,1
+fm.1648,Diego Naziri,m,Italy,1
+ff.1654,Kathryn A. Conrad,f,United States,1
+ff.1655,Jenna L. McCauley,f,United States,2
+ff.1656,Vida Siahtiri,f,Iran,2
+fm.1657,Ian Glover,m,United Kingdom,1
+fm.1658,Aditya Goenka,m,India,1
+fm.1659,Hippolyte d’Albis,m,France,1
+fm.1700,Pascal Gourdel,m,France,1
+fm.1701,Selman Erol,m,Turkey,1
+ff.1702,Bridie Kent,f,United Kingdom,2
+ff.1703,Bernice Redley,f,Australia,4
+f?.1704,Nyree J. Taylor,?,Australia,2
+ff.1705,Hoda Moghimi,f,Australia,3
+ff.1706,Mari Botti,f,Australia,4
+ff.1707,Kimberley Coleman,f,Australia,1
+ff.1532,Pamela L Perrewé,f,United States,1
+ff.1649,Magali Aubert,f,France,1
+ff.1533,Donna E Ledgerwood,f,United States,1
+ff.1708,Henrica A. F. M. Jansen,f,Netherlands,1
+fm.1670,Jean-Marie Codron,m,France,1
+ff.1534,Ruth C May,f,United States,1
+fm.1708,Boyd W. Fuller,m,Canada,1
+f?.1709,Tuo-Yen Tseng,?,China,1
+fm.1671,Don Des Jarlais,m,United States,3
+ff.1710,Sarah Keithly,f,United States,1
+fm.1535,Kamel Mellahi,m,United Kingdom,1
+fm.1672,Kamyar Arasteh,m,United States,2
+fm.1673,Jonathan Feelemyer,m,United States,2
+fm.1674,Douglas D. Heckathorn,m,United States,1
+ff.1676,Marianne Periese,f,France,2
+fm.1677,Jean Pierre Moles,m,France,2
+ff.1711,Jin Jianjun,f,China,1
+fm.1675,Didier Laureillard,m,France,2
+f?.1712,Gao Yiwei,?,China,1
+fm.1678,Nicolas Nagot,m,France,2
+f?.1713,Wang Xiaomin,?,China,1
+fm.1536,Harald Herrig,m,France,1
+fm.1714,Michael Cameron,m,New Zealand,2
+fm.1537,Jishnu Das,m,United States,2
+fm.1715,Prema-chandra Athukorala,m,Sri Lanka,1
+ff.1538,Karen Shaines,f,United States,1
+ff.1716,Rachel L. Ellett,f,United States,1
+ff.1539,Sowmya Srikant,f,India,1
+ff.1717,Jennifer Esperanza,f,United States,1
+fm.1718,Osman Z. Barnawi,m,Saudi Arabia,2
+fm.1719,Fredrik Carlsson,m,Sweden,2
+fm.1720,Olof Johansson-Stenman,m,Sweden,2
+fm.1540,Richard M. Friend,m,United States,3
+ff.1721,Paula Lorgelly,f,New Zealand,2
+ff.1722,Lisa H Amir,f,Australia,1
+ff.1723,Jenny Proimos,f,Australia,1
+fm.1725,Sanjeeva Ranasinha,m,India,1
+ff.1726,Harriet Hiscock,f,Australia,1
+ff.1727,Jordana K. Bayer,f,Australia,1
+fm.1728,Warren Cann,m,Australia,1
+fm.1724,Jose Antonio Pedrosa-Garcia,m,Spain,1
+fm.1679,Davide Secchi,m,Italy,1
+fm.1680,Andreas Georgiadis,m,United Kingdom,1
+ff.1681,Liza Benny,f,United Kingdom,1
+fm.1682,Sheikh Galab,m,India,1
+ff.1683,Prudhvikar Reddy,f,India,1
+fm.1684,Tassew Woldehanna,m,Ethiopia,2
+ff.1685,Shibani Kulkarni,f,India,1
+ff.1686,Usha Ramakrishnan,f,India,1
+fm.1687,Kirk A. Dearden,m,United States,1
+ff.1687,Helena Pachón,f,Colombia,1
+fm.1688,Rajesh P. Narayanan,m,United States,1
+fm.1689,Marc Oxenham,m,Australia,5
+fm.1729,Patrice Fontaine,m,France,2
+fm.1690,Damien Huffer,m,United States,3
+ff.1691,Sarah Muller,f,Australia,1
+ff.1692,Kate Domett,f,Australia,3
+fm.1693,Hirofumi Matsumura,m,Japan,5
+fm.1730,Bradley R. Barnes,m,United Kingdom,1
+fm.1731,Imran Muhammad,m,New Zealand,2
+fm.1695,Bjorn Ekman,m,Sweden,1
+fm.1732,Justin Henceroth,m,United States,3
+fm.1696,Henrik Axelson,m,Sweden,1
+ff.1733,Pakamas Thinphanga,f,Thailand,3
+ff.1734,Sonia R. Caruana,f,Australia,1
+fm.1698,John Gibson,m,New Zealand,3
+fm.1735,Robert W. Blum,m,United States,2
+fm.1736,David M. Bishai,m,United States,1
+fm.1699,John Kaldor,m,Australia,1
+fm.1737,Mark R. Emerson,m,United States,1
+fm.1750,Patrick Nadol,m,Australia,1
+ff.1738,Li Nan,f,China,1
+fm.1751,Matthew Law,m,Australia,1
+f?.1739,Lou Chaohua,?,China,1
+fm.1740,Gao Ersheng,m,China,1
+f?.1741,Yi-Li Chuang,?,China,1
+f?.1742,Baai Shyun Hurng,?,China,1
+fm.1743,Masayuki Yanagisawa,m,Japan,2
+fm.1744,Shigeo Kobayashi,m,Japan,1
+fm.1745,Petra Schmitter,m,Belgium,3
+fm.1746,Gerd Dercon,m,Belgium,3
+f?.1747,M. Hertel,?,Germany,1
+f?.1748,J. Treffner,?,Germany,1
+fm.1541,Kenneth MacClune,m,United States,2
+ff.1542,Theodora Lam,f,Singapore,3
+ff.1697,Yamagata Mariko,f,Japan,2
+ff.1749,Marilyn A. Campbell,f,Australia,2
+ff.1770,Michelle L. Gatton,f,Australia,2
+fm.1771,Michael P. Dunne,m,Australia,2
+fm.1772,Damien Jolley,m,Australia,1
+ff.1773,Maria Augusta Carrasco,f,United States,1
+ff.1774,Michelle R. Kaufman,f,Australia,1
+fm.1753,D. Scott LaMontagne,m,United Kingdom,1
+fm.1775,Allan Walker,m,Australia,2
+fm.1754,Sandhya Barge,m,India,1
+fm.1755,Emmanuel Mugisha,m,South Africa,1
+fm.1756,Sanjay Gandhi,m,India,1
+fm.1757,Amynah Janmohamed,m,Canada,1
+fm.1758,Edward Kumakech,m,United States,1
+fm.1759,Rocio Mosqueira,m,Peru,1
+fm.1776,Jean-Joseph Cadilhon,m,France,1
+fm.1778,Andrew P. Fearne,m,United Kingdom,1
+fm.1777,Nigel D. Poole,m,United Kingdom,1
+fm.1760,Proma Paul,m,United States,1
+ff.1761,Yuxiao Tang,f,China,1
+ff.1762,Bella Patel Uttekar,f,India,1
+ff.1763,Aisha Jumaan,f,United States,1
+ff.1779,Sarah Zureick-Brown,f,United States,2
+fm.1765,Sumon Kumar Bhaumik,m,United Kingdom,1
+ff.1780,Francesca Chiesi,f,Italy,1
+ff.1781,Caterina Primi,f,Italy,1
+fm.1766,Ali M. Kutan,m,Turkey,1
+ff.1783,Ayse Aysin Bilgin,f,Australia,1
+ff.1784,María Virginia López,f,Argentina,1
+ff.1769,Nancy VanDevanter,f,United States,1
+ff.1785,Maria del Carmen Fabrizio,f,Argentina,1
+fm.1800,Charles M. Cleland,m,United States,1
+fm.1785,Sitki Gozlu,m,Turkey,1
+ff.1801,Marianne Fahs,f,United States,1
+ff.1802,Ming-der Chang,f,Taiwan,1
+ff.1803,Margaret Chin,f,United States,1
+ff.1786,Eilidh M. Higgins,f,United States,1
+ff.1804,Cha-Hui Peng,f,China,1
+fm.1805,Jed Friedman,m,United States,1
+ff.1787,Juliana D. Ritter,f,United States,1
+fm.1806,David McKenzie,m,United States,1
+ff.1788,Maria Niemi,f,Sweden,1
+fm.1789,Torkel Falkenberg,m,Sweden,1
+ff.1790,Fiona Yap,f,South Korea,1
+fm.1791,Roy Brouwer,m,Netherlands,1
+ff.1792,Kristin Magnussen,f,Norway,1
+fm.1793,Ishiguro Naotaka,m,Japan,1
+fm.1794,Motoki Sasaki,m,Japan,1
+fm.1795,Mitsuhiro Iwasa,m,Japan,1
+ff.1807,Laurie James-Hawkins,f,United States,1
+fm.1796,Nobuo Shigehara,m,Japan,1
+fm.1797,Hitomi Hongo,m,Japan,1
+fm.1808,Kelsey Salazar,m,United States,1
+fm.1798,Anezaki Tomoko,m,Japan,1
+ff.1809,Monique M. Hennink,f,Australia,1
+ff.1799,Katherine E. Masyn,f,United States,1
+ff.1830,Christine Mathies,f,Austria,1
+ff.1810,Tine Gammeltoft,f,Denmark,5
+fm.1831,Robert A. Becker,m,United States,1
+fm.1832,Thomas Seegmuller,m,France,1
+ff.1811,Vibeke Rasch,f,Denmark,6
+fm.1833,Erol Dogan,m,Turkey,1
+ff.1834,Deanna M. Kennedy,f,United States,1
+ff.1543,Elspeth Graham,f,United Kingdom,1
+ff.1835,Amy Sommer,f,Canada,1
+fm.1836,Channing Arndt,m,United States,1
+ff.1837,Roberta Distante,f,Italy,1
+fm.1838,M. Azhar Hussain,m,Denmark,1
+fm.1839,Lars Peter Østerdal,m,Denmark,1
+ff.1840,Maimuna Ibraimo,f,Mozambique,1
+ff.1752,Allysha C. Robinson,f,United States,4
+fm.1544,Lachlan Bakewell,m,Australia,1
+ff.1192,Mary M. Mitchell,f,United States,6
+fm.1545,Peter Haddad,m,Australia,1
+fm.1546,David Wilde,m,Australia,1
+ff.1547,Julie Considine,f,Australia,1
+fm.1841,Andrew G. Walder,m,United States,1
+fm.1548,Marcus Moench,m,United States,1
+fm.1549,Fawad Khan,m,Pakistan,1
+ff.1842,Lorna Tilley,f,Australia,1
+ff.1383,Sarina Isenberg,f,United States,4
+ff.1812,Julie A. Denison,f,United States,1
+fm.1550,Caspar M. Ammann,m,United States,1
+ff.1551,Kate Hawley,f,United States,1
+fm.1553,Pierre-Xavier Meschi,m,France,1
+fm.1554,Ulrich Wassmer,m,France,1
+fm.1555,Simeon Djankov,m,Bulgaria,1
+ff.1556,Caroline Freund,f,United States,1
+ff.1843,Cao Ling,f,China,1
+ff.1844,Allysha Camille Maragh-Bass,f,United States,3
+ff.1845,Mary Catherine Beach,f,United States,1
+ff.1846,Sarah Duffy,f,Australia,1
+ff.1847,Meena Cabral de Mello,f,India,3
+fm.1848,Tsunehiko Hanihara,m,Japan,1
+fm.1849,Yoshinori Kawakubo,m,Japan,1
+fm.1850,Daniel F. Gros,m,United States,1
+fm.1851,Sandro Galea,m,United States,1
+ff.1852,Patricia Justino,f,Portugal,1
+ff.1853,Julie Litchfield,f,United Kingdom,1
+fm.1860,Victor T. King,m,United Kingdom,1
+fm.1854,Thomas J. Smith,m,United States,1
+fm.1855,Stephen K. Trapp,m,United States,2
+fm.1861,Andrew James Harding,m,United Kingdom,1
+fm.1862,Raqib Chowdhury,m,Bangladesh,1
+ff.1856,Ruth C. Brown,f,United States,1
+fm.1857,Tim Bernard Bigdeli,m,United States,1
+ff.1858,Alicia Meyer,f,United States,1
+ff.1859,Genelle K. Sawyer,f,United States,1
+fm.1890,Vikram Patel,m,India,1
+ff.1891,Sara Holton,f,Australia,1
+ff.1892,Wendy Rosalind Holmes,f,Australia,1
+ff.1893,Jemimah Ride,f,Australia,1
+fm.1894,Laurent Michel,m,France,1
+ff.1895,Marie Jauffret Roustide,f,France,1
+ff.1896,Jeanne Couturier Keruly,f,United States,1
+fm.1897,Harry Campbell,m,Australia,1
+fm.1557,Axel Wolz,m,Germany,1
+fm.1558,Henrik Hansen,m,Denmark,1
+ff.1559,Amy C. D'Andrade,f,United States,1
+fm.1560,Peter R. Berti,m,Canada,1
+ff.1898,Semra Ozdemir,f,Singapore,1
+ff.1561,Rachelle E. Desrochers,f,Canada,1
+fm.1899,Mark Elliott,m,United States,1
+fm.1900,Joe Brown,m,United States,1
+fm.1901,Mark D. Sobsey,m,United States,1
+fm.1902,Cheng-few Lee,m,Taiwan,2
+fm.1642,Edward L. Webb,m,United States,1
+fm.1562,Prasit Wangpakapattanawong,m,Thailand,1
+ff.1903,Rachel Lenzi,f,United States,1
+fm.1904,Holger L. Fröhlich,m,Germany,1
+fm.1950,Thomas Kettig,m,Canada,1
+ff.1905,Vijayalakshmi Ravindranath,f,India,1
+fm.1906,Rodolfo G. Goya,m,Argentina,1
+f?.1951,Min-Hsun Kuo,?,Taiwan,1
+fm.1907,Hader A. Mansour,m,Egypt,1
+fm.1908,Vishwajit L. Nimgaonkar,m,United Kingdom,1
+ff.1909,Vivienne Ann Russell,f,South Africa,1
+ff.1563,Sarisa Prateepchuang,f,Thailand,1
+fm.1910,Yu Xin,m,China,1
+fm.1952,Ger Lanjouw,m,Netherlands,1
+fm.1564,Jeffrey Coy,m,United States,1
+ff.1911,Nathalie Hostiou,f,France,2
+ff.1565,Tonia Poteat,f,United States,1
+fm.1912,Benoit Dedieu,m,France,2
+fm.1954,Stephen P. Singaraju,m,United Kingdom,1
+ff.1566,Anna Kwek,f,Australia,2
+ff.1913,Sophie Madelrieux,f,France,1
+fm.1567,John Rynne,m,Australia,2
+ff.1955,Outi Niininen,f,United Kingdom,1
+fm.1914,Guillaume Duteurtre,m,France,1
+fm.1915,Kimoon Cheong,m,South Korea,1
+ff.1916,Anne Gobin,f,Belgium,1
+fm.1917,Dominic T.S. Lee,m,Hong Kong,1
+ff.1956,Gillian Sullivan Mort,f,Australia,3
+fm.1569,NIels Hermes,m,Netherlands,1
+ff.1957,Clare D'Souza,f,Australia,1
+ff.1958,Jing Zeng,f,China,2
+ff.1570,Sharon Friel,f,Australia,1
+fm.1959,Zhanna Nikolaevna Khaliman,m,Russian Federation,1
+ff.1571,Helen Berry,f,Australia,1
+ff.1960,Galina V. Alexeeva,f,Russian Federation,1
+ff.1961,Irina V. Zrutina,f,Russian Federation,1
+ff.1572,Léan O’Brien,f,Australia,1
+ff.1918,Sumitra Devi Shrestha,f,Nepal,1
+fm.1962,Xenia V. Goltsova,m,Russian Federation,1
+ff.1919,Rina Pradhan,f,Nepal,1
+ff.1573,Helen L. Walls,f,Australia,1
+ff.1920,Rosa C Gualano,f,Australia,1
+ff.1921,Lai Ah Eng,f,Singapore,1
+ff.1922,Cheryll Alipio,f,Singapore,1
+ff.1923,Melody Chia-Wen Lu,f,China,1
+ff.1924,Sarah Orleans Reed,f,United States,1
+fm.1573,Takashi Izutsu,m,Japan,1
+fm.1925,Jim Jarvie,m,United States,1
+fm.1574,John E. Knodel,m,United States,1
+fm.1926,Dilip Singh,m,India,1
+ff.1927,Ratri Sutarto,f,Indonesia,1
+fm.1575,Muhammad Akbar,m,India,1
+fm.1928,Iain Lake,m,United Kingdom,1
+fm.1929,Paul R. Hunter,m,United Kingdom,1
+fm.1963,Jan Kuilman,m,Belgium,2
+ff.1930,Miriam Ee,f,Singapore,1
+fm.1576,Max Nielsen,m,Denmark,1
+fm.1970,Jean Hugé,m,Belgium,2
+ff.1577,Priya Mannava,f,India,1
+fm.1971,Yuki Higuchi,m,Japan,1
+fm.1931,Linus Bengtsson,m,Sweden,1
+ff.1932,Anna Thorson,f,Sweden,1
+fm.1933,Peter Allebeck,m,Sweden,1
+ff.1934,Rebecca Popenoe,f,Sweden,1
+ff.1578,Kelly Durrant,f,Australia,1
+fm.1935,Albert Ahenkan,m,Ghana,1
+fm.1964,Wataru Takigawa,m,Japan,1
+fm.1965,Kenichi Shinoda,m,Japan,1
+fm.1579,Marc Jim M. Mariano,m,Philippines,1
+fm.1580,Sant-Rayn Parischa,m,Australia,1
+ff.1581,Dianshu Feng,f,China,1
+fm.1966,Junmei Sawada,m,Japan,1
+fm.1967,Minoru Yoneda,m,Japan,1
+fm.1582,Benjamin K. Sovacool,m,United Kingdom,1
+fm.1583,Paul Schuler,m,United States,1
+fm.1968,Benaissa Chidmi,m,Morocco,1
+ff.1584,Susan S. Han,f,United States,1
+fm.1585,Robert Gallop,m,United States,1
+fm.1936,Yoon Heo,m,South Korea,4
+fm.1937,Hong Ryul Lee,m,South Korea,1
+fm.1938,Joseph Lewnard,m,United States,1
+fm.1939,Leonidas C. Leonidou,m,Greece,1
+fm.1940,Paul Christodoulides,m,Cyprus,1
+fm.1941,Dong Li,m,China,1
+fm.1942,Chang Youngho,m,South Korea,7
+fm.1943,Donghyun Park,m,South Korea,2
+fm.1944,Jacques Richard,m,France,1
+fm.1945,Doug Graham,m,Australia,1
+fm.1946,Stuart Webb,m,Canada,2
+ff.1947,Lei Guo,f,China,1
+fm.1948,Maxwell E. McCombs,m,United States,1
+f?.1949,Khine Tin Zar Lwin,?,Myanmar,1
+fm.1863,Marlys A. Macken,m,United States,1
+ff.1864,Anne Daly,f,Australia,1
+fm.1865,Ben Freyens,m,Australia,1
+fm.1866,Graeme Shanks,m,Australia,1
+ff.1867,Alexandra Clavarino,f,Australia,2
+fm.1868,Gail Williams,m,Australia,2
+fm.1869,Jake Najman,m,Australia,3
+fm.1870,Keith Simkin,m,Australia,1
+fm.1586,Lance A. Fisher,m,Australia,1
+fm.1587,Kevin Kam Fung So,m,Australia,1
+ff.1588,Mary E. Lovely,f,United States,1
+fm.1589,Devashish Mitra,m,United States,1
+fm.1590,Halsey Rogers,m,United States,3
+ff.1591,Grace Kyungwon Hong,f,United States,1
+fm.1592,Gary N. McLean,m,United States,1
+fm.1593,Stephen J. Carson,m,United States,1
+fm.1594,William L. Moore,m,United States,1
+ff.1595,Sriya Iyer,f,India,1
+ff.1596,Shareen Joshi,f,United States,1
+fm.1599,Somchai Phatharathananunth,m,Thailand,1
+fm.1597,Srisakra Vallibhotama,m,Thailand,1
+ff.1598,Khwanchewan Buadaeng,f,Thailand,1
+fm.1813,Hugh C Wilkins,m,Australia,4
+ff.1814,Young-Sook Lee,f,South Korea,2
+fm.1815,Vinh Sum Chau,m,United Kingdom,1
+fm.1516,Hong-Wei He,m,United Kingdom,1
+fm.1816,Brian W. Weir,m,United States,1
+fm.1817,David R. Holtgrave,m,United States,1
+fm.1818,Steven D. Pinkerton,m,United States,1
+fm.1820,Denis Sautier,m,France,1
+fm.1819,Frank Boers,m,New Zealand,1
+ff.1821,Wendy Anne Boyd,f,Australia,1
+fm.1822,Remco H. Oostendorp,m,Netherlands,1
+fm.1823,Richard Zeckhauser,m,United States,1
+fm.1824,David Maré,m,New Zealand,1
+fm.1825,Kris Iyer,m,New Zealand,1
+fm.1826,Michel Simioni,m,France,1
+fm.1827,Mohamad Bin Bilal Ali,m,Malaysia,1
+fm.1828,Reza Hayatbakhsh,m,Australia,1
+ff.1829,Christine Brew,f,Australia,1
+fm.1872,Gordon Liu,m,China,1
+ff.1873,Sarah Footner,f,United Kingdom,1
+ff.1874,Louise Starkey,f,New Zealand,1
+fm.1871,Mehmet Ali Uluba?o?lu,m,Australia,1
+fm.1882,Masahiro Moritaka,m,Japan,1
+fm.1875,Susumu Fukuda,m,Japan,1
+ff.1876,Nil Özçaglar-Toulousea,f,France,1
+fm.1878,Dannie Kjeldgaard,m,Denmark,1
+fm.1879,Christopher Gomez,m,New Zealand,1
+ff.1880,Christiane Weber,f,France,1
+fm.1881,Dominique Mathon,m,Canada,1
+fm.1883,Chris Evans,m,Australia,1
+fm.1884,Hidenori Harada,m,Japan,1
+fm.1885,Shigeo Fujii,m,Japan,1
+ff.1886,Bernadine Van Gramberg,f,Australia,1
+fm.1887,Harald Baayen,m,Canada,1
+ff.1888,Sharon Harvey,f,New Zealand,1
+ff.1889,Lynn Grant,f,New Zealand,1
+ff.1973,Diane Van Den Broek,f,Australia,1
+fm.1953,Takaaki Kato,m,Japan,1
+fm.1974,Bernd Hardeweg,m,Germany,1
+fm.1975,Hermann Waibel,m,Germany,1
+ff.1972,Suwanna Praneetvatakul,f,Thailand,1
+fm.1976,Stephen Knack,m,United States,1
+ff.1991,Silvia Alayon,f,United States,1
+fm.1977,Jungsuk Kim,m,South Korea,1
+fm.1978,Minsoo Lee,m,South Korea,1
+fm.1979,Michael Walpole,m,Australia,1
+fm.1990,Guillaume Chantry,m,France,1
+fm.1969,John Norton,m,United Kingdom,1
+ff.1980,Elizabeth King,f,United States,1
+fm.1981,Kam Ki Tang,m,Hong Kong,1
+ff.1992,Jennifer Welsh,f,Canada,1

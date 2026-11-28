@@ -1,0 +1,667 @@
+id,Author Name,birthyear,sex,last5years,au.key,au.solo,au.fr,au.vn,ttlitems,cp.sdc,cp.eq,cp.fl
+vm.1,Nguyen Ngoc Anh,1971,m,4,4,0,2,6,7,5.5,2.3,5.6
+vf.2,Pham N. T. Loan,1989,f,2,2,1,1,1,2,2,1.3,2
+vm.3,Vuong Quan Hoang,1972,m,32,27,14,9,14,33,29.1,20.7,31.6
+vm.4,Nguyen Viet Cuong,1976,m,33,35,21,13,22,52,42.6,33,45.1
+vm.5,Giang Thanh Long,1975,m,9,11,2,6,8,16,13.3,7.8,15.3
+vm.7,Pham Hung Hiep,1984,m,4,1,0,3,3,4,1.6,1,2.3
+vf.6,Nguyen Thi Tuyet Mai,1962,f,2,5,1,4,1,6,5.5,3,5.3
+vm.12,Nguyen Van Thang,0,m,6,9,0,8,6,11,10,4.1,11
+vm.10,Pham Quang Minh,1962,m,3,7,6,0,1,7,7,6.3,7
+vm.13,Vu Thanh Tu Anh,0,m,1,1,1,0,0,1,1,1,1
+vm.14,Huynh The Du,1973,m,5,4,3,2,0,5,4.5,3.8,4.3
+vm.15,Vo Tri Thanh,1956,m,0,2,0,0,2,2,2,1,2
+vf.17,Khuat Thu Hong,1962,f,3,2,1,6,6,8,4.3,3,5.8
+vm.8,Pham Hoa Hiep,1967,m,1,0,0,1,1,1,0.3,0.3,1
+vf.11,Tran Thi Tuyet,1974,f,5,5,5,0,0,5,5,5,5
+vm.9,Nguyen Van Hiep,1962,m,1,0,0,0,2,2,0.5,0.5,1.2
+vm.16,Luu Trong Tuan,1967,m,30,64,61,2,5,67,65.2,63.4,67
+vm.18,Vo Xuan Vinh,1976,m,17,18,11,5,7,23,20.5,17,23
+vm.19,Pham The Anh,1976,m,0,1,1,0,0,1,1,1,1
+vm.20,Nguyen Duc Thanh,1977,m,1,0,0,2,1,2,0.6,0.6,2
+vf.21,Pham Thi Thu Tra,1977,f,0,4,0,6,0,6,5,3,6
+vm.22,Dinh Tuan Minh,1977,m,1,1,0,1,1,1,1,0.3,1
+vm.23,To Trung Thanh,1977,m,1,0,0,2,1,2,0.8,0.8,1.3
+vf.24,Le Thi Bich Ngoc,1973,f,1,1,0,1,2,2,1.5,0.8,1.3
+vf.25,Tran Thu Hien,1985,f,5,2,0,7,0,7,4.3,3.2,7
+vm.26,Phan Anh Tu,1978,m,1,0,0,2,0,2,1,0.7,0.7
+vf.27,Tran Thi Bich,1972,f,2,5,0,4,3,6,5.3,2,5.3
+vm.28,Nguyen Huu Chi,1974,m,0,0,0,0,1,1,0.5,0.3,0.3
+vf.29,Nguyen Thi Xuan Mai,1979,f,0,0,0,0,1,1,0.3,0.3,0.3
+vf.30,Ngo Thi Phuong Thao,1980,f,0,0,0,0,1,1,0.3,0.3,1
+vm.31,Nguyen Phi Lan,1977,m,1,1,0,7,0,7,4,3.5,7
+vm.32,Nguyen Hong Son,1964,m,3,0,0,0,3,3,1.3,0.7,0.7
+vm.33,Le Quoc Hoi,1975,m,1,2,1,1,0,2,2,1.5,2
+vm.34,Vu The Long,1967,m,0,0,0,4,3,4,0.8,0.6,1.3
+vm.35,Vu Hoang Linh,1979,m,2,3,1,4,3,7,5,3.7,5.7
+vm.36,Ha Nguyen,1971,m,3,0,0,0,3,3,1.5,1.3,2.3
+vf.37,Vuong Thu Trang,1998,f,9,1,0,3,9,9,3.8,2.1,5
+vm.38,Le Long Hau,1981,m,0,0,0,1,1,1,0.3,0.2,0.2
+vm.39,Vuong Quoc Duy,1977,m,0,1,0,1,1,1,1,0.2,1
+vm.40,Truong Dong Loc,1972,m,0,1,0,1,0,1,1,0.3,1
+vm.41,Cao Hao Thi,1956,m,1,1,0,3,0,3,2,1.5,3
+vf.42,Tran Hoang Nhi,1972,f,3,0,0,5,0,5,2.3,2.1,4.3
+vm.43,Nguyen Trong Khang,1970,m,1,0,0,0,1,1,0.5,0.5,1
+vm.44,Truong Minh Huy Vu,1987,m,1,1,1,0,0,1,1,1,1
+vm.45,Pham Duy Nghia,1965,m,1,1,1,0,0,1,1,1,1
+vm.46,Tran Ngoc Anh,1973,m,10,1,0,5,8,12,5.5,4.9,11.3
+vm.47,Nguyen Khac Minh,1952,m,1,2,0,0,2,2,2,0.8,2
+vm.48,Le Dang Trung,1977,m,3,2,1,3,1,4,2.8,2.3,3.3
+vm.49,Do Quy Toan,1977,m,3,6,0,8,1,9,7.5,3.7,7.5
+vm.50,Phung Duc Tung,1972,m,3,1,0,2,3,4,2.3,1.4,3.3
+vm.51,Nguyen Dinh Chuc,1974,m,1,1,0,0,2,2,1.3,0.5,1.3
+vm.52,Nguyen Khanh Duy,1988,m,2,2,0,0,2,2,2,0.7,2
+vf.53,Nguyen Thi Hoang Oanh,1988,f,2,0,0,0,2,2,0.8,0.7,1.2
+vf.54,Nguyen Thu Hang,1974,f,0,0,0,1,1,1,0.3,0.3,1
+vm.55,Nguyen Duc Nhat,1975,m,0,0,0,0,1,1,0.3,0.3,1
+vm.56,Vu Thanh Hung,1964,m,2,0,0,5,0,5,0.3,0.2,0.2
+vf.57,Vu Thi Hong Nhung,1980,f,0,0,0,1,0,1,0.5,0.5,1
+vm.58,Pham Van Dai,1977,m,4,3,0,4,0,4,3.5,1.8,4
+vm.59,Pham Van Ha,1977,m,6,3,0,7,5,7,4.4,2.1,5.5
+vf.60,Nguyen Thi Minh Hoa,1977,f,9,1,0,11,8,11,4.5,2.8,5.7
+vm.61,Che Nhu Tuong,1972,m,1,0,0,7,4,7,2.4,1.7,3.1
+vm.62,Bui Trinh,1969,m,1,1,1,1,1,2,1.2,1.2,2
+vf.63,Nguyen Thu Thuy,1974,f,4,1,0,4,3,6,3.2,2.3,4.7
+vm.64,Tran Toan Thang,1972,m,2,1,0,1,1,2,1.5,1,2
+vf.65,Tran Giang Linh,1982,f,0,0,0,2,1,2,1,0.8,1.3
+vm.66,Nguyen Hoang Giang,1987,m,0,0,0,1,0,1,0.5,0.5,1
+vm.67,Pham Hoang Hai,1952,m,1,0,0,6,7,7,3.3,1.4,1.4
+vm.68,Nguyen Quang Phuc,1980,m,2,2,0,2,0,2,2,0.7,2
+vf.69,Truong Thi Thuy Hang,1977,f,0,1,1,0,0,1,1,1,1
+vm.70,Nguyen Cong Phuong,1971,m,0,2,0,1,1,2,2,1,2
+vm.71,Tran Dinh Khoi Nguyen,1970,m,0,0,0,0,1,1,0.5,0.5,1
+vf.72,Nguyen Thi Ha Trang,1989,f,1,0,0,0,1,1,0.3,0.3,0.3
+vf.73,Nguyen Ngoc Minh,1987,f,3,0,0,0,3,3,1.1,0.8,1.6
+vm.74,Tran Nam Binh,1954,m,6,3,1,3,4,8,4.8,3.8,8
+vm.75,Vu Minh Khuong,1959,m,9,7,7,8,0,15,10.8,10.8,15
+vm.76,Tran Quang Tuyen,1973,m,23,13,4,6,19,23,16.6,9.9,20.1
+vm.77,Bui Anh Tuan,1981,m,3,3,0,2,2,3,3,1.1,3
+vf.78,Pham Thu Phuong,1981,f,5,2,1,3,2,5,3.1,2.4,4.3
+vm.79,Vu Van Huong,1978,m,18,4,0,6,17,18,9.3,5.6,12.8
+vm.80,Vu Thieu,1942,m,3,0,0,0,3,3,1,1,3
+vm.81,Nguyen Thang,1962,m,1,0,0,0,1,1,0.3,0.3,1
+vm.82,Tran Ngoc Truong,1984,m,0,0,0,1,1,1,0.5,0.3,0.3
+vm.83,Tran Tri Dung,1976,m,1,0,0,1,1,1,0.5,0.3,0.3
+vf.84,Dau Thuy Ha,1967,f,1,0,0,1,1,1,0.3,0.3,1
+vm.85,Bui Hai Dang,1980,m,0,0,0,0,1,1,0.5,0.3,0.3
+vm.86,Tran Bach Hieu,1985,m,0,0,0,0,1,1,0.3,0.3,1
+vm.87,Pham Van Duc,1961,m,1,2,2,0,0,2,2,2,2
+vm.88,Ho Si Quy,1953,m,0,1,1,0,0,1,1,1,1
+vm.89,Dang Hoang Giang,1971,m,1,1,0,0,1,1,1,0.3,1
+vm.90,Nguyen Van Huy,1979,m,2,2,0,2,0,2,2,0.8,2
+vf.91,Pham Lan Huong,1962,f,1,1,1,1,0,2,1.5,1.5,2
+vf.92,Pham Lan Huong,1977,f,0,0,0,1,0,1,0.2,0.2,0.2
+vf.93,Pham Lan Huong,1984,f,0,0,0,0,1,1,0.5,0.5,1
+vm.94,Nguyen Van Huy,1945,m,1,1,0,1,2,2,1.3,0.7,1.2
+vf.95,Nguyen Thi Thu Huong,1977,f,0,1,1,3,2,4,2.2,2,3.3
+vm.96,Tran Van Kham,1974,m,5,5,5,0,0,5,5,5,5
+vf.97,Phuong To Tam,1972,f,3,3,0,2,1,3,3,1.3,3
+vf.98,Quach Thuy Quynh,1978,f,0,2,2,0,0,2,2,2,2
+vf.99,Pham Thi Hong Thanh,1979,f,6,7,5,1,1,7,7,6,7
+vm.100,Pham Nguyen Huy Hoang,1977,m,1,0,0,1,0,1,0.5,0.5,1
+vm.101,Pham Anh Tuan,1976,m,1,1,0,0,1,1,1,0.3,1
+vm.102,Nguyen Tho,1972,m,1,2,1,0,1,2,2,1.5,2
+vf.103,Nguyen Thi Minh Trang,1972,f,3,5,0,1,10,10,7.5,4.8,10
+vm.104,Nguyen Ngoc Thang,1977,m,2,0,0,0,2,2,1,0.8,1.3
+vm.105,Nguyen Dang Minh,1976,m,4,5,1,0,5,6,5.3,2.8,6
+vm.106,Nguyen Dinh Tho,1972,m,4,10,2,3,11,15,12.3,7.8,15
+vf.107,Dang Thuy Duong,0,f,1,1,1,0,0,1,1,1,1
+vm.108,Doan Thanh Tinh,1975,m,7,6,0,4,6,9,7.1,3.3,8.3
+vm.109,Tran Thanh Thuy,1967,m,5,0,0,5,5,5,1.1,0.5,0.5
+vf.110,Dao Hien Chi,0,f,1,0,0,1,0,1,0.5,0.5,1
+vf.111,Hoang Doan Phuong Thao,1987,f,1,0,0,0,1,1,0.5,0.5,1
+vf.112,Ngo Quynh Chau,1982,f,1,0,0,0,1,1,0.5,0.5,1
+vm.113,Vu Hoang Nam,1970,m,2,2,0,4,0,4,3,1.3,2.7
+vm.114,Dang Tung Lam,1969,m,3,3,0,2,1,3,3,0.8,3
+vm.115,Le Quan,1974,m,5,3,1,0,4,5,4,3,5
+vm.116,Tran Huu Tuan,1972,m,3,7,0,8,7,11,8.8,3.9,8.7
+vm.117,Phung Xuan Nha,1963,m,2,2,0,0,2,2,2,1,2
+vm.118,Pham Xuan Hoan,1971,m,1,1,1,0,1,2,1.5,1.5,2
+vm.119,Ta Huy Hung,1986,m,2,0,0,0,2,2,1,1,2
+vf.120,Luu Thi Minh Ngoc,1982,f,2,1,0,0,2,2,1.5,0.8,1.3
+vm.121,Cao Dinh Kien,1982,m,4,4,0,3,2,4,4,1.7,4
+vf.122,Le Thai Ha,1988,f,10,11,2,9,2,12,11.3,6.3,12
+vm.123,Pham Quang Ngoc,1974,m,0,0,0,0,1,1,0.5,0.3,0.3
+vm.124,Tran Le Huu Nghia,1981,m,4,4,3,0,1,4,4,3.5,4
+vm.125,Hoang Van Kinh,1972,m,0,1,0,1,0,1,1,0.5,1
+vm.126,Le Hong Hiep,1981,m,5,6,6,0,0,6,6,6,6
+vm.127,Nguyen Vu Hong Thai,1985,m,5,5,0,5,0,5,5,2.3,5
+vf.128,Tran Thi Bich Ngoc,1981,f,1,1,1,0,0,1,1,1,1
+vm.129,Vu Lam,1984,m,1,1,1,0,0,1,1,1,1
+vm.130,Hoang Khac Lich,1983,m,3,1,0,2,2,3,1.6,1.1,2.1
+vm.131,Le Van Chon,1971,m,2,0,0,0,2,2,0.8,0.8,1.3
+vm.132,Nguyen Anh Quan,1975,m,3,2,0,3,0,3,2.5,1.1,2.3
+vf.133,Nguyen Thi Nhung,1982,f,2,2,0,2,0,2,2,0.7,2
+vm.134,Nguyen Tien Thong,1971,m,4,7,2,5,1,7,7,3.6,7
+vf.135,Pham Thi Ly,1963,f,1,0,0,1,1,2,1,1,2
+vm.136,Tran Quang Tien,1972,m,0,1,1,1,0,2,1.5,1.5,2
+vf.137,Vu Thi Thuong,1971,f,1,1,0,0,1,1,1,0.5,1
+vm.138,Chu Minh Hoi,1987,m,0,0,0,0,0,0,0,0,0
+vf.139,Luu Thi Bich Ngoc,1972,f,4,0,0,0,4,4,1.8,1.5,2.7
+vf.140,Luu Hoang Mai,1972,f,4,3,0,0,4,4,3.5,1.3,3.3
+vf.141,Vo Thanh Thao,1972,f,3,1,0,1,3,3,1.6,0.9,3
+vf.142,Nguyen Thi Dung,1972,f,0,1,0,0,1,1,1,0.5,1
+vm.143,Le Bach Duong,1964,m,1,0,0,2,3,3,0.8,0.8,3
+vf.144,Bui Thu Huong,1977,f,1,4,3,2,1,5,4.2,3.7,4.2
+vf.145,Nguyen Thi Van Anh,1964,f,0,0,0,2,2,2,1,0.5,0.5
+vf.146,Nguyen Ngoc Huong,1978,f,12,12,6,7,3,14,12.7,9,14
+vm.147,Nguyen Tuan Anh,1978,m,1,1,0,2,2,2,1.5,0.6,1.3
+vf.148,Luong Thi Thu Huong,1977,f,1,0,0,2,2,2,0.7,0.6,1.3
+vf.149,Dinh Thi Dieu,1987,f,1,0,0,2,2,2,0.6,0.5,1.3
+vm.150,Vu Hong Phong,1980,m,0,1,1,0,0,1,1,1,1
+vm.151,Bui Ngoc Son,1979,m,5,4,3,2,0,5,4.5,4,5
+vm.152,Le Toan,1974,m,3,3,2,0,1,3,3,2.5,3
+vf.153,Pham Lan Phuong,1977,f,1,1,1,0,0,1,1,1,1
+vm.154,Nguyen Quy Thanh,1965,m,2,0,0,2,1,3,1.5,1.3,2.3
+vf.155,Nguyen Thi Mai Huong,1971,f,1,1,0,1,0,1,1,0.5,1
+vf.156,Trinh Thi Chung,1982,f,1,0,0,1,1,1,0.3,0.3,1
+vm.157,Ha Minh TUan,1981,m,4,4,0,4,4,4,4,1.3,4
+vf.158,Dang Phuong Thao,1982,f,1,1,0,1,0,1,1,0.5,1
+vf.159,Ho Thi Thanh Nga,1984,f,4,4,0,4,0,4,4,1.3,4
+vm.160,Le Quoc Vi,1987,m,1,0,0,1,1,1,0.3,0.2,0.2
+vm.161,Le Thanh Hai,1967,m,2,1,0,2,2,2,1.3,0.5,2
+vm.162,Le Van Tinh,1982,m,1,0,0,1,0,1,0.3,0.2,0.2
+vm.163,Ly Bao Hiep,1969,m,0,1,0,1,0,1,1,0.5,1
+vf.164,Nguyen Thi Van Ha,1978,f,1,0,0,0,1,1,0.5,0.5,1
+vf.165,Nguyen Thi Hong Dao,1973,f,2,1,0,2,1,2,1.3,0.5,1.2
+vm.166,Truong Dinh Thang,1982,m,5,3,0,5,1,5,3.8,2,4.2
+vf.167,Vu Thanh Huong,1977,f,2,2,1,0,1,2,2,1.5,2
+vf.168,Nguyen Thi Ngan Hoa,1967,f,1,0,0,2,2,2,0.8,0.7,1.3
+vf.169,Nguyen Thi Thanh Tam,1982,f,1,0,0,2,2,2,0.8,0.7,1.3
+vm.170,Dao Nguyen Thang,1982,m,3,3,1,2,0,3,3,2,3
+vf.171,Nguyen Thi Quynh Trang,1984,f,5,5,4,1,0,5,5,4.5,5
+vm.172,Luong Dinh Hai,1962,m,0,1,1,0,0,1,1,1,1
+vm.173,Nguyen Duy Tam,1988,m,1,0,0,0,1,1,0.3,0.2,0.2
+vm.174,Pham Tien Thanh,1988,m,3,0,0,0,3,3,1.5,1.2,2.2
+vm.175,Truong Thanh Vu,1980,m,1,0,0,0,1,1,0.2,0.2,1
+vm.176,Le Thanh Tung,1988,m,1,1,0,0,1,1,1,0.5,1
+vm.177,Le Quang Duong,1972,m,1,0,0,1,1,1,0.3,0.3,1
+vm.178,Kieu Thanh Binh,1972,m,1,0,0,3,3,3,0.8,0.5,0.5
+vf.179,Nghiem Thi Ha Van,1972,f,0,0,0,2,2,2,0.8,0.4,0.4
+vf.180,Khuat Thi Hong Giang,1986,f,0,0,0,2,3,3,0.6,0.5,1.3
+vm.181,Pham Duc Cuong,1985,m,0,0,0,2,3,3,0.8,0.5,0.5
+vf.182,Bui Thi Mai,1977,f,1,0,0,1,2,2,0.2,0.1,0.1
+vf.183,Nguyen Thi Mai Huong,1972,f,0,0,0,1,1,1,0.1,0.1,0.1
+vm.184,Phan Xuan Hao,1964,m,0,0,0,1,1,1,0.1,0.1,0.1
+vm.185,Nguyen Lan Cuong,1962,m,0,0,0,5,5,5,1,0.6,0.6
+vf.186,Lam Thi My Dung,1959,f,0,1,1,1,1,2,1.1,1.1,1.1
+vf.187,Nguyen Thi Kim Thuy,1972,f,0,1,0,7,7,8,2.4,1.1,2.7
+vm.188,Nguyen Xuan Trach,1958,m,0,0,0,1,1,1,0.1,0.1,0.1
+vm.189,Nguyen Huu Nam,1955,m,0,0,0,1,1,1,0.1,0.1,0.1
+vm.190,Vu Ngoc Thanh,1954,m,0,0,0,1,1,1,0.1,0.1,1
+vf.191,Nguyen Thi Thanh Van,1987,f,1,1,0,0,1,1,1,0.5,1
+vm.192,Nguyen Thien Duy,1980,m,1,0,0,0,1,1,0.5,0.5,1
+vf.193,Nguyen Vu Tu Uyen,1987,f,1,1,1,0,0,1,1,1,1
+vf.194,Pham Thi Huong,1987,f,1,1,0,1,0,1,1,0.5,1
+vm.195,Pham Cat Lam,1990,m,1,0,0,0,1,1,0.5,0.5,1
+vf.196,Phan Hoang Thu Thao,1991,f,1,1,0,1,0,1,1,0.5,1
+vm.197,Phan Ngoc Thach,1972,m,1,1,0,1,0,1,1,0.3,1
+vf.198,Duong Bich Hang,1987,f,1,0,0,0,1,1,0.5,0.5,1
+vm.199,Tran Ky Phuong,1957,m,0,2,2,0,0,2,2,2,2
+vm.200,Vong Thinh Nam,1987,m,1,1,1,0,0,1,1,1,1
+vm.201,Nguyen Bao Thanh,1979,m,4,4,0,4,2,4,4,1.2,4
+vm.202,Nguyen The Hue,1962,m,0,0,0,0,1,1,0.5,0.5,1
+vf.203,Nguyen Thi Tan Loc,1982,f,4,0,0,6,3,6,2.3,1.8,3.8
+vf.205,Phan Thi Giac Tam,1977,f,0,0,0,2,1,2,0.8,0.4,0.4
+vm.206,Dao The Anh,1964,m,0,1,0,2,1,2,1.3,0.7,1.2
+vm.207,Vu Trong Binh,1963,m,0,0,0,2,2,2,0.5,0.4,0.4
+vm.208,Hoang Bang An,1952,m,1,0,0,2,2,2,0.6,0.6,2
+vm.209,Ho Thanh Son,1977,m,0,0,0,1,1,1,0.3,0.3,0.3
+vf.210,Khuat Thi Hai Oanh,1977,f,5,0,0,10,9,11,3.8,2.2,5.2
+vf.211,Do Quynh Chi,1979,f,3,3,2,1,0,3,3,2.5,3
+vf.212,Pham Quynh Anh,1962,f,1,1,1,0,0,1,1,1,1
+vf.213,Nguyen Thi Thuy Minh,1982,f,8,11,6,0,8,14,12.5,9.4,14
+vf.214,Bui Thi Hong Minh,1972,f,5,5,0,8,0,8,6.5,3.3,7.3
+vm.215,Nguyen Pham Muoi,1956,m,0,1,0,1,0,1,1,0.3,1
+vm.216,Ho Dac Nguyen Nga,1976,m,1,1,0,1,0,1,1,0.3,1
+vm.217,Nguyen Minh Tuan,1967,m,3,2,2,1,1,4,2.6,2.5,3.3
+vf.218,Nguyen Phuong Anh,1977,f,2,2,0,1,1,2,2,1,2
+vm.219,Le Trinh Hai,1976,m,4,8,0,8,9,10,8.6,1.8,8.3
+vm.220,Nguyen Ngoc Khanh,1950,m,0,0,0,1,1,1,0.3,0.1,0.1
+vf.221,Nguyen Khanh Van,1953,f,0,0,0,1,1,1,0.3,0.1,0.1
+vm.222,Tran Van Thuy,1960,m,0,0,0,1,1,1,0.2,0.1,0.1
+vf.223,Le Thi Thu Hien,1973,f,0,0,0,1,1,1,0.2,0.1,0.1
+vm.224,Vuong Quoc Chien,1976,m,0,0,0,1,1,1,0.1,0.1,0.1
+vm.225,Lai Vinh Cam,1956,m,1,0,0,1,2,2,0.2,0.2,1.1
+v?.226,Hoang Bac,1982,?,0,0,0,1,1,1,0.1,0.1,0.1
+vm.227,Nguyen Thanh Liem,1974,m,1,1,0,3,3,3,1.8,0.6,1.4
+vm.228,Nguyen Huu Minh,1957,m,0,0,0,3,2,3,0.8,0.6,1.3
+vf.229,La Hai ANH,1975,f,3,1,0,2,1,3,2,1.5,3
+vm.230,Hoang Xuan Trung,1979,m,2,2,0,0,2,2,2,1,2
+vm.231,Pham Si Cong,1971,m,5,4,1,3,3,7,5.3,3.7,7
+vm.232,Nguyen Ngoc Trung,1970,m,2,2,0,2,2,2,2,0.5,2
+vm.233,Pham Thanh Nghi,1952,m,2,0,0,2,2,2,0.8,0.5,0.5
+vf.234,Vu Pham Nguyen Thanh,0,f,2,0,0,2,1,2,0.6,0.3,0.3
+vm.235,Le Thuc Duc,1969,m,2,1,1,2,0,3,1.5,1.3,1.3
+vf.236,Nguyen Phuong Anh,1979,f,3,2,0,3,0,3,2.3,1.3,3
+vm.237,Nguyen Ngoc Tho,1978,m,1,1,1,0,0,1,1,1,1
+vf.238,Nguyen Le Mai,1970,f,7,5,0,8,3,9,6.2,2.5,5.7
+vf.239,Nguyen Phuong An,1972,f,0,0,0,1,1,1,0.5,0.3,0.3
+vf.240,Nguyen Quynh Trang,1982,f,16,5,0,16,3,16,9.4,3.8,8.2
+vf.241,Nguyen Hai Yen,1981,f,2,0,0,2,2,2,0.4,0.3,0.3
+vf.242,Vu Kieu Chau Loan,1982,f,2,0,0,2,2,2,0.3,0.3,0.3
+vf.243,Nguyen Thi Thu Nam,1970,f,2,1,0,4,3,4,1.7,0.8,1.5
+vm.244,Tran Viet Hoi,1982,m,1,0,0,1,1,1,0.3,0.2,0.2
+vm.245,Vu Hoang Duong,1987,m,2,2,1,0,1,2,2,1.5,2
+vf.246,Nham Thi Tuyet Thanh,1985,f,2,0,0,2,2,2,0.4,0.1,0.1
+vm.247,Nguyen Viet Hung,1977,m,1,2,2,0,1,3,2.3,2.3,3
+vm.248,Gian Tu Trung,1974,m,1,0,0,1,0,1,0.3,0.3,1
+vf.249,Nguyen Thi Thinh,1977,f,1,0,0,1,1,1,0.2,0.2,1
+vf.250,Vu Song Ha,1972,f,7,6,2,7,5,11,7.8,5.2,8.6
+vf.251,Hoang Tu Anh,1971,f,10,4,1,9,12,13,6.1,4,9.7
+vf.252,Quach Thi Thu Trang,1981,f,3,1,1,3,4,5,2.4,2,3.6
+vm.253,Tran Hung Minh,1968,m,4,0,0,5,5,5,1,0.7,1.5
+vf.254,Tran Thanh Tam,1981,f,1,0,0,0,1,1,0.3,0.3,1
+vf.255,Do Thi Thanh Ha,1977,f,1,0,0,0,1,1,0.5,0.3,0.3
+vf.256,Nguyen Thi Hanh,1971,f,4,9,5,2,2,9,9,7,9
+vm.257,Nguyen Tuan Anh,1987,m,1,0,0,0,1,1,0.3,0.3,0.3
+vf.258,Pham Minh Tam,1982,f,3,0,0,2,4,4,1.2,0.8,2.2
+vf.259,Pham Thi Hanh,1979,f,1,0,0,0,2,2,1,0.7,0.7
+vf.260,Pham Thi Thanh Thuy,1978,f,2,0,0,0,2,2,0.8,0.8,2
+vf.261,Ho Gia Anh Le,1977,f,2,2,2,0,2,4,3,3,4
+vm.262,Le Van Canh,1959,m,1,2,1,0,1,2,2,1.5,2
+vf.263,Ha Quynh Hoa,1975,f,0,0,0,0,0,0,0,0,0
+vf.264,Nguyen Thi Hien,1965,f,2,2,2,1,1,3,2.2,2.2,3
+vm.265,Pham Van Khanh,1978,m,0,0,0,0,0,0,0,0,0
+vf.266,Vu Thi Ha,1987,f,1,0,0,1,1,1,0.5,0.2,0.2
+vf.267,Vu Thi Thanh Tam,1980,f,1,0,0,3,3,3,1.3,0.9,0.9
+vm.268,Nguyen Quang Ha,1957,m,0,0,0,1,1,1,0.3,0.3,1
+vm.269,Vu Quang Hoi,1963,m,2,0,0,0,2,2,1,0.8,1.3
+vf.270,Nguyen Tu Phuong,1989,f,5,5,5,0,0,5,5,5,5
+vm.271,Bui Hai Thiem,1980,m,4,4,4,0,0,4,4,4,4
+vm.272,Tran Thanh Nam,1979,m,5,3,0,5,2,5,3.4,1.2,4.2
+vm.273,Vu Manh Loi,1957,m,0,0,0,1,1,1,0.3,0.3,0.3
+vm.274,Vu Tuan Huy,1972,m,0,0,0,1,1,1,0.3,0.3,1
+vf.275,Hoang Lan Anh,1967,f,8,12,6,8,0,14,12.6,9.2,12.4
+vm.276,Nguyen Thanh Binh,1980,m,0,2,2,0,0,2,2,2,2
+vf.278,Nguyen Thi Lan Huong,1980,f,5,6,4,2,0,6,6,5,6
+vf.279,Nguyen Thi Van Hanh,1980,f,0,1,1,0,0,1,1,1,1
+vf.280,Nguyen Thi Minh,1964,f,1,2,2,0,0,2,2,2,2
+vf.281,Nguyen Vo Thu Huong,1962,f,2,3,2,1,0,3,3,2.5,3
+vm.282,Pham Van Cu,1949,m,3,1,0,3,5,5,1.9,1,3.2
+vf.283,Vu Kim Chi,1975,f,2,1,0,5,4,5,1.5,0.6,1.4
+vm.284,Pham Ngoc Hai,1983,m,1,0,0,0,1,1,0.2,0.2,1
+vf.285,Pham Thi Thanh Hien,1983,f,6,5,0,5,2,7,6,2.1,5.5
+vf.286,Tong Thi Huyen Ai,1983,f,2,0,0,0,2,2,0.8,0.5,0.5
+vf.287,Nguyen Thi Thuy Hang,1981,f,2,0,0,1,2,2,0.4,0.3,0.3
+vm.288,Nguyen An Thinh,1980,m,6,3,0,4,6,6,4.2,1,4.4
+vm.289,Vu Anh Dung,1975,m,4,1,0,2,4,4,2.5,1.1,1.6
+vm.290,Hoang Huy Anh,1970,m,1,0,0,1,1,1,0.3,0.2,0.2
+vm.291,Nguyen Cao Huan,1952,m,2,1,0,0,2,2,1.1,0.5,1.1
+vf.292,Dang Thi Ngoc Yen,1982,f,2,2,0,2,0,2,2,1,2
+vf.293,Thai Quynh Chau,1988,f,1,1,0,1,0,1,1,0.5,1
+vf.294,Tran Thi Ly,1980,f,14,14,5,5,10,19,16.5,11.8,18.3
+vf.295,Phan Thi Thanh Hang,1977,f,0,1,1,0,0,1,1,1,1
+vf.296,Pham Thi Song Hanh,1977,f,3,2,0,2,3,4,2.8,1.8,4
+vm.297,Duong Trong Hue,1976,m,4,2,1,3,2,4,2.8,1.8,2.5
+vm.298,Vu Hong Tien,1982,m,5,6,1,5,2,6,6,2.8,6
+vm.299,Pham Duy khanh,1978,m,0,0,0,2,1,2,0.8,0.5,1.2
+vm.300,Pham Hien,1976,m,1,1,0,1,0,1,1,0.5,1
+vm.301,Tran Ky,1960,m,0,0,0,1,0,1,0.5,0.5,1
+vm.302,Truong Bach Le,1966,m,1,1,0,0,1,1,1,0.5,1
+vm.303,Bui Phu Hung,1977,m,1,1,0,0,1,1,1,0.5,1
+vf.304,Tran Thi Hai,1987,f,1,0,0,0,1,1,0.5,0.5,1
+vf.305,Nguyen Thi Nhai,1980,f,3,1,0,0,3,3,2,1.5,3
+vf.306,Pham Thi Lien,1985,f,5,3,1,2,2,5,4,3,5
+vf.307,Vu Thi Phuong Thao,1985,f,3,0,0,0,3,3,1.5,1.5,3
+vm.308,Dang Ha Son,0,m,1,0,0,2,2,2,0.5,0.3,0.3
+vm.309,Ly Trong Dai,1987,m,1,0,0,0,1,1,0.2,0.1,0.1
+vm.310,Nguyen Duc Duong,1980,m,1,0,0,1,1,1,0.2,0.1,0.1
+vm.311,Nguyen Manh Ha,1965,m,2,0,0,0,2,2,0.4,0.2,0.2
+vm.312,Nguyen Phong,1985,m,1,0,0,1,1,1,0.3,0.1,0.1
+vm.313,Nguyen Thanh Xuan,1975,m,13,7,3,10,2,14,10.2,6.7,9.8
+vf.314,Nguyen Thi Diu,1978,f,1,0,0,1,1,1,0.2,0.1,0.1
+vm.315,Phung Thanh Xuan,1985,m,1,0,0,0,1,1,0.5,0.3,0.3
+vm.316,Ninh Quang Hai,1975,m,1,0,0,0,1,1,0.3,0.3,1
+vm.317,Doan Quang Hung,1975,m,2,0,0,0,2,2,1,0.6,0.6
+vm.318,Nguyen Dang Lam,1975,m,7,4,0,7,3,9,6.2,3.3,6.9
+vf.319,To Minh Thu,1977,f,0,0,0,0,0,0,0,0,0
+vm.320,Nguyen Cao Nam,1976,m,17,4,0,19,10,19,10.5,5.9,11.9
+vm.321,Tran Duc Hiep,1973,m,2,0,0,0,2,2,0.8,0.6,1.3
+vf.322,Le Viet Ha,1980,f,1,1,0,0,1,1,1,0.3,1
+vm.323,Nguyen Tu Anh,1974,m,1,1,0,1,3,3,1.8,1,2.3
+vf.324,Dao Thi Thu Giang,1976,f,1,0,0,0,1,1,0.3,0.3,1
+vm.325,Nguyen Van Giap,1977,m,4,2,0,5,1,5,3.1,1.7,3.5
+vf.326,Tran Ngo Thi Minh Tam,1976,f,0,0,0,1,1,1,0.3,0.3,1
+vf.327,Nguyen Thi Thuy Dung,1988,f,0,0,0,0,1,1,0.5,0.3,0.3
+vf.328,Nguyen Thi Minh Hue,1976,f,1,0,0,0,2,2,0.6,0.5,1.3
+vm.329,Nguyen Quoc Viet,1975,m,1,0,0,0,1,1,0.3,0.3,1
+vm.330,Nguyen Van Phat,1956,m,0,0,0,1,1,1,0.5,0.3,0.3
+vm.331,Do Nam,1945,m,0,0,0,1,1,1,0.3,0.3,0.3
+vf.332,Nguyen Hoang Diem My,1985,f,2,0,0,1,1,2,1,0.5,0.5
+vm.333,Bui Duc Tinh,1975,m,1,1,0,2,3,3,1.8,0.7,2.2
+vf.334,Bui Thi Tam,1962,f,0,0,0,0,1,1,0.2,0.2,1
+vm.335,Nguyen Van Toan,1956,m,1,0,0,0,1,1,0.3,0.3,1
+vm.336,Tran Van Giai Phong,1975,m,6,3,0,8,6,10,5.1,2.5,5.2
+vm.337,Bui Dung The,1964,m,1,0,0,1,1,2,0.8,0.4,0.4
+vm.338,Mai Van Xuan,1957,m,0,0,0,1,1,1,0.5,0.3,0.3
+vf.339,Nguyen Thi Hong Diep,1977,f,1,0,0,0,1,1,0.5,0.5,1
+vm.340,Bui Dai Thu,1967,m,1,0,0,0,1,1,0.5,0.5,1
+vm.341,Bach Ngoc Thang,1980,m,1,0,0,0,1,1,0.5,0.3,0.3
+vm.342,Le Quang Thanh,1978,m,5,11,7,4,3,14,12.2,10.1,13.3
+vm.343,Nguyen Thanh Binh,1987,m,1,0,0,1,1,1,0.3,0.3,1
+vm.344,Ho Dinh Bao,1976,m,1,0,0,0,1,1,0.5,0.3,0.3
+vm.345,Nguyen Phuc Canh,1988,m,2,0,0,0,2,2,1,1,2
+vf.346,Bui Hong Thu,1975,f,1,0,0,0,2,2,1,1,2
+vm.347,Nguyen Anh Duong,1982,m,0,0,0,0,1,1,0.5,0.5,1
+vm.348,Le Dong Tam,1977,m,0,0,0,1,1,1,0.3,0.3,1
+vm.349,Nguyen Trong Co,1963,m,1,1,0,0,1,1,1,0.3,1
+vm.350,Huynh Truong Huy,1977,m,1,1,0,1,1,2,1.5,1,2
+vm.351,Nguyen Hai Hong,1988,m,2,2,1,1,0,2,2,1.5,2
+vm.352,Nguyen Hung Quang,1980,m,1,0,0,0,1,1,0.5,0.5,1
+vm.353,Phan Tat Hien,1987,m,1,0,0,0,1,1,0.5,0.5,1
+vm.354,Nguyen Le The Trung,1987,m,0,0,0,1,1,1,0.1,0.1,0.1
+vm.355,Chu Lam Thai,1976,m,0,0,0,1,1,1,0.3,0.1,0.1
+vm.356,Vu Van Hieu,1980,m,0,0,0,1,1,1,0.1,0.1,0.1
+vf.357,Pham Thi Thu Ha,1978,f,1,0,0,0,1,1,0.3,0.1,0.1
+vm.358,Tran Van Y,1962,m,0,0,0,1,1,1,0.3,0.3,0.3
+vm.359,Bui Quang Thang,1954,m,1,1,1,0,0,1,1,1,1
+vf.360,Truong Huyen Chi,1975,f,0,1,1,0,0,1,1,1,1
+vm.361,Dao Quang Vinh,1964,m,1,0,0,1,0,1,0.3,0.3,1
+vf.362,Nguyen Kim Dung,1955,f,0,0,0,4,3,4,1,0.9,1.4
+vm.363,Pham Trung Ha,1982,m,0,0,0,2,0,2,0.5,0.5,2
+vm.364,Tran Ngoc Ca,1960,m,1,1,1,0,0,1,1,1,1
+vm.365,Nguyen Duc Chinh,1980,m,4,4,4,0,0,4,4,4,4
+vm.366,Nguyen Thanh Long,1977,m,1,1,0,1,0,1,1,0.3,1
+vm.367,Nguyen Van Long,1973,m,1,3,3,0,0,3,3,3,3
+vf.368,Nguyen Thanh Thuy,1980,f,1,1,1,0,0,1,1,1,1
+vm.369,Phan Hao,1972,m,1,1,1,0,0,1,1,1,1
+vf.370,Phan Thanh Tu,1982,f,2,0,0,1,1,2,1,0.7,0.7
+vm.371,Van Ngoc Sang,1982,m,1,1,0,1,0,1,1,0.5,1
+vm.372,Truong Ngoc Thang,1957,m,2,0,0,2,0,2,0.7,0.7,2
+vf.373,Do Thi Phuong Thao,1986,f,3,2,0,3,1,3,2.5,1.3,3
+vm.374,Tran Duy Thi,1962,m,1,0,0,1,0,1,0.2,0.2,1
+vf.375,Tran Thu Thanh,1985,f,1,1,0,1,0,1,1,0.3,1
+vf.376,Trinh Thi Thu,1980,f,5,5,0,5,0,5,5,2.2,5
+vm.377,Huynh Van Phuc,1977,m,0,1,0,1,0,1,1,0.3,1
+vm.378,Hoang Anh Tuan,1976,m,1,1,1,0,0,1,1,1,1
+vm.379,Le Quang Canh,1975,m,3,1,0,2,3,4,2.1,1.3,2.5
+vm.380,Hoang Truong Giang,1982,m,1,0,0,0,1,1,0.3,0.3,1
+vm.381,Dang Quang Vinh,1972,m,1,1,1,1,0,2,1.5,1.3,1.3
+vm.382,Pham Bao Duong,1979,m,1,1,0,1,1,2,1.5,1,2
+vm.383,Vu Xuan Binh,1978,m,1,1,1,0,0,1,1,1,1
+vm.384,Tran Ha Minh Quan,1973,m,2,0,0,0,2,2,0.8,0.8,2
+vm.385,Tran Duc Vien,1954,m,1,0,0,7,6,7,1.3,0.9,3.6
+vm.386,Pham Chi Quang,1977,m,0,0,0,0,1,1,0.5,0.5,1
+vm.387,Nguyen Quang Vinh,1981,m,1,1,0,0,1,1,1,0.5,1
+vm.388,Dang Xuan Chuong,1962,m,1,0,0,0,1,1,0.5,0.3,0.3
+vf.389,Ngo My Tran,1980,f,1,2,0,1,1,2,2,1,2
+vm.390,Ngo Quang Mien,1962,m,0,1,0,0,1,1,1,0.5,1
+vm.391,Tran Trong Ha,1962,m,0,0,0,0,1,1,0.5,0.5,1
+vf.392,Tran Tuyet Nhung,1977,f,0,1,1,0,0,1,1,1,1
+vm.393,Nguyen Dong Phong,1962,m,6,4,0,1,6,6,5,2.4,5.3
+vm.394,Tran Mai Dong,1972,m,2,1,0,2,1,2,1.3,0.6,2
+vm.395,Nguyen Thanh Lam,1968,m,1,0,0,9,8,9,1.7,1.2,2
+vf.396,Ly Thi Minh Chau,1980,f,1,0,0,1,1,1,0.3,0.3,0.3
+vf.397,Nguyen Thi Phuong Thao,1982,f,2,1,0,2,3,3,1.5,0.7,1.4
+vf.398,Vo Thi Ngoc Thuy,1984,f,1,1,0,0,1,1,1,0.5,1
+vf.399,Dang Hoang Minh,1979,f,2,3,0,5,3,5,4,1.2,3.2
+vm.400,Tran Tuan,1953,m,22,0,0,35,34,35,8.6,5,8.9
+vf.401,Tran Thu Ha,1970,f,15,1,0,22,20,22,5.5,2.5,3.8
+vm.402,Tran Duc Thach,1954,m,34,12,0,50,40,50,21,8,19.7
+vf.403,Nguyen Thi My Loc,1955,f,0,0,0,1,1,1,0.1,0.1,0.1
+vf.404,Do Ngoc Khanh,1962,f,0,0,0,1,1,1,0.1,0.1,1
+vm.405,Nguyen Cao Minh,1982,m,1,0,0,2,2,2,0.6,0.5,1.2
+vm.406,Tran Thanh Nam,1980,m,2,0,0,3,2,3,0.7,0.5,0.5
+vm.407,Tran Van Cong,1983,m,1,1,0,3,1,3,1.3,0.5,1.2
+vf.408,Dang Thi Hai Tho,1982,f,1,0,0,3,3,3,0.6,0.4,0.4
+vf.409,Nguyen Thu Trang,1982,f,6,1,0,7,7,7,2.4,1.1,2
+vf.410,Hoang Thi Tho,1952,f,0,1,1,0,0,1,1,1,1
+vm.411,Ho Manh Tung,1990,m,7,2,0,3,7,7,4,1.5,3
+vm.412,Nguyen To Viet Ha,1993,m,4,0,0,2,4,4,1.2,0.8,2.3
+vf.204,Bui Thanh Huong,1977,f,8,7,0,7,1,8,7.5,3.3,7.3
+vm.277,Nguyen Van Trao,0,m,1,1,1,0,0,1,1,1,1
+vm.413,Pham Thai Hung,0,m,0,2,0,5,2,6,3.8,2.3,4.7
+vm.414,Dang Hoang Hai Anh,1978,m,9,10,2,11,0,13,11.3,7.2,13
+vf.415,Diep Phan,1980,f,3,2,0,4,0,4,2.8,1.8,4
+vm.416,Do Huu Hai,1971,m,2,1,0,0,2,2,1.5,0.5,1.2
+vf.417,Do Thi Ngoc Quyen,1987,f,1,2,2,0,0,2,2,2,2
+vm.418,Duong Minh Duc,1979,m,3,0,0,4,4,4,1.1,0.4,0.4
+vm.419,Doan Thanh Tuan,1960,m,0,0,0,0,0,0,0,0,0
+vf.420,Nguyen Ha,1973,f,1,0,0,1,1,1,0.2,0.1,0.1
+vf.421,Hoang Thi Phuong Thao,1962,f,1,1,0,2,1,2,1.3,0.7,1.2
+vf.422,Hoang Thi Thu Huong,1977,f,4,1,0,4,3,4,2.1,1,2.4
+vf.423,Huong Dinh,1972,f,4,2,0,4,0,4,2.8,1,2.4
+vm.424,Huynh Ngoc Tai,1986,m,1,0,0,0,1,1,0.5,0.5,1
+vm.425,Vo Van Lai,1964,m,3,2,0,2,3,3,2.3,1,3
+v?.426,Lam Pham,0,?,1,0,0,0,1,1,0.5,0.5,1
+vm.427,Le Nguyen Hau,1957,m,6,6,0,3,9,10,8,4.3,9.3
+vf.428,Le Thi Thu Huong,1979,f,3,1,0,2,3,3,2,1,2.2
+vm.429,Le Van Ut,1977,m,1,0,0,0,1,1,0.3,0.3,1
+vm.430,Le Vinh Danh,1963,m,1,0,0,1,1,1,0.3,0.2,0.2
+vm.431,Le Van An,1961,m,2,0,0,4,4,4,1,0.7,1.5
+vm.432,Le Van Cuong,1946,m,12,4,0,16,10,22,12.2,8.5,16.5
+vm.433,Leu Tho Bach,1969,m,1,0,0,1,0,1,0.5,0.5,1
+vf.434,Nguyen Linh,1984,f,4,0,0,4,4,4,1.3,0.7,0.7
+vm.435,Luu Quoc Dat,1984,m,3,0,0,1,2,3,1.2,0.8,1.5
+vm.436,Nguyen Nam,1984,m,4,0,0,5,4,5,1.4,0.8,3.3
+vf.437,Nghiem Phuong Tuyen,1965,f,2,0,0,2,2,2,0.4,0.4,2
+vm.438,Ngo Vi Dung,1980,m,4,4,0,3,1,4,4,1.6,4
+vm.439,Ngo Viet Liem,1972,m,11,7,0,22,3,23,14.2,9.8,20.3
+vm.440,Nguyen Dang Toan,1984,m,2,0,0,0,3,3,1,1,3
+vm.441,Nguyen Duy Tung,1972,m,1,0,0,1,1,1,0.2,0.1,0.1
+vf.442,Tran Nguyen Minh Hai,1984,f,1,0,0,0,1,1,0.3,0.2,0.2
+vf.443,Nguyen Nhu Ngoc,1988,f,2,0,0,1,2,2,0.6,0.6,2
+vf.444,Nguyen Thanh Huong,1967,f,3,0,0,4,4,4,1.5,0.8,0.8
+vf.445,Nguyen Thi Ngoc Diep,1985,f,4,4,0,4,0,4,4,1.5,4
+vf.446,Nguyen Thi Nhan,1972,f,1,0,0,0,1,1,0.5,0.3,0.3
+vf.447,Nguyen Thi Phuong Linh,1971,f,1,1,0,0,1,1,1,0.2,1
+vf.448,Nguyen Thi Tuyet Mai,1985,f,2,1,0,1,2,2,1.2,0.5,2
+vf.449,Nguyen Thi Viet Nga,1976,f,1,0,0,1,1,1,0.5,0.3,0.3
+vf.450,Nguyen Thuy Linh,1983,f,2,0,0,2,2,2,0.7,0.7,2
+vm.451,Nguyen Van Minh,1961,m,1,0,0,0,1,1,0.3,0.3,1
+vm.452,Nguyen Van Tuan,1977,m,6,5,0,4,4,7,5.7,2.4,6.3
+vm.453,Nguyen Van Thanh,1957,m,3,1,0,3,3,3,1.4,0.6,1.3
+vm.454,Nguyen Hieu,1960,m,2,1,0,2,2,2,1.2,0.5,2
+vm.455,Nguyen Khac Giang,1988,m,0,0,0,0,0,0,0,0,0
+vm.456,Nguyen Quang Thai,1984,m,0,0,0,0,0,0,0,0,0
+vf.458,Nguyen Thi Lan Anh,1968,f,1,0,0,1,0,1,0.5,0.3,0.3
+vm.459,Nham Phong Tuan,1980,m,10,8,1,6,8,13,10.2,5.8,10.9
+vm.460,Nguyen Nhat Nguyen,1990,m,1,1,0,1,0,1,1,0.3,1
+vm.461,Pham Anh Tuan,1983,m,0,0,0,0,0,0,0,0,0
+vm.462,Pham Duy Hien,1957,m,0,1,1,0,0,1,1,1,1
+vm.498,Pham Gia Tran,1970,m,1,0,0,2,0,2,0.8,0.8,2
+vf.463,Pham Huong Giang,1979,f,2,1,0,1,2,2,1.3,0.5,1.3
+vm.464,Pham Khanh Nam,1975,m,3,0,0,4,1,4,1.2,1.1,3.2
+vf.465,Pham Ngoc Thuy,0,f,4,3,1,1,6,7,4.7,3.7,7
+vf.466,Pham Ngoc Tram Anh,0,f,1,0,0,0,1,1,0.5,0.3,0.3
+vm.467,Pham Van Tuan,1969,m,1,0,0,0,1,1,0.3,0.3,1
+vm.468,Pham Viet hoa,0,m,1,0,0,0,1,1,0.2,0.1,0.1
+vm.469,Phan Chi Anh,1970,m,6,6,0,10,3,11,8.3,4.8,8.9
+vf.470,Phan Le Ha,1977,f,5,4,3,3,0,6,5,4.5,6
+vf.471,Pho Phuong Dung,1977,f,1,3,2,0,1,3,3,2.5,3
+vm.472,Phung Minh Tuan,1989,m,1,0,0,1,1,1,0.3,0.2,0.2
+vm.473,Tran Anh Dung,0,m,0,0,0,2,2,2,0.4,0.3,0.3
+vm.474,Tran Hoai Nam,1969,m,1,1,0,0,1,1,1,0.3,1
+vm.475,Tran Kien,1987,m,1,0,0,0,1,1,0.5,0.5,1
+vm.476,Tran Quang Huy,1978,m,3,0,0,4,4,4,1,0.4,0.4
+vf.477,Tran Thi Minh Phuong,0,f,1,0,0,0,1,1,0.5,0.5,1
+vm.478,Dao Minh Truong,0,m,1,2,0,3,1,3,2.1,0.6,3
+vm.479,Vu Cong Giao,1968,m,1,1,0,0,1,1,1,0.5,1
+vm.480,Phan Son,0,m,2,0,0,2,2,2,0.8,0.3,0.3
+vm.481,Phan Van Que,1954,m,0,0,0,0,0,0,0,0,0
+vm.482,Chu Hoang Long,1974,m,6,1,0,8,4,8,3.8,2.5,4.4
+vf.483,Nguyen Quynh Hoa,0,f,1,0,0,0,1,1,0.5,0.5,1
+vm.484,Le Anh Duc,0,m,1,0,0,1,1,1,0.3,0.3,1
+vf.485,Nguyen Thi Phuong Thao,0,f,1,0,0,1,1,1,0.3,0.2,0.2
+vm.486,Tran Van Thanh,1982,m,1,0,0,1,1,1,0.5,0.2,0.2
+v?.487,Le Khanh Ngoc,0,?,0,0,0,1,0,1,0.5,0.5,1
+vf.488,Nguyen To Hong Kong,1990,f,2,0,0,0,2,2,1,0.5,0.5
+vm.489,Dam Quang Minh,1975,m,1,0,0,0,1,1,0.3,0.2,0.2
+vf.490,Ngo Thi Phuong Lan,1974,f,1,1,1,0,0,1,1,1,1
+vm.491,Nguyen Thanh Tuan,1972,m,1,1,0,1,1,1,1,0.2,1
+vm.492,Bui Tien Dat,1985,m,3,3,3,0,0,3,3,3,3
+vf.493,Nguyen Cuc,0,f,1,1,0,1,1,1,1,0.3,1
+vm.494,Do Ba Khang,1960,m,4,2,0,5,3,7,4,2.6,6.3
+vf.495,Ngoc Luu,0,f,1,1,0,1,1,1,1,0.3,1
+vm.496,Pham Ngoc Sang,1985,m,2,0,0,1,2,2,0.8,0.8,2
+vm.497,Trinh Cong Tam,1980,m,1,1,0,1,1,1,1,0.3,1
+vm.499,Nguyen Duc Lam,1968,m,0,1,1,0,0,1,1,1,1
+vm.500,Ho Manh Toan,1995,m,1,0,0,0,1,1,0.3,0.2,0.2
+vm.501,Ho Manh Dung,1986,m,1,1,1,0,0,1,1,1,1
+vm.502,Nguyen Van Dung,1955,m,0,1,0,1,1,1,1,0.2,1
+vm.503,Nguyen Cong Khuong,0,m,5,0,0,5,5,5,1,0.5,0.5
+vm.504,Tran Manh Tuong,0,m,0,0,0,1,1,1,0.3,0.2,0.2
+vf.505,Nguyen Thi Trang,0,f,1,0,0,1,1,1,0.2,0.1,0.1
+vm.506,Pham Minh Tuan,1959,m,1,0,0,0,1,1,0.3,0.2,0.2
+vf.507,Do Thi Thu Huyen,1981,f,1,1,0,1,1,1,1,0.3,1
+vm.508,Tran Quang Phuc,1971,m,0,1,0,3,3,3,1.8,0.4,1.3
+vf.509,Nong Thi Tien,0,f,0,0,0,2,2,2,0.3,0.2,0.2
+vm.510,Ha Huy Thai,1981,m,3,2,0,1,3,3,2.5,1.1,2.3
+vm.511,Phan Duy Thuc,1978,m,1,1,0,1,1,1,1,0.2,1
+vm.512,Le Thanh Tuyen,1980,m,1,0,0,1,1,1,0.2,0.2,0.2
+vm.513,Tran Thanh Ha,1981,m,1,0,0,1,1,1,0.2,0.2,1
+vm.514,Nguyen Van Thich,1983,m,3,2,0,3,3,3,2.3,0.9,3
+vf.515,Pham Thi Dung,1986,f,0,0,0,1,1,1,0.1,0.1,0.1
+v?.516,Pham The Phuong,0,?,0,0,0,1,1,1,0.1,0.1,0.1
+vm.517,Dang Dinh Thoang,1965,m,5,0,0,5,5,5,0.8,0.5,0.5
+vm.518,Nguyen Manh Hung,1982,m,1,0,0,1,3,3,1,1,3
+vf.519,Hau Nguyen,1990,f,4,0,0,4,4,4,1.5,0.8,0.8
+vf.520,Nguyen Thu Huong,0,f,1,0,0,1,1,1,0.3,0.3,1
+vm.521,Hieu Pham,1988,m,2,0,0,2,2,2,0.7,0.3,0.3
+vm.522,Nguyen Phuong Thai,1975,m,1,2,0,0,2,2,2,0.5,2
+vm.523,Vu Xuan Luong,0,m,0,0,0,0,1,1,0.5,0.2,0.2
+vf.524,Nguyen Thi Minh Huyen,1971,f,0,0,0,0,1,1,0.3,0.2,0.2
+vm.525,Le Hong Phuong,0,m,0,0,0,0,1,1,0.2,0.2,1
+vf.526,Tran Thai Minh,0,f,0,0,0,1,1,1,0.5,0.1,0.1
+vm.527,Nguyen Trong Can,1985,m,1,0,0,1,1,1,0.3,0.2,0.2
+vf.528,Dang Thi Bac Ly,1697,f,1,0,0,1,1,1,0.5,0.3,0.3
+vm.529,Trinh Luong Tran,1947,m,6,0,0,11,11,11,2,0.9,0.9
+vm.530,Lam Tu Trung,1955,m,6,0,0,12,12,12,1.8,1,1
+vf.531,Nguyen Thanh Tam,1971,f,6,0,0,11,11,11,1.4,0.9,0.9
+vf.532,La Thi Buoi,1955,f,7,0,0,14,14,14,2.1,1.4,1.4
+vm.533,Do Ba Khai,0,m,1,0,0,0,1,1,0.5,0.1,0.1
+vm.534,Truong Trung Kien,1974,m,1,0,0,1,1,1,0.3,0.3,1
+vm.535,Tran Tuan Anh,1981,m,1,1,0,1,1,1,1,0.3,1
+vf.536,Do Thuy Duong,1990,f,1,0,0,1,1,1,0.5,0.3,0.3
+vf.537,Nguyen Kim Thuy,1984,f,0,3,0,2,3,3,3,0.5,3
+vm.538,Tran Dang Hoa,1971,m,1,0,0,1,1,1,0.5,0.1,0.1
+vm.539,Tran Dang Khoa,1979,m,1,0,0,1,1,1,0.2,0.1,0.1
+vm.540,Le Khac Phuc,1986,m,1,0,0,1,1,1,0.1,0.1,1
+vm.541,Hoang Duc Binh,1976,m,1,1,0,0,1,1,1,0.5,1
+vf.542,Le Dao Thanh Binh An,1985,f,1,0,0,0,1,1,0.3,0.1,0.1
+vm.543,Lam Quoc Dung,1982,m,1,0,0,0,1,1,0.3,0.1,0.1
+vf.544,Nguyen Phuong Lien,1967,f,1,0,0,0,1,1,0.2,0.1,0.1
+vm.545,Pham Quoc Loc,1977,m,1,0,0,0,1,1,0.1,0.1,1
+vf.546,Nguyen Phuong Quynh,1985,f,1,0,0,0,1,1,0.2,0.1,0.1
+vf.547,Nguyen Thi Hong Diep,1971,f,3,0,0,3,3,3,1.1,0.5,0.5
+vm.548,Ho Huu Loc,1985,m,4,4,0,4,4,4,4,0.7,4
+vf.549,Truong Thi Cam Tien,1987,f,1,0,0,1,1,1,0.2,0.2,0.2
+vf.550,Nguyen Hoang My Lan,1981,f,1,0,0,1,1,1,0.3,0.2,0.2
+vm.551,Do Quoc Anh,1975,m,1,1,0,0,1,1,1,0.3,1
+vf.553,Nguyen Kieu Trang,1985,f,1,0,0,0,1,1,0.5,0.3,0.3
+vf.552,Nguyen Thi Kim Quyen,1987,f,2,1,0,2,2,2,1.3,0.4,1.2
+vm.554,Nguyen Ngoc Tue,1979,m,1,0,0,1,1,1,0.2,0.2,0.2
+vm.555,Nguyen Tuan Phong,0,m,1,0,0,1,1,1,0.3,0.1,0.1
+vf.556,Nguyen Mai Huong,0,f,1,0,0,1,1,1,0.1,0.1,0.1
+vm.557,Chau Thi Da,1985,m,2,1,0,2,2,2,1.3,0.5,2
+vf.558,Nguyen Thu Nga,0,f,2,0,0,3,3,3,1,0.3,0.3
+vm.559,Le Thanh Hung,1964,m,1,0,0,1,1,1,0.5,0.2,0.2
+vm.560,Nguyen Thanh Tam,1983,m,2,0,0,4,0,4,1.6,1.6,4
+vf.561,Dinh Thi Phuong Hoa,0,f,2,0,0,3,3,3,0.6,0.3,0.3
+vm.562,Pham Minh Duyen,1990,m,1,0,0,1,1,1,0.5,0.2,0.2
+vm.563,Tran Viet Tiep,1962,m,1,0,0,1,1,1,0.1,0.1,0.1
+vf.564,Vu Thi Thu Thuy,1965,f,1,0,0,1,1,1,0.1,0.1,0.1
+vf.568,Nguyen T. Thuy,0,f,1,0,0,1,1,1,0.2,0.1,0.1
+vm.565,Nguyen Thanh Phuong,1965,m,0,0,0,1,0,1,0.5,0.5,1
+vm.566,Nguyen Phuoc Thien,0,m,1,1,0,1,1,1,1,0.3,1
+vm.567,Huynh Trung Luong,1970,m,1,0,0,1,1,1,0.5,0.3,0.3
+vf.569,Le Huynh Nhu,1967,f,0,0,0,1,1,1,0.1,0.1,0.1
+vf.570,Pham Thi Tran Huyen,1988,f,1,0,0,1,1,1,0.5,0.1,0.1
+vm.571,Nguyen Quang Thuan,1959,m,1,1,1,0,0,1,1,1,1
+vf.572,Nguyen Thi Hai Minh,1987,f,1,0,0,0,1,1,0.5,0.3,0.3
+vm.573,Do Ta Khanh,1988,m,1,0,0,1,1,1,0.5,0.3,0.3
+vm.574,Nguyen An Ha,1988,m,1,0,0,1,1,1,0.3,0.3,0.3
+vm.457,Pham Tuan,1987,m,1,0,0,1,1,1,0.3,0.3,1
+vm.576,Truong Van Tuyen,1958,m,0,0,0,1,1,1,0.3,0.2,0.2
+vm.575,Nguyen Truc Le,1976,m,1,1,0,0,1,1,1,0.3,1
+vm.577,Nguyen Duc Lam,1987,m,1,0,0,0,1,1,0.3,0.3,0.3
+vf.578,Le Thi Hong Minh,1983,f,1,2,0,2,2,2,2,0.5,2
+vm.579,Le Anh Cuong,0,m,1,0,0,0,1,1,0.5,0.3,0.3
+vm.580,Ho Tu Bao,0,m,1,0,0,0,1,1,0.3,0.3,0.3
+vm.581,Hoang Van Minh,1970,m,1,1,0,1,1,1,1,0.2,1
+vf.582,Kim Bao Giang,1972,f,1,0,0,1,1,1,0.5,0.2,0.2
+vf.583,Le Thi Quynh Anh,1986,f,1,0,0,0,1,1,0.3,0.3,0.3
+vf.584,Duong Thi Huong,1968,f,2,0,0,2,2,2,1,0.1,0.1
+vm.585,Pham Minh Khue,1978,m,2,0,0,2,2,2,0.6,0.1,0.1
+vf.586,Mai Thi Thuy My,0,f,1,1,0,0,1,1,1,0.3,1
+vm.587,Bui Quang Thong,1976,m,1,0,0,0,1,1,0.5,0.3,0.3
+vm.588,Tran Gia Trung Dinh,0,m,1,0,0,0,1,1,0.3,0.3,1
+vm.589,Nguyen Viet Khoi,1975,m,4,2,1,0,3,4,3,2.3,4
+vf.590,Dang Thi Phuong Hoa,1963,f,1,1,0,0,1,1,1,0.5,1
+vf.591,Nguyen Quynh Nga,0,f,1,0,0,0,1,1,0.3,0.3,1
+vf.592,Ho Le Phuong Thao,1985,f,1,0,0,0,1,1,0.5,0.3,0.3
+vf.593,Lien Le Monkhouse,1980,f,1,1,0,1,2,2,1.5,0.8,2
+vm.594,Ha Anh Duc,1980,m,0,0,0,1,1,1,0.3,0.3,0.3
+vf.595,Luong B Phu,0,f,0,0,0,1,1,1,0.3,0.1,0.1
+vm.596,Tran Vu Hoang,0,m,1,0,0,1,1,1,0.5,0.1,0.1
+vf.597,Dang Thi Huong Giang,0,f,1,0,0,1,1,1,0.3,0.2,0.2
+vm.600,Vu Van Phai,1952,m,1,0,0,1,1,1,0.3,0.1,0.1
+vm.601,Nguyen Ngoc Thanh,1952,m,1,0,0,1,1,1,0.3,0.1,0.1
+vm.602,Vu Duc Thanh,1955,m,1,0,0,1,1,1,0.1,0.1,0.1
+vm.604,Nguyen Viet Thanh,1975,m,1,0,0,1,1,1,0.1,0.1,0.1
+vf.605,Nguyen Song Tung,1978,f,1,0,0,1,1,1,0.1,0.1,0.1
+vf.606,Luong Thi Tuyen,1982,f,1,0,0,1,1,1,0.1,0.1,0.1
+vm.607,Trinh Ngoc Phuong,1970,m,1,0,0,1,1,1,0.1,0.1,0.1
+vf.608,Le Thi Hai Ha,1982,f,2,2,0,2,2,2,2,0.3,2
+vf.609,Ta Thi Tinh,0,f,0,0,0,1,1,1,0.3,0.1,0.1
+vf.610,Le Thi Nga,1965,f,0,0,0,1,1,1,0.3,0.1,0.1
+vm.611,Nguyen Quy Nghi,0,m,0,0,0,1,1,1,0.1,0.1,0.1
+vf.612,Huong T Thanh,0,f,0,0,0,1,1,1,0.5,0.3,0.3
+vf.613,Phung Thai Minh Trang,1985,f,1,1,0,0,1,1,1,0.3,1
+vf.614,Mai Ngoc Khuong,0,f,1,0,0,0,1,1,0.3,0.3,1
+vf.615,Bui Kim Chi,1978,f,0,3,0,5,5,5,3.7,1.3,3.5
+vf.616,Vu Thi Thanh Nhan,1988,f,1,0,0,1,1,1,0.3,0.2,0.2
+vf.598,Nguyen Thi Thuy Hanh,0,f,0,2,0,4,4,4,2.7,1,2.5
+vf.599,Vu Mai Trang,1979,f,1,1,0,0,1,1,1,0.5,1
+vf.603,Le Thi Minh Phuong,1977,f,1,0,0,1,1,1,0.5,0.1,0.1
+vf.617,Le Thi Hong Tam,0,f,1,0,0,1,1,1,0.2,0.2,1
+vf.618,Hoang Thi Giang,0,f,1,0,0,1,1,1,0.2,0.1,0.1
+vm.619,Vu Vinh Hai,1982,m,1,0,0,1,1,1,0.1,0.1,0.1
+vf.620,Ta Quynh Hoa,1975,f,1,0,0,1,1,1,0.2,0.1,0.1
+vf.621,Phung Thi My Hanh,1977,f,1,0,0,1,1,1,0.1,0.1,0.1
+vf.622,Le Thi Thu Ha,1978,f,1,0,0,1,1,1,0.1,0.1,0.1
+vm.623,Nguyen Quang Minh,1977,m,1,0,0,1,1,1,0.2,0.1,0.1
+vm.624,Tran Anh Tuan,1974,m,1,0,0,0,1,1,0.3,0.1,0.1
+vm.625,Dao Dinh Cham,1975,m,1,0,0,0,1,1,0.3,0.1,0.1
+vm.626,Luu The Anh,0,m,1,0,0,0,1,1,0.2,0.1,0.1
+vf.627,Hoang Luu Thu Thuy,0,f,1,0,0,0,1,1,0.2,0.1,0.1
+vm.628,Tran Quoc Bao,0,m,1,0,0,0,1,1,0.1,0.1,0.1
+vm.629,Le Van Huong,0,m,1,0,0,0,1,1,0.1,0.1,0.1
+vm.630,Uong Dinh Khanh,0,m,1,0,0,0,1,1,0.1,0.1,0.1
+vm.631,Tong Phuc Tuan,0,m,1,0,0,0,1,1,0.1,0.1,0.1
+vm.632,Hoang Hai,0,m,1,0,0,0,1,1,0.1,0.1,0.1
+vm.633,Truong Quang Hai,1952,m,1,0,0,0,1,1,0.1,0.1,1
+vm.634,Pham Van Hoi,1973,m,1,0,0,1,1,1,0.3,0.1,0.1
+vm.635,Ngo Duc Tung,1976,m,1,0,0,1,1,1,0.2,0.1,0.1
+vf.640,Vo Thi Hien,0,f,0,0,0,1,1,1,0.2,0.2,0.2
+vm.636,Hoang The Ky,0,m,1,0,0,1,1,1,0.2,0.1,0.1
+vf.637,Le Thi Nga,0,f,1,0,0,1,1,1,0.1,0.1,0.1
+vm.641,Nguyen Huu Thanh,1955,m,0,0,0,2,2,2,0.4,0.3,0.3
+vm.642,Vu Manh Chien,1975,m,1,1,0,0,1,1,1,0.3,1
+vf.643,Le Nhu Tuyen,1980,f,1,0,0,0,1,1,0.3,0.3,1
+vm.644,Phan The Cong,1980,m,2,2,0,0,2,2,2,1,2
+vm.645,Nguyen Quang Hiep,1985,m,1,0,0,0,1,1,0.5,0.5,1
+vf.646,Huynh Thi Hong Hanh,1977,f,1,0,0,0,1,1,0.5,0.3,0.3
+vm.647,Nguyen Manh Toan,1971,m,1,0,0,0,1,1,0.3,0.3,0.3
+vf.649,Nguyen Thu Ha,1982,f,1,1,0,1,1,1,1,0.3,1
+vf.650,Nguyen Hue Minh,1990,f,1,0,0,1,1,1,0.5,0.3,0.3
+vf.651,Tran Thi Le Ha,0,f,0,0,0,1,1,1,0.3,0.1,0.1
+vf.648,Dam Thi Phuong Thao,0,f,1,0,0,1,1,1,0.2,0.1,0.1
+vf.638,Tran Thu Huong,0,f,1,0,0,1,1,1,0.2,0.1,0.1
+vf.639,Le Xuan Quynh,1977,f,0,0,0,1,1,1,0.2,0.1,0.1
+vm.652,Tran Nhuan Kien,1981,m,0,3,0,4,0,4,3.5,1.8,4
+vf.653,Tran Thi Hoang Yen,1982,f,1,0,0,1,1,1,0.5,0.3,0.3
+vm.654,Le Van Hung,1974,m,1,0,0,0,1,1,0.5,0.5,1
+vm.655,Dao Le Thanh,0,m,0,0,0,1,1,1,0.5,0.3,0.3
+vf.656,Nguyen Thu Trang,0,f,1,0,0,0,1,1,0.5,0.5,1
+vm.657,Le Tuan Anh,0,m,1,0,0,0,1,1,0.5,0.5,1
+vf.658,Nguyen Pham Hong Lien,0,f,1,0,0,1,1,1,0.3,0.2,0.2
+vm.659,Huynh Trung Hai,0,m,1,0,0,1,1,1,0.2,0.2,1
+vm.660,Tran Thanh Do,0,m,1,0,0,1,1,1,0.3,0.2,0.2
+vf.661,Tran Thi Ngan,0,f,1,0,0,1,1,1,0.3,0.2,0.2
+vm.662,Hoang Anh Tuan,1965,m,1,2,1,0,1,2,2,1.5,2
+vf.663,Do Thi Thuy,1986,f,1,0,0,0,1,1,0.5,0.5,1
+vm.664,Nguyen Tai Dong,1974,m,1,1,1,0,0,1,1,1,1
+vm.665,Tran Tuan Phong,1964,m,1,1,1,0,0,1,1,1,1
+vf.666,Nguyen Thi Phuong Mai,1983,f,0,1,1,0,0,1,1,1,1

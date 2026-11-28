@@ -497,3 +497,82 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def evaluate_vietnam_real_datasets():
+    proj_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    vn_dir = os.path.join(proj_root, "datasets", "04_vietnam_empirical_datasets")
+    print("\n" + "=" * 88)
+    print("[7] KIỂM ĐỊNH TRỰC TIẾP TRÊN CÁC BỘ DỮ LIỆU THỰC NGHIỆM THÔ CỦA VIỆT NAM")
+    print("=" * 88)
+
+    # 1. Bộ dữ liệu N = 1,357 Sinh viên Đại học Việt Nam về Chấp nhận & Năng lực AI (VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv)
+    ai_vn_path = os.path.join(vn_dir, "VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv")
+    if os.path.exists(ai_vn_path):
+        with open(ai_vn_path, "r", encoding="utf-8-sig") as f:
+            rows = list(csv.reader(f))
+        header, data = rows[0], rows[1:]
+        print(f"\n  A. Bộ dữ liệu Chấp nhận & Sử dụng AI trong Giáo dục Đại học Việt Nam (N = {len(data)} sinh viên ĐH):")
+        for cname, cols in [
+            ("Perceived Usefulness of AI in Education (edu_PU1..PU5)", ["edu_PU1", "edu_PU2", "edu_PU3", "edu_PU4", "edu_PU5"]),
+            ("Perceived Ease of Use of AI (edu_PEOU1..PEOU4)", ["edu_PEOU1", "edu_PEOU2", "edu_PEOU3", "edu_PEOU4"]),
+            ("AI Self-Efficacy / Năng lực tự chủ AI (edu_SE1..SE4)", ["edu_SE1", "edu_SE2", "edu_SE3", "edu_SE4"]),
+        ]:
+            if all(c in header for c in cols):
+                idxs = [header.index(c) for c in cols]
+                mat = []
+                for r in data:
+                    try:
+                        mat.append([float(r[i]) for i in idxs])
+                    except Exception:
+                        pass
+                rep = evaluate_scale_reliability(cname, cols, mat)
+                print(f"     + {cname:<54} | N={rep.n_samples} | Mean={rep.scale_mean:.3f} | SD={rep.scale_std_dev:.3f} | Alpha={rep.cronbach_alpha:.4f}")
+
+    # 2. Bộ dữ liệu N = 1,061 Học sinh THPT Việt Nam về Năng lực số & Sáng tạo số (Le Anh Vinh et al., Viện KHGD Việt Nam - VNIES)
+    dc_vn_path = os.path.join(vn_dir, "VN_OSF_c42s3_VN_Students_Digital_Creativity_data.csv")
+    if os.path.exists(dc_vn_path):
+        with open(dc_vn_path, "r", encoding="utf-8-sig") as f:
+            rows = list(csv.reader(f))
+        header, data = rows[0], rows[1:]
+        print(f"\n  B. Bộ dữ liệu Năng lực số & Sáng tạo số Học sinh Việt Nam - Viện KHGD VN (N = {len(data)} mẫu across 5 tỉnh/thành):")
+        for cname, cols in [
+            ("Kỹ năng & Hành vi Năng lực số cơ bản (a1..a14)", [f"a{i}" for i in range(1, 15)]),
+            ("Nhận thức An toàn & Rủi ro Môi trường số (b1..b14)", [f"b{i}" for i in range(1, 15)]),
+        ]:
+            if all(c in header for c in cols):
+                idxs = [header.index(c) for c in cols]
+                mat = []
+                for r in data:
+                    try:
+                        mat.append([float(r[i]) for i in idxs])
+                    except Exception:
+                        pass
+                rep = evaluate_scale_reliability(cname, cols, mat)
+                print(f"     + {cname:<54} | N={rep.n_samples} | Mean={rep.scale_mean:.3f} | SD={rep.scale_std_dev:.3f} | Alpha={rep.cronbach_alpha:.4f}")
+
+    # 3. Bộ dữ liệu N = 840 Sinh viên Đại học tại TP. Hồ Chí Minh (VN_OSF_tcq5s_HCMC_University_Students_Audit_survey_data_analysed.csv)
+    hcmc_path = os.path.join(vn_dir, "VN_OSF_tcq5s_HCMC_University_Students_Audit_survey_data_analysed.csv")
+    if os.path.exists(hcmc_path):
+        with open(hcmc_path, "r", encoding="utf-8-sig") as f:
+            rows = list(csv.reader(f))
+        header, data = rows[0], rows[1:]
+        print(f"\n  C. Bộ dữ liệu Khảo sát Sinh viên Đại học tại TP. Hồ Chí Minh (N = {len(data)} sinh viên):")
+        for cname, cols in [
+            ("Academic Satisfaction (SAT1..SAT3)", ["SAT1", "SAT2", "SAT3"]),
+            ("Perceived Support (SUP1..SUP3)", ["SUP1", "SUP2", "SUP3"]),
+        ]:
+            if all(c in header for c in cols):
+                idxs = [header.index(c) for c in cols]
+                mat = []
+                for r in data:
+                    try:
+                        mat.append([float(r[i]) for i in idxs])
+                    except Exception:
+                        pass
+                rep = evaluate_scale_reliability(cname, cols, mat)
+                print(f"     + {cname:<54} | N={rep.n_samples} | Mean={rep.scale_mean:.3f} | SD={rep.scale_std_dev:.3f} | Alpha={rep.cronbach_alpha:.4f}")
+
+
+if __name__ == "__main__":
+    evaluate_vietnam_real_datasets()

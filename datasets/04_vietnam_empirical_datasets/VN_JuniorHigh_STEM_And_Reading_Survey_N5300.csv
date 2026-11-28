@@ -1,0 +1,39 @@
+﻿VAR_NAME,VAR_LAB,PICK_VAL,PICK_LAB,RESPONSE_TYPE,Column_Name,Data_Mapping
+DataId,Data ID,1,,,q_FormDataId
+Q_63,1. Phiếu số:,1,,,Q_63
+Q_83,3. Ngày:,1,,,Q_83
+School,4. Địa điểm:,1,1 = Trường trung học cơ sở Yên Mỹ;2 = Trường trung học cơ sở Yên Từ; 3 = Trường trung học cơ sở Yên Thành;4 = Trường trung học cơ sở Yên Hòa;5 = Trường trung học cơ cở Yên Hưng; 6 = Trường trung học cơ sở Khánh Dương; 7 = Trường trung học cơ cở Yên Phong; 8 = Trường trung học cơ cở Vũ Phạm Khải; 9 = Trường trung học cơ sở Khánh Thượng; 10 = Trường trung học cơ sở Yên Đồng;11 = Trường trung học cơ cở Yên Thái; 12 = Trường trung học cơ cở Khánh Thịnh; 13 = Trường trung học cơ cở Yên Lâm; 14 = Trường trung học cơ cở Mai Sơn; 15 = Trường trung học cơ cở Yên Thắng; 16 = Trường trung học cơ cở Yên Nhân;,S,Q_65,1=yenmy;2=yentu;3=yenthanh;4=2;5=yenhung;6=3;7=yenphong;8=vuphamkhai;9=09;10=5;11=yenthai;12=khanhthinh;13=yenlam;14=maison;15=yenthang;16=yennhan
+Name,6. Họ và tên:,1,,,Q_66
+Grade,7. Học lớp mấy:,1,,,Q_67
+Sex,8. Giới tính:,1,1 = Nam; 2 = Nữ;,S,Q_68
+APS45,9. Điểm TB bài kiểm tra 45 phút gần đây nhất là:,1,,D,Q_69
+APSVNEN,10. Điểm trung bình bài kiểm tra giữa kỳ Toán và các môn tự nhiên (VNEN):,1,,D,Q_70
+RankinF,11. Là con thứ mấy trong nhà:,1,,D,Q_71
+NumberofChi,12. Số anh chị em trong nhà:,1,,D,Q_72
+Readbook,13. Có thích đọc sách không?,1,1=yes;2=no,S,Q_74,1=yes;2=no
+Topic,14. Thích đọc loại sách về nhóm chủ đề nào nhất?,1,"1 = Toán-Vật lý; 2 = Văn học; 3 = Ngoại ngữ; 4 = Tự nhiên, hoá học, sinh học; 5 = Lịch sử, địa lý; 6 = Tin học / kỹ thuật;",S,Q_73,1=toan;2=van;3=ngoaingu;4=tunhien;5=lichsu;6=6
+FutureJob,15. Sau này em thích nghề gì nhất,1,,,Q_75
+CareerFat,18. Nghề nghiệp:,1,,,Q_81
+AgeFat,19. Tuổi:,1,,D,Q_82
+EduFat,20. Học vấn bố,1,1 = Dưới THPT; 2 = THPT; 3 = Cao đẳng / ĐH; 4 = Sau ĐH;,S,Q_84
+CareerMot,22. Nghề nghiệp,1,,,Q_86
+AgeMot,23. Tuổi,1,,D,Q_87
+EduMot,24. Học vấn mẹ,1,1 = Dưới THPT; 2 = THPT; 3 = Cao đẳng / ĐH; 4 = Sau ĐH;,S,Q_88
+EcoStt,25. Điều kiện kinh tế,1,1 = Nghèo; 2 = Trung bình; 3 = Khá giả;,S,Q_89
+KnowledgeInc,26. Em có biết mức thu nhập gia đình hàng tháng,1,1=yes;2=no,S,Q_90,1=yes;2=no
+EstIncome,27. Ước tính mức thu nhập,1,tuchoi = Từ chối trả lời; 0 = Khoảng:;,Q_91
+Buybook,28. Bố mẹ có mua cho em sách không?,1,1 = Có; 2 = Không;,S,Q_92
+Hobby,"30. Ngoài giờ học, khi rảnh em thích làm gì nhất",1,"1 = Đọc sách; 2 = Xem tivi / nghe nhạc; 3 = Giúp việc nhà / đồng áng; 4 = Quan sát thiên nhiên; 5 = Giao tiếp bạn bè, gia đình; 6 = Khác;",S,Q_94
+TimeSci,31. Bao nhiêu thời gian đọc sách khoa học mỗi ngày ?,1,1 = Dưới 30 phút; 2 = 30-60 phút; 3 = >60 phút;,S,Q_110
+TimeSoc,32. Bao nhiêu thời gian đọc sách văn học - xã hội mỗi ngày,1,1 = Dưới 30 phút; 2 = 30-60 phút; 3 = > 60 phút;,S,Q_95
+Readstory,33. Ở nhà bố mẹ có bao giờ đọc truyện cho em nghe không?,1,1 = Có; 2 = Không;,S,Q_96
+Typebook,"35. Ngoài sách học, nếu được cho tặng em ưu tiện chọn loại sách nào",1,1 = Truyện văn học; 2 = Sách danh nhân; 3 = Phổ biến khoa học; 4 = Nghệ thuật; 5 = Hướng dẫn nghề; 0 = Khác;,S,Q_98
+Reason,36. Nguyên nhân chọn loại sách đó,1,1 = Sở thích cá nhân; 2 = Bố mẹ khuyên đọc; 3 = Thầy cô bạn bè giới thiệu; 4 = Tình cờ gặp thông tin;,S,Q_99
+Source,37. Nguồn sách đọc chủ yếu,1,1 = Bố mẹ mua / tự mua; 2 = Mượn bạn / thư viện; 3 = Phần thưởng/được tặng;,S,Q_100
+PrioAct,38. Bắt gặp nội dung hay khi đọc sách hay em ưu tiên làm việc gì trong các việc sau:,1,"1 = Kể lại với bạn bè người thân; 2 = Ghi chép điều đáng nhớ để sử dụng; 3 = Thử thực hành theo nội dung ấn tượng; 4 = Suy nghĩ, liên hệ với hiểu biết bản thân;",S,Q_101
+AftAct,39. Sau mỗi cuốn sách hay em sẽ,1,1 = Tìm thêm sách về chủ đề đó; 2 = Tìm đọc chủ đề liên quan; 3 = Tìm đọc sang chủ đề mới; 4 = Đọc lại lần nữa;,S,Q_103
+Read_like,40. Kể tên 2 cuốn sách mà em thích nhất cho tới thời điểm này,1,,,Q_111
+EncourAct,42. Em có thích tham gia hoạt động khuyến khích đọc sách,1,1 = Có; 2 = Không;,S,Q_105
+MostlikedAct,43. Nếu có em thích hoạt động nào nhất,1,"1 = Giới thiệu, triển lãm sách; 2 = Thi kể chuyện; 3 = Thi sáng tác; 4 = Vẽ tranh minh họa nội dung;",S,Q_106
+Bookcase,44. Theo em tủ sách lớp học hiện thế nào,1,1 = Phong phú hấp dẫn; 2 = Thiếu sách hay; 3 = Thiếu sách; 4 = Chưa có tủ sách;,S,Q_107
+Notread_like,45. Kể tên 3 cuốn sách em thích mà chưa được đọc vì chưa có trong tủ sách,1,,,Q_108
