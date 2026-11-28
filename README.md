@@ -14,19 +14,40 @@ Dự án nghiên cứu, xây dựng bộ dữ liệu quy mô lớn (**55.000+ b�
 
 ```text
 ├── Xây dựng khung năng lực cho chuyên viên hành chính tại CSGD ĐH/   # 28 tài liệu nghiên cứu gốc (PDF)
+├── app/
+│   └── server.py                            # Web Server & REST API (/api/model, /api/predict) phục vụ Web 2 Phân hệ
+├── configs/
+│   └── framework_config.yaml                # Cấu hình tập trung (đường dẫn dữ liệu, ma trận AHP, tham số K-Means & Softmax)
 ├── datasets/
 │   ├── 01_vietnam_frameworks/               # Bảng mã chỉ báo CV 3456, 10 mẫu biểu mẫu khảo sát cốt lõi & Danh mục 28 PDF
 │   ├── 02_external_empirical_datasets/      # 20+ bộ dữ liệu thực nghiệm thô quốc tế từ Harvard Dataverse, OSF & GitHub (52.000+ dòng)
 │   ├── 03_processed_benchmark_datasets/     # Bộ dữ liệu chuẩn hóa huấn luyện mô hình (N=1.500 Giáo viên, N=1.200 Chuyên viên, Delphi-AHP)
 │   └── 04_vietnam_empirical_datasets/       # 14 bộ dữ liệu thực nghiệm THÔ 100% tại Việt Nam (32.672 bản ghi sinh viên, học sinh, giáo viên, ĐH VN)
-├── src/
-│   └── train_competency_framework.py        # Pipeline Python huấn luyện & kiểm định mô hình (Cronbach's Alpha, AHP, K-Means, Softmax 5-Fold CV)
+├── docs/
+│   ├── BAO_CAO_TOAN_DIEN_VA_SO_DO_TRUC_QUAN_AI_CO_VAN.md          # Báo cáo sơ đồ trực quan chẩn đoán thiếu sót & AI cố vấn
+│   ├── THIET_KE_HE_THONG_WEB_2_PHAN_HE_VA_DANH_GIA_CHUC_NANG.md   # Thiết kế kiến trúc & Ma trận đánh giá 18 chức năng
+│   ├── DATA_CONTRACT.md                     # Quy chuẩn Schema & kiểm tra tính toàn vẹn dữ liệu
+│   └── project_plan.md                      # Lộ trình 5 pha triển khai dự án
 ├── models/
 │   └── trained_competency_model.json        # Trọng số mô hình đã huấn luyện (Accuracy 94.33%, CR = 0.0012)
+├── outputs/
+│   └── evaluation_summary.json              # Chỉ số đánh giá tổng hợp dạng JSON
+├── report/
+│   └── evaluation_report.md                 # Báo cáo kết quả kiểm định tự động
+├── scripts/
+│   ├── verify_schema.py                     # Kiểm tra Data Contract & Schema các bảng dữ liệu cốt lõi
+│   └── evaluate_all.py                      # Đánh giá tổng thể & sinh báo cáo tự động
+├── src/
+│   ├── psychometrics.py                     # Tính Cronbach's Alpha, CITC, Alpha-if-deleted
+│   ├── ahp.py                               # Giải vector trọng số Saaty AHP & kiểm định CR < 0.10
+│   ├── clustering.py                        # Phân cụm K-Means 4 nhóm trình độ
+│   ├── classifier.py                        # Bộ phân loại Softmax Logistic Regression (5-Fold CV)
+│   ├── advisor.py                           # Engine AI Cố vấn khoảng trống năng lực & Lộ trình 30-60-90 ngày
+│   └── train_competency_framework.py        # Pipeline chính chạy toàn bộ quá trình huấn luyện
+├── tests/                                   # Bộ Unit Tests (unittest) cho Psychometrics, AHP, Models & Advisor
 ├── web_prototype/
-│   └── index.html                           # Ứng dụng Web 2 Phân hệ (Phòng Đào tạo/Quản lý vs. Giáo viên/Học sinh)
-└── docs/
-    └── THIET_KE_HE_THONG_WEB_2_PHAN_HE_VA_DANH_GIA_CHUC_NANG.md  # Thiết kế kiến trúc & Ma trận đánh giá 18 chức năng
+│   └── index.html                           # Giao diện Web 2 Phân hệ (Radar SVG, Heatmap, AI Cố vấn từng Cán bộ)
+└── requirements.txt                         # Danh sách thư viện phụ thuộc
 ```
 
 ---

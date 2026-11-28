@@ -1,0 +1,92 @@
+{
+  "ahp_cr": 0.0012,
+  "ahp_weights": {
+    "GRP1_Admin_Expertise": 0.216,
+    "GRP2_Office_Management": 0.2464,
+    "GRP3_Digital_And_AI": 0.229,
+    "GRP4_Core_Soft_Skills": 0.1634,
+    "GRP5_Public_Ethics": 0.1452
+  },
+  "he_admin_5fold_cv_accuracy_pct": 94.33,
+  "gv_3456_5fold_cv_accuracy_pct": 92.4,
+  "he_clusters": [
+    {
+      "cluster_id": 1,
+      "cluster_label": "Cụm 1: Nhóm Khởi đầu / Cần bồi dưỡng nền tảng",
+      "count": 238,
+      "percentage": 19.83,
+      "centroid": {
+        "Mean_GRP1_Admin_Expertise": 3.041,
+        "Mean_GRP2_Professional_Skills": 3.214,
+        "Mean_GRP3_Digital_Competence": 3.365,
+        "Mean_GRP4_Core_Soft_Skills": 3.116,
+        "Mean_GRP5_Ethics_Attitude": 3.399
+      },
+      "overall_centroid_mean": 3.227
+    },
+    {
+      "cluster_id": 2,
+      "cluster_label": "Cụm 2: Nhóm Đạt chuẩn cơ bản / Đang phát triển",
+      "count": 344,
+      "percentage": 28.67,
+      "centroid": {
+        "Mean_GRP1_Admin_Expertise": 3.886,
+        "Mean_GRP2_Professional_Skills": 3.588,
+        "Mean_GRP3_Digital_Competence": 2.835,
+        "Mean_GRP4_Core_Soft_Skills": 3.279,
+        "Mean_GRP5_Ethics_Attitude": 4.125
+      },
+      "overall_centroid_mean": 3.543
+    },
+    {
+      "cluster_id": 3,
+      "cluster_label": "Cụm 3: Nhóm Vận dụng thành thạo chuyên môn & số",
+      "count": 319,
+      "percentage": 26.58,
+      "centroid": {
+        "Mean_GRP1_Admin_Expertise": 3.608,
+        "Mean_GRP2_Professional_Skills": 3.886,
+        "Mean_GRP3_Digital_Competence": 4.023,
+        "Mean_GRP4_Core_Soft_Skills": 3.877,
+        "Mean_GRP5_Ethics_Attitude": 3.959
+      },
+      "overall_centroid_mean": 3.871
+    },
+    {
+      "cluster_id": 4,
+      "cluster_label": "Cụm 4: Nhóm Tiên phong / Chuyên gia nòng cốt chuyển đổi số",
+      "count": 299,
+      "percentage": 24.92,
+      "centroid": {
+        "Mean_GRP1_Admin_Expertise": 4.419,
+        "Mean_GRP2_Professional_Skills": 4.246,
+        "Mean_GRP3_Digital_Competence": 3.52,
+        "Mean_GRP4_Core_Soft_Skills": 4.026,
+        "Mean_GRP5_Ethics_Attitude": 4.7
+      },
+      "overall_centroid_mean": 4.182
+    }
+  ],
+  "vietnam_empirical_validation": {
+    "AI_Acceptance_HE_Vietnam": [
+      {
+        "scale": "VN_HE_AI_Perceived_Usefulness",
+        "n": 789,
+        "mean": 3.6677,
+        "alpha": 0.8826
+      },
+      {
+        "scale": "VN_HE_AI_Perceived_Ease_Of_Use",
+        "n": 789,
+        "mean": 3.629,
+        "alpha": 0.839
+      },
+      {
+        "scale": "VN_HE_AI_Self_Efficacy",
+        "n": 789,
+        "mean": 3.5653,
+        "alpha": 0.8788
+      }
+    ]
+  }
+}

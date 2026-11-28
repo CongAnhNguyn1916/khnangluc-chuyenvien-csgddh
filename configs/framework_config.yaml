@@ -1,0 +1,46 @@
+# Cấu hình Trung tâm Dự án Khung Năng lực Số & Chuyên viên Hành chính CSGD ĐH
+project:
+  name: "Khung năng lực chuyên viên hành chính CSGD ĐH & Khung năng lực số"
+  owner: "CongAnhNguyn1916"
+  repository: "https://github.com/CongAnhNguyn1916/khnangluc-chuyenvien-csgddh"
+
+paths:
+  frameworks_dir: "datasets/01_vietnam_frameworks"
+  external_dir: "datasets/02_external_empirical_datasets"
+  processed_dir: "datasets/03_processed_benchmark_datasets"
+  vietnam_dir: "datasets/04_vietnam_empirical_datasets"
+  model_output: "models/trained_competency_model.json"
+  evaluation_output: "outputs/evaluation_summary.json"
+  report_output: "report/evaluation_report.md"
+
+ahp:
+  criteria:
+    - "GRP1_Admin_Expertise"
+    - "GRP2_Office_Management"
+    - "GRP3_Digital_And_AI"
+    - "GRP4_Core_Soft_Skills"
+    - "GRP5_Public_Ethics"
+  pairwise_matrix:
+    - [1.00, 0.85, 0.95, 1.35, 1.50]
+    - [1.18, 1.00, 1.08, 1.50, 1.65]
+    - [1.05, 0.93, 1.00, 1.40, 1.60]
+    - [0.74, 0.67, 0.71, 1.00, 1.15]
+    - [0.67, 0.61, 0.63, 0.87, 1.00]
+  consistency_threshold: 0.10
+
+kmeans:
+  n_clusters: 4
+  max_iter: 40
+  seed: 2026
+
+classifier:
+  folds: 5
+  learning_rate: 0.25
+  cv_epochs: 120
+  final_epochs: 150
+  l2_reg: 0.001
+  seed: 2026
+
+advisor:
+  target_benchmark_score: 4.0
+  gap_alert_threshold: 3.5

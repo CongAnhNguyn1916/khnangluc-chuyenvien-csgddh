@@ -1,365 +1,45 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-=========================================================================================
-PIPELINE HUẤN LUYỆN & KIỂM ĐỊNH MÔ HÌNH KHUNG NĂNG LỰC SỐ & NĂNG LỰC CHUYÊN VIÊN CSGD ĐH
-=========================================================================================
-Tác giả / Chủ dự án : CongAnhNguyn1916 (24022254@vnu.edu.vn)
-Repository          : https://github.com/CongAnhNguyn1916/khnangluc-chuyenvien-csgddh
-
-Mô tả chức năng của Pipeline (Zero-Dependency Pure Python 3 - chạy ngay trên mọi máy):
-  1. Kiểm định độ tin cậy thang đo (Psychometric Reliability):
-     - Tính hệ số Cronbach's Alpha tổng thể và từng miền năng lực.
-     - Tính tương quan biến - tổng hiệu chỉnh (Corrected Item-Total Correlation - CITC).
-     - Tính hệ số Cronbach's Alpha nếu loại biến (Alpha if Item Deleted).
-  2. Phân tích thứ bậc AHP (Analytic Hierarchy Process - Saaty 1987):
-     - Tính vector trọng số ưu tiên bằng phương pháp lũy thừa vector riêng (Eigenvector).
-     - Kiểm định chỉ số nhất quán (CI) và tỷ số nhất quán (CR < 0.10).
-  3. Phân cụm hồ sơ năng lực K-Means (Unsupervised Competency Profiling):
-     - Tự động phân nhóm Cán bộ/Chuyên viên và Giáo viên/Học sinh theo vùng khuyết năng lực.
-  4. Huấn luyện bộ phân loại bậc năng lực (Multi-Class Softmax Logistic Regression & k-NN):
-     - Huấn luyện và đánh giá chéo 5-Fold Cross-Validation dự báo bậc năng lực (Tier 1..4 / CB..NC).
-  5. Hệ thống Khuyến nghị Lộ trình Học tập Cá nhân hóa (Personalized Learning Recommender):
-     - Tự động phát hiện 3 miền năng lực yếu nhất có trọng số AHP cao nhất và gán khóa học/nhiệm vụ.
-  6. Xuất báo cáo kết quả huấn luyện & trọng số mô hình ra file JSON (`models/trained_competency_model.json`)
-     để tích hợp trực tiếp vào Web App 2 phân hệ (Phòng Đào tạo/Tổ chức vs. Giáo viên/Học sinh).
-=========================================================================================
+Pipeline Huấn luyện & Kiểm định Mô hình Khung Năng lực Số & Chuyên viên Hành chính CSGD ĐH.
+Tích hợp cấu hình YAML từ `configs/framework_config.yaml` và các mô-đun trong `src/`.
 """
 
 import csv
 import json
-import math
 import os
-import random
-from dataclasses import dataclass, asdict
-from typing import Dict, List, Tuple
+import sys
+from dataclasses import asdict
+
+import yaml
+
+PROJ_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJ_ROOT not in sys.path:
+    sys.path.insert(0, PROJ_ROOT)
+
+from src.ahp import solve_ahp_pairwise_matrix
+from src.classifier import train_and_evaluate_classifier
+from src.clustering import train_kmeans_profiles
+from src.psychometrics import evaluate_scale_reliability
 
 
-# ==============================================================================
-# 1. MODULE THỐNG KÊ TÂM TRẮC HỌC (CRONBACH'S ALPHA & ITEM-TOTAL CORRELATION)
-# ==============================================================================
+def load_config(config_path: str) -> dict:
+    with open(config_path, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
 
-@dataclass
-class ItemReliabilityStat:
-    item_name: str
-    mean: float
-    std_dev: float
-    corrected_item_total_corr: float
-    alpha_if_deleted: float
-
-
-@dataclass
-class ScaleReliabilityReport:
-    scale_name: str
-    n_samples: int
-    n_items: int
-    scale_mean: float
-    scale_std_dev: float
-    cronbach_alpha: float
-    items: List[ItemReliabilityStat]
-
-
-def mean(vals: List[float]) -> float:
-    return sum(vals) / len(vals) if vals else 0.0
-
-
-def variance(vals: List[float], m: float = None) -> float:
-    if len(vals) <= 1:
-        return 0.0
-    if m is None:
-        m = mean(vals)
-    return sum((x - m) ** 2 for x in vals) / (len(vals) - 1)
-
-
-def std_dev(vals: List[float], m: float = None) -> float:
-    return math.sqrt(variance(vals, m))
-
-
-def pearson_corr(x: List[float], y: List[float]) -> float:
-    n = len(x)
-    if n <= 1:
-        return 0.0
-    mx, my = mean(x), mean(y)
-    num = sum((x[i] - mx) * (y[i] - my) for i in range(n))
-    den_x = math.sqrt(sum((x[i] - mx) ** 2 for i in range(n)))
-    den_y = math.sqrt(sum((y[i] - my) ** 2 for i in range(n)))
-    if den_x == 0 or den_y == 0:
-        return 0.0
-    return num / (den_x * den_y)
-
-
-def compute_cronbach_alpha(matrix: List[List[float]]) -> float:
-    n = len(matrix)
-    k = len(matrix[0]) if n > 0 else 0
-    if n <= 1 or k <= 1:
-        return 0.0
-    item_vars = [variance([row[j] for row in matrix]) for j in range(k)]
-    total_scores = [sum(row) for row in matrix]
-    total_var = variance(total_scores)
-    if total_var == 0:
-        return 0.0
-    return (k / (k - 1.0)) * (1.0 - sum(item_vars) / total_var)
-
-
-def evaluate_scale_reliability(
-    scale_name: str, item_names: List[str], matrix: List[List[float]]
-) -> ScaleReliabilityReport:
-    n = len(matrix)
-    k = len(item_names)
-    alpha = compute_cronbach_alpha(matrix)
-    row_means = [mean(row) for row in matrix]
-    s_mean = round(mean(row_means), 4)
-    s_std = round(std_dev(row_means, s_mean), 4)
-    row_totals = [sum(row) for row in matrix]
-
-    item_stats: List[ItemReliabilityStat] = []
-    for j in range(k):
-        col = [row[j] for row in matrix]
-        im = mean(col)
-        isd = std_dev(col, im)
-        rest_totals = [row_totals[i] - col[i] for i in range(n)]
-        citc = pearson_corr(col, rest_totals)
-        reduced_matrix = [[row[c] for c in range(k) if c != j] for row in matrix]
-        alpha_del = compute_cronbach_alpha(reduced_matrix) if k > 2 else alpha
-        item_stats.append(
-            ItemReliabilityStat(
-                item_name=item_names[j],
-                mean=round(im, 4),
-                std_dev=round(isd, 4),
-                corrected_item_total_corr=round(citc, 4),
-                alpha_if_deleted=round(alpha_del, 4),
-            )
-        )
-
-    return ScaleReliabilityReport(
-        scale_name=scale_name,
-        n_samples=n,
-        n_items=k,
-        scale_mean=s_mean,
-        scale_std_dev=s_std,
-        cronbach_alpha=round(alpha, 4),
-        items=item_stats,
-    )
-
-
-# ==============================================================================
-# 2. MODULE PHÂN TÍCH THỨ BẬC AHP (SAATY EIGENVECTOR & CONSISTENCY RATIO)
-# ==============================================================================
-
-RI_TABLE = {1: 0.00, 2: 0.00, 3: 0.52, 4: 0.89, 5: 1.11, 6: 1.25, 7: 1.35, 8: 1.40}
-
-
-def solve_ahp_pairwise_matrix(
-    criteria_names: List[str], pairwise_matrix: List[List[float]]
-) -> Dict:
-    n = len(pairwise_matrix)
-    weights = [1.0 / n] * n
-    for _ in range(50):
-        nxt = [sum(pairwise_matrix[i][j] * weights[j] for j in range(n)) for i in range(n)]
-        s = sum(nxt)
-        weights = [v / s for v in nxt]
-
-    aw = [sum(pairwise_matrix[i][j] * weights[j] for j in range(n)) for i in range(n)]
-    lambda_max = sum(aw[i] / weights[i] for i in range(n)) / n
-    ci = (lambda_max - n) / (n - 1) if n > 1 else 0.0
-    ri = RI_TABLE.get(n, 1.49)
-    cr = ci / ri if ri > 0 else 0.0
-
-    return {
-        "criteria": criteria_names,
-        "weights": {criteria_names[i]: round(weights[i], 4) for i in range(n)},
-        "lambda_max": round(lambda_max, 4),
-        "consistency_index_CI": round(ci, 4),
-        "random_index_RI": ri,
-        "consistency_ratio_CR": round(cr, 4),
-        "is_consistent": cr < 0.10,
-    }
-
-
-# ==============================================================================
-# 3. MODULE PHÂN CỤM HỒ SƠ NĂNG LỰC (K-MEANS CLUSTERING)
-# ==============================================================================
-
-def euclidean_dist(a: List[float], b: List[float]) -> float:
-    return math.sqrt(sum((a[i] - b[i]) ** 2 for i in range(len(a))))
-
-
-def train_kmeans_profiles(
-    features: List[List[float]], feature_names: List[str], k: int = 4, seed: int = 2026
-) -> Dict:
-    rng = random.Random(seed)
-    n = len(features)
-    dim = len(features[0])
-    # Khởi tạo tâm cụm theo phân vị điểm trung bình để hội tụ ổn định và có thứ tự từ thấp đến cao
-    sorted_by_mean = sorted(features, key=lambda r: sum(r))
-    centroids = [
-        list(sorted_by_mean[min(n - 1, int((c + 0.5) * n / k))]) for c in range(k)
-    ]
-
-    assignments = [0] * n
-    for _ in range(40):
-        changed = False
-        for i, row in enumerate(features):
-            best_c = min(range(k), key=lambda c: euclidean_dist(row, centroids[c]))
-            if assignments[i] != best_c:
-                assignments[i] = best_c
-                changed = True
-        if not changed:
-            break
-        for c in range(k):
-            members = [features[i] for i in range(n) if assignments[i] == c]
-            if members:
-                centroids[c] = [mean([m[d] for m in members]) for d in range(dim)]
-
-    # Sắp xếp lại cụm theo điểm tổng trung bình tăng dần
-    order = sorted(range(k), key=lambda c: mean(centroids[c]))
-    remap = {old_c: new_c for new_c, old_c in enumerate(order)}
-    centroids = [centroids[old_c] for old_c in order]
-    assignments = [remap[a] for a in assignments]
-
-    cluster_labels = [
-        "Cụm 1: Nhóm Khởi đầu / Cần bồi dưỡng nền tảng",
-        "Cụm 2: Nhóm Đạt chuẩn cơ bản / Đang phát triển",
-        "Cụm 3: Nhóm Vận dụng thành thạo chuyên môn & số",
-        "Cụm 4: Nhóm Tiên phong / Chuyên gia nòng cốt chuyển đổi số",
-    ]
-    profiles = []
-    for c in range(k):
-        count = sum(1 for a in assignments if a == c)
-        profiles.append(
-            {
-                "cluster_id": c + 1,
-                "cluster_label": cluster_labels[c] if c < len(cluster_labels) else f"Cluster {c+1}",
-                "count": count,
-                "percentage": round(100.0 * count / n, 2),
-                "centroid": {feature_names[d]: round(centroids[c][d], 3) for d in range(dim)},
-                "overall_centroid_mean": round(mean(centroids[c]), 3),
-            }
-        )
-    return {"k": k, "profiles": profiles}
-
-
-# ==============================================================================
-# 4. MODULE HUẤN LUYỆN PHÂN LOẠI BẬC NĂNG LỰC (SOFTMAX LOGISTIC REGRESSION 5-FOLD CV)
-# ==============================================================================
-
-def softmax(logits: List[float]) -> List[float]:
-    m = max(logits)
-    exps = [math.exp(x - m) for x in logits]
-    s = sum(exps)
-    return [e / s for e in exps]
-
-
-def train_and_evaluate_classifier(
-    X: List[List[float]], y_labels: List[str], feature_names: List[str], folds: int = 5
-) -> Dict:
-    classes = sorted(list(set(y_labels)))
-    c_to_idx = {c: i for i, c in enumerate(classes)}
-    y = [c_to_idx[lbl] for lbl in y_labels]
-    n = len(X)
-    dim = len(X[0])
-    n_classes = len(classes)
-
-    # Chuẩn hóa Z-score
-    f_means = [mean([row[d] for row in X]) for d in range(dim)]
-    f_stds = [std_dev([row[d] for row in X], f_means[d]) or 1.0 for d in range(dim)]
-    X_norm = [[(row[d] - f_means[d]) / f_stds[d] for d in range(dim)] for row in X]
-
-    indices = list(range(n))
-    random.Random(2026).shuffle(indices)
-    fold_accs = []
-
-    for f in range(folds):
-        val_set = set(indices[f::folds])
-        train_idx = [i for i in indices if i not in val_set]
-        val_idx = [i for i in indices if i in val_set]
-
-        W = [[0.0] * dim for _ in range(n_classes)]
-        b = [0.0] * n_classes
-        lr = 0.25
-
-        for epoch in range(120):
-            grad_W = [[0.0] * dim for _ in range(n_classes)]
-            grad_b = [0.0] * n_classes
-            for i in train_idx:
-                logits = [
-                    sum(W[c][d] * X_norm[i][d] for d in range(dim)) + b[c]
-                    for c in range(n_classes)
-                ]
-                probs = softmax(logits)
-                for c in range(n_classes):
-                    err = probs[c] - (1.0 if y[i] == c else 0.0)
-                    grad_b[c] += err
-                    for d in range(dim):
-                        grad_W[c][d] += err * X_norm[i][d]
-            m_tr = len(train_idx)
-            for c in range(n_classes):
-                b[c] -= lr * (grad_b[c] / m_tr)
-                for d in range(dim):
-                    W[c][d] -= lr * (grad_W[c][d] / m_tr + 0.001 * W[c][d])
-
-        correct = 0
-        for i in val_idx:
-            logits = [
-                sum(W[c][d] * X_norm[i][d] for d in range(dim)) + b[c]
-                for c in range(n_classes)
-            ]
-            pred = max(range(n_classes), key=lambda c: logits[c])
-            if pred == y[i]:
-                correct += 1
-        fold_accs.append(correct / len(val_idx))
-
-    # Huấn luyện mô hình cuối trên toàn bộ tập dữ liệu để lưu trọng số cho Web App
-    W_final = [[0.0] * dim for _ in range(n_classes)]
-    b_final = [0.0] * n_classes
-    lr = 0.25
-    for _ in range(150):
-        grad_W = [[0.0] * dim for _ in range(n_classes)]
-        grad_b = [0.0] * n_classes
-        for i in range(n):
-            logits = [
-                sum(W_final[c][d] * X_norm[i][d] for d in range(dim)) + b_final[c]
-                for c in range(n_classes)
-            ]
-            probs = softmax(logits)
-            for c in range(n_classes):
-                err = probs[c] - (1.0 if y[i] == c else 0.0)
-                grad_b[c] += err
-                for d in range(dim):
-                    grad_W[c][d] += err * X_norm[i][d]
-        for c in range(n_classes):
-            b_final[c] -= lr * (grad_b[c] / n)
-            for d in range(dim):
-                W_final[c][d] -= lr * (grad_W[c][d] / n + 0.001 * W_final[c][d])
-
-    return {
-        "model_type": "Multi-Class Softmax Logistic Regression (L2 Regularized)",
-        "classes": classes,
-        "feature_names": feature_names,
-        "scaler_mean": [round(x, 4) for x in f_means],
-        "scaler_std": [round(x, 4) for x in f_stds],
-        "cv_5fold_accuracies": [round(a * 100, 2) for a in fold_accs],
-        "cv_mean_accuracy_pct": round(mean(fold_accs) * 100, 2),
-        "weights": [[round(v, 4) for v in row] for row in W_final],
-        "biases": [round(v, 4) for v in b_final],
-    }
-
-
-# ==============================================================================
-# 5. CHẠY PIPELINE TRÊN CÁC BỘ DỮ LIỆU CỦA DỰ ÁN
-# ==============================================================================
 
 def main():
-    proj_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    ds_processed = os.path.join(proj_root, "datasets", "03_processed_benchmark_datasets")
-    model_dir = os.path.join(proj_root, "models")
-    os.makedirs(model_dir, exist_ok=True)
+    cfg = load_config(os.path.join(PROJ_ROOT, "configs", "framework_config.yaml"))
+    ds_processed = os.path.join(PROJ_ROOT, cfg["paths"]["processed_dir"])
+    ds_vietnam = os.path.join(PROJ_ROOT, cfg["paths"]["vietnam_dir"])
+    out_json = os.path.join(PROJ_ROOT, cfg["paths"]["model_output"])
+    os.makedirs(os.path.dirname(out_json), exist_ok=True)
 
     print("=" * 88)
     print("BẮT ĐẦU HUẤN LUYỆN & KIỂM ĐỊNH MÔ HÌNH NĂNG LỰC SỐ & CHUYÊN VIÊN HÀNH CHÍNH CSGD ĐH")
     print("=" * 88)
 
-    # --- A. Huấn luyện trên Bộ dữ liệu Chuyên viên Hành chính CSGD ĐH (N = 1,200) ---
+    # --- A. Chuyên viên Hành chính CSGD ĐH (N = 1,200) ---
     he_path = os.path.join(ds_processed, "HE_Admin_Specialist_Competency_Survey_N1200.csv")
     with open(he_path, "r", encoding="utf-8-sig") as f:
         he_rows = list(csv.reader(f))
@@ -383,28 +63,14 @@ def main():
         min_citc = min(it.corrected_item_total_corr for it in rep.items)
         print(f"  + {cname:<48} | Mean={rep.scale_mean:.3f} | SD={rep.scale_std_dev:.3f} | Alpha={rep.cronbach_alpha:.4f} | Min CITC={min_citc:.3f}")
 
-    # Ma trận so sánh cặp AHP 5 nhóm năng lực chuyên viên hành chính CSGD ĐH
-    ahp_criteria = [
-        "GRP1_Admin_Expertise",
-        "GRP2_Office_Management",
-        "GRP3_Digital_And_AI",
-        "GRP4_Core_Soft_Skills",
-        "GRP5_Public_Ethics",
-    ]
-    ahp_pairwise = [
-        [1.00, 0.85, 0.95, 1.35, 1.50],
-        [1.18, 1.00, 1.08, 1.50, 1.65],
-        [1.05, 0.93, 1.00, 1.40, 1.60],
-        [0.74, 0.67, 0.71, 1.00, 1.15],
-        [0.67, 0.61, 0.63, 0.87, 1.00],
-    ]
-    ahp_result = solve_ahp_pairwise_matrix(ahp_criteria, ahp_pairwise)
+    ahp_result = solve_ahp_pairwise_matrix(
+        cfg["ahp"]["criteria"],
+        cfg["ahp"]["pairwise_matrix"],
+        cfg["ahp"]["consistency_threshold"],
+    )
     print("\n[2] KẾT QUẢ TRỌNG SỐ AHP (PHÂN TÍCH THỨ BẬC SAATY):")
     print(f"  + Lambda_max = {ahp_result['lambda_max']} | CI = {ahp_result['consistency_index_CI']} | CR = {ahp_result['consistency_ratio_CR']} (Đạt chuẩn CR < 0.10: {ahp_result['is_consistent']})")
-    for k_name, w_val in ahp_result["weights"].items():
-        print(f"    - {k_name:<26}: {w_val:.4f} ({w_val*100:.2f}%)")
 
-    # Phân cụm K-Means và Huấn luyện bộ phân loại bậc năng lực trên 5 miền điểm trung bình của Chuyên viên
     he_domain_cols = [
         "Mean_GRP1_Admin_Expertise",
         "Mean_GRP2_Professional_Skills",
@@ -417,15 +83,23 @@ def main():
     X_he = [[float(r[i]) for i in he_dom_idxs] for r in he_data]
     y_he = [r[he_tier_idx] for r in he_data]
 
-    he_kmeans = train_kmeans_profiles(X_he, he_domain_cols, k=4)
-    print("\n[3] PHÂN CỤM HỒ SƠ NĂNG LỰC CHUYÊN VIÊN HÀNH CHÍNH (K-MEANS, K=4):")
-    for prof in he_kmeans["profiles"]:
-        print(f"  + {prof['cluster_label']:<58}: {prof['count']:4d} chuyên viên ({prof['percentage']:5.2f}%) | Điểm TB cụm = {prof['overall_centroid_mean']:.3f}/5.00")
+    he_kmeans = train_kmeans_profiles(
+        X_he, he_domain_cols, k=cfg["kmeans"]["n_clusters"], max_iter=cfg["kmeans"]["max_iter"]
+    )
+    he_clf = train_and_evaluate_classifier(
+        X_he,
+        y_he,
+        he_domain_cols,
+        folds=cfg["classifier"]["folds"],
+        lr=cfg["classifier"]["learning_rate"],
+        cv_epochs=cfg["classifier"]["cv_epochs"],
+        final_epochs=cfg["classifier"]["final_epochs"],
+        l2_reg=cfg["classifier"]["l2_reg"],
+        seed=cfg["classifier"]["seed"],
+    )
+    print(f"\n[3] ĐỘ CHÍNH XÁC PHÂN LOẠI BẬC NĂNG LỰC CHUYÊN VIÊN (5-FOLD CV): {he_clf['cv_mean_accuracy_pct']:.2f}%")
 
-    he_clf = train_and_evaluate_classifier(X_he, y_he, he_domain_cols, folds=5)
-    print(f"\n[4] ĐỘ CHÍNH XÁC MÔ HÌNH PHÂN LOẠI BẬC NĂNG LỰC CHUYÊN VIÊN (5-FOLD CV): {he_clf['cv_mean_accuracy_pct']:.2f}% (Folds: {he_clf['cv_5fold_accuracies']})")
-
-    # --- B. Huấn luyện trên Bộ dữ liệu Năng lực số Giáo viên / Học sinh (N = 1,500) ---
+    # --- B. Giáo viên & Năng lực số CV 3456 / TT 18/2026 (N = 1,500) ---
     gv_path = os.path.join(ds_processed, "VN_Teachers_Digital_Competency_Survey_N1500.csv")
     with open(gv_path, "r", encoding="utf-8-sig") as f:
         gv_rows = list(csv.reader(f))
@@ -441,7 +115,7 @@ def main():
     ]
 
     gv_reliability_reports = []
-    print("\n[5] KIỂM ĐỊNH ĐỘ TIN CẬY KHUNG NĂNG LỰC SỐ 6 MIỀN (CV 3456 & TT 18/2026, N = 1,500):")
+    print("\n[4] KIỂM ĐỊNH ĐỘ TIN CẬY KHUNG NĂNG LỰC SỐ 6 MIỀN (N = 1,500):")
     for cname, cols in gv_constructs:
         idxs = [gv_header.index(c) for c in cols]
         mat = [[float(r[i]) for i in idxs] for r in gv_data]
@@ -463,15 +137,50 @@ def main():
     X_gv = [[float(r[i]) for i in gv_dom_idxs] for r in gv_data]
     y_gv = [r[gv_lvl_idx] for r in gv_data]
 
-    gv_kmeans = train_kmeans_profiles(X_gv, gv_domain_cols, k=4)
-    gv_clf = train_and_evaluate_classifier(X_gv, y_gv, gv_domain_cols, folds=5)
-    print(f"\n[6] ĐỘ CHÍNH XÁC MÔ HÌNH PHÂN LOẠI MỨC NĂNG LỰC SỐ (CB1..NC1, 5-FOLD CV): {gv_clf['cv_mean_accuracy_pct']:.2f}% (Folds: {gv_clf['cv_5fold_accuracies']})")
+    gv_kmeans = train_kmeans_profiles(
+        X_gv, gv_domain_cols, k=cfg["kmeans"]["n_clusters"], max_iter=cfg["kmeans"]["max_iter"]
+    )
+    gv_clf = train_and_evaluate_classifier(
+        X_gv,
+        y_gv,
+        gv_domain_cols,
+        folds=cfg["classifier"]["folds"],
+        lr=cfg["classifier"]["learning_rate"],
+        cv_epochs=cfg["classifier"]["cv_epochs"],
+        final_epochs=cfg["classifier"]["final_epochs"],
+        l2_reg=cfg["classifier"]["l2_reg"],
+        seed=cfg["classifier"]["seed"],
+    )
+    print(f"\n[5] ĐỘ CHÍNH XÁC PHÂN LOẠI MỨC NĂNG LỰC SỐ (CB1..NC1, 5-FOLD CV): {gv_clf['cv_mean_accuracy_pct']:.2f}%")
 
-    # Lưu toàn bộ thông số mô hình ra file JSON phục vụ Web App
+    # --- C. Kiểm định trên Dữ liệu Thực nghiệm Thô Việt Nam ---
+    vn_validation = {}
+    ai_vn_path = os.path.join(ds_vietnam, "VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv")
+    if os.path.exists(ai_vn_path):
+        with open(ai_vn_path, "r", encoding="utf-8-sig") as f:
+            rows = list(csv.reader(f))
+        hdr, dat = rows[0], rows[1:]
+        vn_scales = []
+        for cname, cols in [
+            ("VN_HE_AI_Perceived_Usefulness", ["edu_PU1", "edu_PU2", "edu_PU3", "edu_PU4", "edu_PU5"]),
+            ("VN_HE_AI_Perceived_Ease_Of_Use", ["edu_PEOU1", "edu_PEOU2", "edu_PEOU3", "edu_PEOU4"]),
+            ("VN_HE_AI_Self_Efficacy", ["edu_SE1", "edu_SE2", "edu_SE3", "edu_SE4"]),
+        ]:
+            idxs = [hdr.index(c) for c in cols]
+            mat = []
+            for r in dat:
+                try:
+                    mat.append([float(r[i]) for i in idxs])
+                except ValueError:
+                    pass
+            rep = evaluate_scale_reliability(cname, cols, mat)
+            vn_scales.append({"scale": cname, "n": rep.n_samples, "mean": rep.scale_mean, "alpha": rep.cronbach_alpha})
+        vn_validation["AI_Acceptance_HE_Vietnam"] = vn_scales
+
     artifact = {
         "metadata": {
-            "project": "Xây dựng khung năng lực cho chuyên viên hành chính tại CSGD ĐH & Khung năng lực số",
-            "owner": "CongAnhNguyn1916",
+            "project": cfg["project"]["name"],
+            "owner": cfg["project"]["owner"],
             "datasets_trained": {
                 "HE_Admin_Specialist_Survey": len(he_data),
                 "VN_Teachers_Digital_Competency_Survey": len(gv_data),
@@ -488,91 +197,12 @@ def main():
             "kmeans_profiles": gv_kmeans,
             "level_classifier": gv_clf,
         },
+        "vietnam_empirical_validation": vn_validation,
     }
-    out_json = os.path.join(model_dir, "trained_competency_model.json")
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(artifact, f, ensure_ascii=False, indent=2)
-    print(f"\n[HOÀN TẤT] Đã xuất toàn bộ tham số mô hình đã huấn luyện tại: {out_json}")
+    print(f"\n[HOÀN TẤT] Đã xuất mô hình huấn luyện tại: {out_json}")
 
 
 if __name__ == "__main__":
     main()
-
-
-def evaluate_vietnam_real_datasets():
-    proj_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    vn_dir = os.path.join(proj_root, "datasets", "04_vietnam_empirical_datasets")
-    print("\n" + "=" * 88)
-    print("[7] KIỂM ĐỊNH TRỰC TIẾP TRÊN CÁC BỘ DỮ LIỆU THỰC NGHIỆM THÔ CỦA VIỆT NAM")
-    print("=" * 88)
-
-    # 1. Bộ dữ liệu N = 1,357 Sinh viên Đại học Việt Nam về Chấp nhận & Năng lực AI (VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv)
-    ai_vn_path = os.path.join(vn_dir, "VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv")
-    if os.path.exists(ai_vn_path):
-        with open(ai_vn_path, "r", encoding="utf-8-sig") as f:
-            rows = list(csv.reader(f))
-        header, data = rows[0], rows[1:]
-        print(f"\n  A. Bộ dữ liệu Chấp nhận & Sử dụng AI trong Giáo dục Đại học Việt Nam (N = {len(data)} sinh viên ĐH):")
-        for cname, cols in [
-            ("Perceived Usefulness of AI in Education (edu_PU1..PU5)", ["edu_PU1", "edu_PU2", "edu_PU3", "edu_PU4", "edu_PU5"]),
-            ("Perceived Ease of Use of AI (edu_PEOU1..PEOU4)", ["edu_PEOU1", "edu_PEOU2", "edu_PEOU3", "edu_PEOU4"]),
-            ("AI Self-Efficacy / Năng lực tự chủ AI (edu_SE1..SE4)", ["edu_SE1", "edu_SE2", "edu_SE3", "edu_SE4"]),
-        ]:
-            if all(c in header for c in cols):
-                idxs = [header.index(c) for c in cols]
-                mat = []
-                for r in data:
-                    try:
-                        mat.append([float(r[i]) for i in idxs])
-                    except Exception:
-                        pass
-                rep = evaluate_scale_reliability(cname, cols, mat)
-                print(f"     + {cname:<54} | N={rep.n_samples} | Mean={rep.scale_mean:.3f} | SD={rep.scale_std_dev:.3f} | Alpha={rep.cronbach_alpha:.4f}")
-
-    # 2. Bộ dữ liệu N = 1,061 Học sinh THPT Việt Nam về Năng lực số & Sáng tạo số (Le Anh Vinh et al., Viện KHGD Việt Nam - VNIES)
-    dc_vn_path = os.path.join(vn_dir, "VN_OSF_c42s3_VN_Students_Digital_Creativity_data.csv")
-    if os.path.exists(dc_vn_path):
-        with open(dc_vn_path, "r", encoding="utf-8-sig") as f:
-            rows = list(csv.reader(f))
-        header, data = rows[0], rows[1:]
-        print(f"\n  B. Bộ dữ liệu Năng lực số & Sáng tạo số Học sinh Việt Nam - Viện KHGD VN (N = {len(data)} mẫu across 5 tỉnh/thành):")
-        for cname, cols in [
-            ("Kỹ năng & Hành vi Năng lực số cơ bản (a1..a14)", [f"a{i}" for i in range(1, 15)]),
-            ("Nhận thức An toàn & Rủi ro Môi trường số (b1..b14)", [f"b{i}" for i in range(1, 15)]),
-        ]:
-            if all(c in header for c in cols):
-                idxs = [header.index(c) for c in cols]
-                mat = []
-                for r in data:
-                    try:
-                        mat.append([float(r[i]) for i in idxs])
-                    except Exception:
-                        pass
-                rep = evaluate_scale_reliability(cname, cols, mat)
-                print(f"     + {cname:<54} | N={rep.n_samples} | Mean={rep.scale_mean:.3f} | SD={rep.scale_std_dev:.3f} | Alpha={rep.cronbach_alpha:.4f}")
-
-    # 3. Bộ dữ liệu N = 840 Sinh viên Đại học tại TP. Hồ Chí Minh (VN_OSF_tcq5s_HCMC_University_Students_Audit_survey_data_analysed.csv)
-    hcmc_path = os.path.join(vn_dir, "VN_OSF_tcq5s_HCMC_University_Students_Audit_survey_data_analysed.csv")
-    if os.path.exists(hcmc_path):
-        with open(hcmc_path, "r", encoding="utf-8-sig") as f:
-            rows = list(csv.reader(f))
-        header, data = rows[0], rows[1:]
-        print(f"\n  C. Bộ dữ liệu Khảo sát Sinh viên Đại học tại TP. Hồ Chí Minh (N = {len(data)} sinh viên):")
-        for cname, cols in [
-            ("Academic Satisfaction (SAT1..SAT3)", ["SAT1", "SAT2", "SAT3"]),
-            ("Perceived Support (SUP1..SUP3)", ["SUP1", "SUP2", "SUP3"]),
-        ]:
-            if all(c in header for c in cols):
-                idxs = [header.index(c) for c in cols]
-                mat = []
-                for r in data:
-                    try:
-                        mat.append([float(r[i]) for i in idxs])
-                    except Exception:
-                        pass
-                rep = evaluate_scale_reliability(cname, cols, mat)
-                print(f"     + {cname:<54} | N={rep.n_samples} | Mean={rep.scale_mean:.3f} | SD={rep.scale_std_dev:.3f} | Alpha={rep.cronbach_alpha:.4f}")
-
-
-if __name__ == "__main__":
-    evaluate_vietnam_real_datasets()

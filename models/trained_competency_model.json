@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "project": "Xây dựng khung năng lực cho chuyên viên hành chính tại CSGD ĐH & Khung năng lực số",
+    "project": "Khung năng lực chuyên viên hành chính CSGD ĐH & Khung năng lực số",
     "owner": "CongAnhNguyn1916",
     "datasets_trained": {
       "HE_Admin_Specialist_Survey": 1200,
@@ -751,5 +751,27 @@
         0.7725
       ]
     }
+  },
+  "vietnam_empirical_validation": {
+    "AI_Acceptance_HE_Vietnam": [
+      {
+        "scale": "VN_HE_AI_Perceived_Usefulness",
+        "n": 789,
+        "mean": 3.6677,
+        "alpha": 0.8826
+      },
+      {
+        "scale": "VN_HE_AI_Perceived_Ease_Of_Use",
+        "n": 789,
+        "mean": 3.629,
+        "alpha": 0.839
+      },
+      {
+        "scale": "VN_HE_AI_Self_Efficacy",
+        "n": 789,
+        "mean": 3.5653,
+        "alpha": 0.8788
+      }
+    ]
   }
 }
