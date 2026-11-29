@@ -1,0 +1,90 @@
+# Hồ sơ năng lực & trọng số AHP theo từng nhóm vị trí việc làm (Job Role Profiles - v3)
+# Lưu ý tách bạch khái niệm:
+#   - AHP weight (w_k): Mức độ quan trọng của nhóm năng lực đối với vị trí việc làm (tổng = 1.0).
+#   - IRT ability (theta_k): Mức năng lực ước lượng của cá nhân trên từng miền từ phản hồi bài đánh giá.
+
+scoring_separation_policy:
+  ahp_role: "importance_weight_by_job_role"
+  irt_role: "latent_ability_estimate_with_se"
+  combine_rule: "weighted_normalized_theta_only_after_independent_calibration"
+
+roles:
+  phong_dao_tao:
+    label: "Chuyên viên Phòng Đào tạo"
+    core_focus: "Quản lý hồ sơ đào tạo, quy chế học vụ, dữ liệu sinh viên"
+    ahp_weights:
+      Mean_GRP1_Admin_Expertise: 0.28
+      Mean_GRP2_Professional_Skills: 0.27
+      Mean_GRP3_Digital_Competence: 0.23
+      Mean_GRP4_Core_Soft_Skills: 0.12
+      Mean_GRP5_Ethics_Attitude: 0.10
+    min_target_scale_5:
+      Mean_GRP1_Admin_Expertise: 4.0
+      Mean_GRP2_Professional_Skills: 3.8
+      Mean_GRP3_Digital_Competence: 3.6
+      Mean_GRP4_Core_Soft_Skills: 3.5
+      Mean_GRP5_Ethics_Attitude: 4.0
+
+  phong_to_chuc_can_bo:
+    label: "Chuyên viên Phòng Tổ chức – Cán bộ"
+    core_focus: "Nhân sự, hồ sơ viên chức, chế độ chính sách"
+    ahp_weights:
+      Mean_GRP1_Admin_Expertise: 0.30
+      Mean_GRP2_Professional_Skills: 0.25
+      Mean_GRP3_Digital_Competence: 0.17
+      Mean_GRP4_Core_Soft_Skills: 0.13
+      Mean_GRP5_Ethics_Attitude: 0.15
+    min_target_scale_5:
+      Mean_GRP1_Admin_Expertise: 4.0
+      Mean_GRP2_Professional_Skills: 3.8
+      Mean_GRP3_Digital_Competence: 3.4
+      Mean_GRP4_Core_Soft_Skills: 3.6
+      Mean_GRP5_Ethics_Attitude: 4.2
+
+  phong_tai_chinh:
+    label: "Chuyên viên Phòng Tài chính – Kế toán"
+    core_focus: "Nghiệp vụ tài chính công, dự toán ngân sách, kiểm soát chi"
+    ahp_weights:
+      Mean_GRP1_Admin_Expertise: 0.27
+      Mean_GRP2_Professional_Skills: 0.29
+      Mean_GRP3_Digital_Competence: 0.20
+      Mean_GRP4_Core_Soft_Skills: 0.09
+      Mean_GRP5_Ethics_Attitude: 0.15
+    min_target_scale_5:
+      Mean_GRP1_Admin_Expertise: 4.0
+      Mean_GRP2_Professional_Skills: 4.0
+      Mean_GRP3_Digital_Competence: 3.5
+      Mean_GRP4_Core_Soft_Skills: 3.2
+      Mean_GRP5_Ethics_Attitude: 4.3
+
+  phong_cntt:
+    label: "Chuyên viên Phòng Công nghệ thông tin"
+    core_focus: "Quản trị hệ thống, hạ tầng số, an toàn thông tin"
+    ahp_weights:
+      Mean_GRP1_Admin_Expertise: 0.15
+      Mean_GRP2_Professional_Skills: 0.25
+      Mean_GRP3_Digital_Competence: 0.38
+      Mean_GRP4_Core_Soft_Skills: 0.12
+      Mean_GRP5_Ethics_Attitude: 0.10
+    min_target_scale_5:
+      Mean_GRP1_Admin_Expertise: 3.4
+      Mean_GRP2_Professional_Skills: 3.8
+      Mean_GRP3_Digital_Competence: 4.3
+      Mean_GRP4_Core_Soft_Skills: 3.4
+      Mean_GRP5_Ethics_Attitude: 4.0
+
+  phong_hanh_chinh_tong_hop:
+    label: "Chuyên viên Phòng Hành chính – Tổng hợp"
+    core_focus: "Văn thư lưu trữ, điều phối hành chính, tổng hợp báo cáo"
+    ahp_weights:
+      Mean_GRP1_Admin_Expertise: 0.24
+      Mean_GRP2_Professional_Skills: 0.30
+      Mean_GRP3_Digital_Competence: 0.20
+      Mean_GRP4_Core_Soft_Skills: 0.16
+      Mean_GRP5_Ethics_Attitude: 0.10
+    min_target_scale_5:
+      Mean_GRP1_Admin_Expertise: 3.8
+      Mean_GRP2_Professional_Skills: 4.0
+      Mean_GRP3_Digital_Competence: 3.5
+      Mean_GRP4_Core_Soft_Skills: 3.8
+      Mean_GRP5_Ethics_Attitude: 4.0

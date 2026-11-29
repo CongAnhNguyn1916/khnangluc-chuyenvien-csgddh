@@ -9,7 +9,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.ahp import aggregate_ahp_experts, validate_saaty_matrix
 from src.criterion import k_fold_r2_and_permutation_test
 from src.delphi import compute_aikens_v, compute_cvi, compute_iqr, compute_kendalls_w, evaluate_delphi_round
-from src.irt import estimate_theta_eap, fisher_info_2pl, prob_2pl, simulate_cat_session
+from src.irt import (
+    estimate_theta_eap,
+    fisher_info_2pl,
+    prob_2pl,
+    simulate_cat_session,
+    simulate_multidomain_cat,
+)
 
 
 class TestV2Modules(unittest.TestCase):
@@ -67,6 +73,20 @@ class TestV2Modules(unittest.TestCase):
         self.assertTrue(res["beats_baseline"])
         self.assertGreater(res["ridge_r2"], 0.90)
         self.assertLess(res["perm_p_value"], 0.05)
+
+    def test_multidomain_cat_covers_all_five_domains(self):
+        domains = ["GRP1", "GRP2", "GRP3", "GRP4", "GRP5"]
+        bank = []
+        for d in domains:
+            for k in range(6):
+                bank.append({"id": f"{d}_{k}", "domain": d, "a": 1.3, "b": -1.5 + k * 0.6})
+        true_thetas = {"GRP1": 0.5, "GRP2": 0.2, "GRP3": -0.4, "GRP4": 0.0, "GRP5": 0.8}
+        sim = simulate_multidomain_cat(
+            true_thetas, bank, min_items_per_domain=3, max_total_items=20, se_stop=0.45, seed=11
+        )
+        self.assertLessEqual(sim["n_items_used"], 20)
+        for d in domains:
+            self.assertGreaterEqual(sim["items_per_domain"][d], 3)
 
 
 if __name__ == "__main__":

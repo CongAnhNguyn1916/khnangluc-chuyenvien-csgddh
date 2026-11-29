@@ -23,6 +23,7 @@ Dự án xây dựng khung mã nguồn, cấu trúc dữ liệu, bộ công cụ
 │   └── server.py                            # Web Server & REST API (/api/model, /api/predict)
 ├── configs/
 │   ├── framework_config.yaml                # Cấu hình tập trung (đường dẫn, ma trận Saaty 1-9, tham số mô hình)
+│   ├── job_role_profiles.yaml               # Trọng số AHP & chuẩn mục tiêu riêng cho 5 nhóm vị trí việc làm (v3)
 │   └── quality_gates.yaml                   # Ngưỡng cổng chất lượng CI (rò rỉ nhãn, Delphi, AHP, IRT/CAT, bảo mật)
 ├── datasets/
 │   ├── 01_vietnam_frameworks/               # Bảng mã chỉ báo CV 3456 (265 chỉ báo), 10 mẫu biểu mẫu tham khảo, Danh mục PDF
@@ -30,7 +31,9 @@ Dự án xây dựng khung mã nguồn, cấu trúc dữ liệu, bộ công cụ
 │   ├── 03_synthetic_demo_datasets/          # DỮ LIỆU MÔ PHỎNG (Synthetic Demo) để chạy thử pipeline & Web
 │   └── 04_vietnam_reference_datasets/       # Dữ liệu mở Việt Nam từ OSF (sinh viên AI N=789, học sinh VNIES N=1.061...)
 ├── docs/
-│   ├── KE_HOACH_NANG_CAP_V2.md              # Kế hoạch nâng cấp toàn diện v2 (đã hợp nhất vào dự án)
+│   ├── KE_HOACH_NANG_CAP_V3.md              # Kế hoạch nâng cấp toàn diện v3 (4 tầng, 8 nhóm bổ sung, pháp lý AI)
+│   ├── KE_HOACH_NANG_CAP_V2.md              # Kế hoạch nâng cấp v2 (nền tảng khoa học)
+│   ├── LEGAL_AI_GOVERNANCE.md               # Quản trị pháp lý (Luật 91/2025, Luật 134/2025, NĐ 142/2026) & Hồ sơ rủi ro AI
 │   ├── DATA_POLICY.md                       # Chính sách phân hạng dữ liệu & đạo đức nghiên cứu
 │   ├── DATA_CARDS/                          # Thẻ mô tả nguồn gốc dữ liệu (Data Cards)
 │   ├── DATA_CONTRACT.md                     # Quy chuẩn Schema & cảnh báo nguồn gốc dữ liệu

@@ -66,6 +66,22 @@ def main():
     if not ahp_res["is_consistent"]:
         errors.append(f"[G4] CR của ma trận AHP ({ahp_res['consistency_ratio_CR']}) >= {gates['ahp']['cr_max']}")
 
+    # G5 (v3): Hồ sơ vị trí việc làm & tài liệu pháp lý AI
+    role_cfg_path = ROOT / "configs" / "job_role_profiles.yaml"
+    legal_doc = ROOT / "docs" / "LEGAL_AI_GOVERNANCE.md"
+    v3_doc = ROOT / "docs" / "KE_HOACH_NANG_CAP_V3.md"
+    if not role_cfg_path.exists():
+        errors.append("[G5] Thiếu configs/job_role_profiles.yaml")
+    else:
+        role_cfg = yaml.safe_load(role_cfg_path.read_text(encoding="utf-8"))
+        for rname, rdata in role_cfg.get("roles", {}).items():
+            wsum = sum(rdata.get("ahp_weights", {}).values())
+            if abs(wsum - 1.0) > 1e-4:
+                errors.append(f"[G5] Tổng trọng số AHP của vị trí '{rname}' = {wsum} != 1.0")
+    for req_doc in [legal_doc, v3_doc]:
+        if not req_doc.exists():
+            errors.append(f"[G5] Thiếu tài liệu v3 bắt buộc: {req_doc.relative_to(ROOT)}")
+
     print("=" * 72)
     print("KIỂM TRA CỔNG CHẤT LƯỢNG (QUALITY GATES G1-G4)")
     print("=" * 72)
@@ -77,7 +93,8 @@ def main():
     print("[PASS] G1: Kiểm toán rò rỉ nhãn hoạt động đúng trên Synthetic Demo.")
     print("[PASS] G2: Đủ Data Cards cho dữ liệu thật và dữ liệu mô phỏng.")
     print("[PASS] G3: README & evaluation_report.md sạch số liệu thổi phồng.")
-    print(f"[PASS] G4: Ma trận AHP chuẩn Saaty 1-9, CR = {ahp_res['consistency_ratio_CR']} < {gates['ahp']['cr_max']}.")
+    print("[PASS] G4: Ma trận AHP chuẩn Saaty 1-9, CR = " + str(ahp_res['consistency_ratio_CR']) + f" < {gates['ahp']['cr_max']}.")
+    print("[PASS] G5: Hồ sơ vị trí việc làm (5 phòng ban) & tài liệu pháp lý AI v3 hợp lệ.")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
 leakage:
   corr_threshold: 0.85
   proxy_threshold: 0.98
-  fail_on: [LABEL_PROXY, CIRCULAR]
+  require_verdict: PASS
+  fail_on: [LABEL_PROXY, CIRCULAR, INCONCLUSIVE]
 
 reliability:
   alpha_min: 0.70
@@ -31,10 +32,12 @@ cat:
   se_stop: 0.35
   min_items: 5
   max_items: 30
+  min_items_per_domain: 3
+  max_total_items: 25
 
 model:
   perm_n: 100
-  p_max: 0.05
+  report_null_results: true
   cv:
     splits: 5
     repeats: 1
