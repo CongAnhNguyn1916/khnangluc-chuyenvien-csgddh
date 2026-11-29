@@ -329,10 +329,10 @@
       ],
       "cv_mean_accuracy_pct": 94.33,
       "leakage_audit": {
-        "leakage_detected": false,
+        "leakage_detected": true,
         "corr_with_row_mean": 0.8886,
         "max_feature_corr": 0.7329,
-        "warning": "Không phát hiện rò rỉ nhãn tuyến tính trực tiếp."
+        "warning": "CẢNH BÁO RÒ RỈ NHÃN: Nhãn mục tiêu có tương quan >= 0.85 với đặc trưng đầu vào (nhãn được suy ra từ điểm tổng hợp của chính các biến đầu vào). Không sử dụng độ chính xác phân loại này làm kết quả khoa học."
       },
       "weights": [
         [
@@ -713,7 +713,7 @@
         "leakage_detected": true,
         "corr_with_row_mean": 0.9337,
         "max_feature_corr": 0.8206,
-        "warning": "CẢNH BÁO RÒ RỈ NHÃN: Nhãn mục tiêu có tương quan >= 0.90 với đặc trưng đầu vào (nhãn được suy ra từ điểm tổng hợp của chính các biến đầu vào). Không sử dụng độ chính xác phân loại này làm kết quả khoa học."
+        "warning": "CẢNH BÁO RÒ RỈ NHÃN: Nhãn mục tiêu có tương quan >= 0.85 với đặc trưng đầu vào (nhãn được suy ra từ điểm tổng hợp của chính các biến đầu vào). Không sử dụng độ chính xác phân loại này làm kết quả khoa học."
       },
       "weights": [
         [

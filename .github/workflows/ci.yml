@@ -1,0 +1,37 @@
+name: CI Quality Gates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml
+
+      - name: Verify data schema & contracts
+        run: python3 scripts/verify_schema.py
+
+      - name: Run pipeline & evaluation report
+        run: |
+          python3 src/train_competency_framework.py
+          python3 scripts/evaluate_all.py
+
+      - name: Check quality gates (G1-G4)
+        run: python3 scripts/check_quality_gates.py
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v

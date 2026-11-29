@@ -1,0 +1,43 @@
+leakage:
+  corr_threshold: 0.85
+  proxy_threshold: 0.98
+  fail_on: [LABEL_PROXY, CIRCULAR]
+
+reliability:
+  alpha_min: 0.70
+  omega_min: 0.70
+
+cfa:
+  cfi_min: 0.90
+  tli_min: 0.90
+  rmsea_max: 0.08
+  srmr_max: 0.08
+
+invariance:
+  delta_cfi_max: 0.01
+
+delphi:
+  iqr_max: 1.0
+  pct_agree_min: 75.0
+  rounds: 3
+
+ahp:
+  cr_max: 0.10
+  scale: saaty_1_9
+  ri_table: saaty_1980
+  aggregation: geometric_mean
+
+cat:
+  se_stop: 0.35
+  min_items: 5
+  max_items: 30
+
+model:
+  perm_n: 100
+  p_max: 0.05
+  cv:
+    splits: 5
+    repeats: 1
+
+privacy:
+  min_group_size: 5

@@ -22,13 +22,17 @@ Dự án xây dựng khung mã nguồn, cấu trúc dữ liệu, bộ công cụ
 ├── app/
 │   └── server.py                            # Web Server & REST API (/api/model, /api/predict)
 ├── configs/
-│   └── framework_config.yaml                # Cấu hình tập trung (đường dẫn, ma trận Saaty 1-9, tham số mô hình)
+│   ├── framework_config.yaml                # Cấu hình tập trung (đường dẫn, ma trận Saaty 1-9, tham số mô hình)
+│   └── quality_gates.yaml                   # Ngưỡng cổng chất lượng CI (rò rỉ nhãn, Delphi, AHP, IRT/CAT, bảo mật)
 ├── datasets/
 │   ├── 01_vietnam_frameworks/               # Bảng mã chỉ báo CV 3456 (265 chỉ báo), 10 mẫu biểu mẫu tham khảo, Danh mục PDF
 │   ├── 02_external_reference_datasets/      # Dữ liệu tham khảo quốc tế (DigComp, DigCompEdu, Harvard/OSF)
 │   ├── 03_synthetic_demo_datasets/          # DỮ LIỆU MÔ PHỎNG (Synthetic Demo) để chạy thử pipeline & Web
 │   └── 04_vietnam_reference_datasets/       # Dữ liệu mở Việt Nam từ OSF (sinh viên AI N=789, học sinh VNIES N=1.061...)
 ├── docs/
+│   ├── KE_HOACH_NANG_CAP_V2.md              # Kế hoạch nâng cấp toàn diện v2 (đã hợp nhất vào dự án)
+│   ├── DATA_POLICY.md                       # Chính sách phân hạng dữ liệu & đạo đức nghiên cứu
+│   ├── DATA_CARDS/                          # Thẻ mô tả nguồn gốc dữ liệu (Data Cards)
 │   ├── DATA_CONTRACT.md                     # Quy chuẩn Schema & cảnh báo nguồn gốc dữ liệu
 │   ├── project_plan.md                      # Lộ trình triển khai dự án
 │   ├── BAO_CAO_TOAN_DIEN_VA_SO_DO_TRUC_QUAN_AI_CO_VAN.md          # Tài liệu minh họa giao diện & sơ đồ luồng
@@ -41,15 +45,21 @@ Dự án xây dựng khung mã nguồn, cấu trúc dữ liệu, bộ công cụ
 │   └── evaluation_report.md                 # Báo cáo kiểm thử pipeline
 ├── scripts/
 │   ├── verify_schema.py                     # Kiểm tra Data Contract & Schema
-│   └── evaluate_all.py                      # Xuất báo cáo kiểm thử pipeline
+│   ├── evaluate_all.py                      # Xuất báo cáo kiểm thử pipeline (kèm demo Criterion & CAT)
+│   └── check_quality_gates.py               # Cổng kiểm tra tự động G1-G4 (CI Quality Gates)
 ├── src/
 │   ├── psychometrics.py                     # Cronbach's Alpha, CITC, Alpha-if-deleted
-│   ├── ahp.py                               # Giải vector trọng số Saaty AHP & kiểm định CR < 0.10
+│   ├── delphi.py                            # Delphi (IQR, % đồng ý, Kendall's W) & CVI / Aiken's V
+│   ├── ahp.py                               # Kiểm tra Saaty 1-9, Eigenvector CR & tổng hợp đa chuyên gia AIJ
+│   ├── irt.py                               # Mô hình IRT 2PL, ước lượng EAP & đánh giá thích ứng CAT
+│   ├── criterion.py                         # Kiểm định giá trị tiêu chí (Ridge, baseline, kiểm định hoán vị)
 │   ├── clustering.py                        # Phân cụm K-Means 4 nhóm
 │   ├── classifier.py                        # Bộ phân loại Softmax + hàm detect_label_leakage()
 │   ├── advisor.py                           # Engine AI Cố vấn khoảng trống năng lực & lộ trình 30-60-90 ngày
 │   └── train_competency_framework.py        # Pipeline chính chạy kiểm thử & huấn luyện demo
-├── tests/                                   # Bộ Unit Tests (unittest) cho Psychometrics, AHP, Leakage & Advisor
+├── tests/                                   # Bộ Unit Tests (unittest) cho toàn bộ mô-đun v1 & v2
+├── .github/workflows/ci.yml                 # GitHub Actions CI chạy tự động các cổng kiểm tra
+├── CITATION.cff & LICENSE                   # Siêu dữ liệu trích dẫn khoa học & Giấy phép MIT
 ├── web_prototype/
 │   └── index.html                           # Giao diện Web 2 Phân hệ (Demo minh họa)
 └── requirements.txt                         # Danh sách thư viện phụ thuộc (PyYAML)
@@ -69,10 +79,13 @@ python3 src/train_competency_framework.py
 # 3. Xuất báo cáo kiểm thử kỹ thuật (có cảnh báo rò rỉ nhãn)
 python3 scripts/evaluate_all.py
 
-# 4. Chạy bộ Unit Tests
+# 4. Kiểm tra các cổng chất lượng CI (G1-G4)
+python3 scripts/check_quality_gates.py
+
+# 5. Chạy bộ Unit Tests
 python3 -m unittest discover -s tests -v
 
-# 5. Khởi chạy Web App 2 Phân hệ (mở tại http://localhost:8080)
+# 6. Khởi chạy Web App 2 Phân hệ (mở tại http://localhost:8080)
 python3 app/server.py
 ```
 

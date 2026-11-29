@@ -18,14 +18,19 @@
 | `Mean_GRP5_Ethics_Attitude` | 0.1119 | 11.19% |
 
 ## 2. Kết quả Kiểm tra Rò rỉ Nhãn (Label Leakage Audit)
-- **Phát hiện rò rỉ nhãn (`HE_Admin_Demo`)**: `False` (Tương quan đặc trưng – nhãn = `0.8886`)
-- **Kết luận**: Không phát hiện rò rỉ nhãn tuyến tính trực tiếp.
+- **Phát hiện rò rỉ nhãn (`HE_Admin_Demo`)**: `True` (Tương quan đặc trưng – nhãn = `0.8886`)
+- **Kết luận**: CẢNH BÁO RÒ RỈ NHÃN: Nhãn mục tiêu có tương quan >= 0.85 với đặc trưng đầu vào (nhãn được suy ra từ điểm tổng hợp của chính các biến đầu vào). Không sử dụng độ chính xác phân loại này làm kết quả khoa học.
 
-## 3. Tham khảo Tính Cronbach's Alpha trên Dữ liệu Sinh viên Việt Nam thật ($N = 789$, OSF `d2v5r`)
-> Lưu ý: Đây là dữ liệu **sinh viên đại học Việt Nam** về chấp nhận AI, dùng để kiểm chứng hàm tính Cronbach's Alpha trên dữ liệu thật (KHÔNG dùng để kiểm định khung chuyên viên hành chính).
+## 3. Kiểm chứng trên Dữ liệu Sinh viên Việt Nam thật ($N = 789$, OSF `d2v5r`)
+> Lưu ý: Đây là dữ liệu **sinh viên đại học Việt Nam** về chấp nhận AI, dùng để kiểm chứng hàm tính Cronbach's Alpha và quy trình dự báo tiêu chí `src/criterion.py` trên dữ liệu thật (KHÔNG phải bằng chứng về chuyên viên hành chính).
 
 | Thang đo (Sinh viên ĐH Việt Nam) | Cỡ mẫu ($N$) | Điểm TB | Cronbach's $\alpha$ |
 | :--- | :---: | :---: | :---: |
 | `VN_HE_Students_AI_Perceived_Usefulness` | 789 | 3.668 | **0.8826** |
 | `VN_HE_Students_AI_Perceived_Ease_Of_Use` | 789 | 3.629 | **0.8390** |
 | `VN_HE_Students_AI_Self_Efficacy` | 789 | 3.565 | **0.8788** |
+
+- **Demo Dự báo Tiêu chí (`BI` từ `PU, PEOU, SE, ATT, FC`, 5-Fold CV)**: Ridge $R^2 = `0.6702`$ vs. Dummy $R^2 = `-0.0051`$ | Kiểm định hoán vị ($N=50$): $p = `0.0196`$.
+
+## 4. Kiểm thử Thuật toán Đánh giá Thích ứng IRT 2PL & CAT (`src/irt.py`)
+- **Mô phỏng kiểm thử thuật toán (30 câu, $\theta_{\text{thực}} = 0.8$)**: Dùng **20/30** câu hỏi, ước lượng $\hat{\theta} = `0.7559`$ ($SE = `0.3484`$).

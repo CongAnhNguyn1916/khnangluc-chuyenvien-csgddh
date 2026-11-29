@@ -15,11 +15,11 @@ def softmax(logits: List[float]) -> List[float]:
 
 
 def detect_label_leakage(
-    X: List[List[float]], y_labels: List[str], feature_names: List[str]
+    X: List[List[float]], y_labels: List[str], feature_names: List[str], corr_threshold: float = 0.85
 ) -> Dict:
     """
     Kiểm tra xem nhãn mục tiêu y_labels có bị rò rỉ trực tiếp từ tổ hợp tuyến tính /
-    trung bình của các đặc trưng đầu vào X hay không (tương quan r > 0.90).
+    trung bình của các đặc trưng đầu vào X hay không (tương quan r >= corr_threshold).
     """
     classes = sorted(list(set(y_labels)))
     if len(classes) <= 1 or len(X) == 0:
@@ -41,14 +41,14 @@ def detect_label_leakage(
         for d in range(len(feature_names))
     }
     max_feat_corr = max(feat_corrs.values()) if feat_corrs else 0.0
-    leakage = corr_mean >= 0.90 or max_feat_corr >= 0.90
+    leakage = corr_mean >= corr_threshold or max_feat_corr >= corr_threshold
 
     return {
         "leakage_detected": leakage,
         "corr_with_row_mean": round(corr_mean, 4),
         "max_feature_corr": round(max_feat_corr, 4),
         "warning": (
-            "CẢNH BÁO RÒ RỈ NHÃN: Nhãn mục tiêu có tương quan >= 0.90 với đặc trưng đầu vào "
+            f"CẢNH BÁO RÒ RỈ NHÃN: Nhãn mục tiêu có tương quan >= {corr_threshold} với đặc trưng đầu vào "
             "(nhãn được suy ra từ điểm tổng hợp của chính các biến đầu vào). "
             "Không sử dụng độ chính xác phân loại này làm kết quả khoa học."
             if leakage

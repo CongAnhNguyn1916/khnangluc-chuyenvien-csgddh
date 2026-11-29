@@ -8,11 +8,11 @@
     "Mean_GRP4_Core_Soft_Skills": 0.122,
     "Mean_GRP5_Ethics_Attitude": 0.1119
   },
-  "he_admin_leakage_audit": {
-    "leakage_detected": false,
+  "leakage_audit_he_admin_demo": {
+    "leakage_detected": true,
     "corr_with_row_mean": 0.8886,
     "max_feature_corr": 0.7329,
-    "warning": "Không phát hiện rò rỉ nhãn tuyến tính trực tiếp."
+    "warning": "CẢNH BÁO RÒ RỈ NHÃN: Nhãn mục tiêu có tương quan >= 0.85 với đặc trưng đầu vào (nhãn được suy ra từ điểm tổng hợp của chính các biến đầu vào). Không sử dụng độ chính xác phân loại này làm kết quả khoa học."
   },
   "he_clusters_demo": [
     {
@@ -93,5 +93,21 @@
         "alpha": 0.8788
       }
     ]
+  },
+  "vn_student_criterion_demo": {
+    "n_samples": 789,
+    "n_features": 5,
+    "dummy_r2": -0.0051,
+    "ridge_r2": 0.6702,
+    "beats_baseline": true,
+    "perm_p_value": 0.0196,
+    "n_permutations": 50
+  },
+  "irt_cat_simulation_demo": {
+    "true_theta": 0.8,
+    "theta_hat": 0.7559,
+    "se": 0.3484,
+    "n_items_used": 20,
+    "item_bank_size": 30
   }
 }
