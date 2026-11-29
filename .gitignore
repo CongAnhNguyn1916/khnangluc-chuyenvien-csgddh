@@ -6,6 +6,14 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Python cache & Môi trường ảo
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+
 # File tạm của Office (Word, Excel, PowerPoint)
 ~$*.doc*
 ~$*.xls*

@@ -11,9 +11,9 @@ Hệ thống được thiết kế với **1 lõi mô hình AI & AHP/IRT duy nh�
 ```mermaid
 flowchart TD
     subgraph CORE["LÕI MÔ HÌNH ĐÁNH GIÁ & DỮ LIỆU (AI + AHP + IRT + K-MEANS)"]
-        DB[("Kho Dữ liệu 55.000+ mẫu\n& 265 Chỉ báo CV 3456")]
-        ML["Engine Phân loại Softmax (Acc 94.3%)\n& Phân cụm K-Means 4 Bậc"]
-        AHP["Bộ tính Trọng số AHP (CR=0.0012)\n& Khuyến nghị Lộ trình Cá nhân"]
+        DB[("Dữ liệu Synthetic Demo (N=1.200)\n& 265 Chỉ báo CV 3456 (Phụ lục)")]
+        ML["Engine Phân loại Softmax (Demo)\n& Phân cụm K-Means 4 Bậc"]
+        AHP["Bộ tính Trọng số AHP (Saaty 1-9, CR=0.0125)\n& Khuyến nghị Lộ trình Cá nhân"]
         DB --> ML --> AHP
     end
 
@@ -38,7 +38,7 @@ flowchart TD
 ### 🏛️ Phân hệ A: Giao diện Phòng Đào tạo / Phòng Tổ chức - Cán bộ / Ban Giám hiệu (*Executive Analytics Style*)
 - **Phong cách thiết kế**: Trang trọng, chuẩn mực hành chính đại học, trực quan hóa dữ liệu đa chiều (tông màu Navy / Slate / Emerald), tập trung vào **ra quyết định quản trị, kiểm định chất lượng và quy hoạch đào tạo**.
 - **Điểm nhấn trải nghiệm**:
-  1. **Thẻ KPI toàn trường theo thời gian thực**: Tỷ lệ % chuyên viên/giảng viên đạt chuẩn vị trí việc làm (Bậc 2 trở lên), điểm chỉ số năng lực có trọng số AHP trung bình toàn trường (`3.68/5.00`), miền năng lực yếu nhất cần ưu tiên ngân sách bồi dưỡng (*Ứng dụng AI & Tự động hóa hành chính*: `3.05/5.00`).
+  1. **Thẻ KPI toàn trường theo thời gian thực (Minh họa trên dữ liệu Synthetic Demo)**: Tỷ lệ % chuyên viên đạt chuẩn vị trí việc làm (Bậc 2 trở lên), điểm chỉ số năng lực có trọng số AHP trung bình trên tập demo (`3.68/5.00`), miền năng lực yếu nhất cần ưu tiên ngân sách bồi dưỡng (*Ứng dụng AI & Tự động hóa hành chính*: `3.05/5.00` trong kịch bản minh họa). Khi thu thập dữ liệu khảo sát thật, các chỉ số này sẽ tự động cập nhật theo thực tế đơn vị.
   2. **Ma trận Heatmap Phòng ban $\times$ 5 Nhóm năng lực**: Các cô trên Phòng Đào tạo / Tổ chức nhìn vào biết ngay phòng nào mạnh về nghiệp vụ văn bản nhưng yếu về khai thác dữ liệu số hoặc ngoại ngữ để cử đi tập huấn đúng người, đúng việc.
   3. **Thanh trượt mô phỏng trọng số AHP động (Dynamic AHP Weight Simulator)**: Mỗi vị trí việc làm có đặc thù riêng (ví dụ: *Chuyên viên Phòng Đào tạo* cần trọng số Dữ liệu & Quản trị quy trình cao hơn; *Chuyên viên Hợp tác quốc tế* cần Ngoại ngữ & Giao tiếp số cao hơn). Các cô có thể kéo thanh trượt điều chỉnh trọng số AHP và bảng xếp hạng nhân sự tự động tính toán lại tức thì.
 

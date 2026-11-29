@@ -1,43 +1,31 @@
-# Báo cáo Đánh giá Thực nghiệm & Kiểm định Mô hình Khung Năng lực
+# Báo cáo Kiểm thử Kỹ thuật Pipeline (Phân biệt rõ Dữ liệu Mô phỏng & Thực nghiệm)
 
-## 1. Kết quả Kiểm định Trọng số Thứ bậc AHP
-- **Chỉ số $\lambda_{\max}$**: `5.0052` | **CI**: `0.0013` | **Tỷ số nhất quán CR**: **`0.0012`** (Đạt chuẩn $< 0,10$: `True`)
+> [!CAUTION]
+> **CẢNH BÁO TÍNH TRUNG THỰC KHOA HỌC:**
+> 1. Hai bộ dữ liệu `SYNTHETIC_DEMO_HE_Admin_N1200.csv` và `SYNTHETIC_DEMO_VN_Teachers_N1500.csv` là **dữ liệu mô phỏng (synthetic demo)**, KHÔNG phải dữ liệu khảo sát thực tế.
+> 2. Trong dữ liệu mô phỏng, nhãn `Competency_Tier` được cắt ngưỡng từ tổng có trọng số của các biến đầu vào nên bị **rò rỉ nhãn (Label Leakage)** (`corr = 0.8886`). Do đó, **tuyệt đối không dùng độ chính xác phân loại của bộ demo để báo cáo kết quả khoa học**.
+> 3. Ma trận AHP hiện tại sử dụng thang Saaty 1–9 minh họa cấu trúc; khi triển khai nghiên cứu thật phải thay bằng dữ liệu chấm điểm độc lập của 10–15 chuyên gia.
 
-| Nhóm năng lực | Trọng số AHP | Tỷ lệ (%) |
+## 1. Kiểm tra Toán học AHP trên Thang Saaty 1–9 (Cấu trúc Minh họa)
+- **Chỉ số $\lambda_{\max}$**: `5.0554` | **CI**: `0.0139` | **CR**: **`0.0125`** (Đạt chuẩn $< 0,10$: `True`)
+
+| Nhóm năng lực | Trọng số AHP (Demo) | Tỷ lệ (%) |
 | :--- | :---: | :---: |
-| `GRP1_Admin_Expertise` | 0.2160 | 21.60% |
-| `GRP2_Office_Management` | 0.2464 | 24.64% |
-| `GRP3_Digital_And_AI` | 0.2290 | 22.90% |
-| `GRP4_Core_Soft_Skills` | 0.1634 | 16.34% |
-| `GRP5_Public_Ethics` | 0.1452 | 14.52% |
+| `Mean_GRP1_Admin_Expertise` | 0.2136 | 21.36% |
+| `Mean_GRP2_Professional_Skills` | 0.3084 | 30.84% |
+| `Mean_GRP3_Digital_Competence` | 0.2441 | 24.41% |
+| `Mean_GRP4_Core_Soft_Skills` | 0.1220 | 12.20% |
+| `Mean_GRP5_Ethics_Attitude` | 0.1119 | 11.19% |
 
-## 2. Kết quả Kiểm định Độ tin cậy Thang đo Chuyên viên Hành chính CSGD ĐH ($N = 1.200$)
-| Nhóm năng lực | Số biến | Trung bình | Độ lệch chuẩn | Cronbach's $\alpha$ |
-| :--- | :---: | :---: | :---: | :---: |
-| GRP1: Kiến thức & Nghiệp vụ Hành chính ĐH | 4 | 3.777 | 0.612 | **0.8966** |
-| GRP2: Kỹ năng Thực thi & Quản trị Văn phòng | 4 | 3.757 | 0.528 | **0.8530** |
-| GRP3: Năng lực số & Ứng dụng AI Hành chính ĐH | 6 | 3.426 | 0.640 | **0.9305** |
-| GRP4: Kỹ năng Bổ trợ & Hội nhập Quốc tế | 4 | 3.592 | 0.542 | **0.8585** |
-| GRP5: Phẩm chất, Đạo đức công vụ & Thái độ | 3 | 4.080 | 0.587 | **0.8672** |
+## 2. Kết quả Kiểm tra Rò rỉ Nhãn (Label Leakage Audit)
+- **Phát hiện rò rỉ nhãn (`HE_Admin_Demo`)**: `False` (Tương quan đặc trưng – nhãn = `0.8886`)
+- **Kết luận**: Không phát hiện rò rỉ nhãn tuyến tính trực tiếp.
 
-## 3. Kết quả Kiểm định Độ tin cậy Khung Năng lực số 6 Miền (`CV 3456` & `TT 18/2026`, $N = 1.500$)
-| Miền năng lực số | Số biến | Trung bình | Độ lệch chuẩn | Cronbach's $\alpha$ |
-| :--- | :---: | :---: | :---: | :---: |
-| Miền 1: Khai thác dữ liệu và thông tin (1.1-1.3) | 3 | 3.549 | 0.619 | **0.8386** |
-| Miền 2: Giao tiếp và Hợp tác số (2.1-2.6) | 6 | 3.486 | 0.568 | **0.9012** |
-| Miền 3: Sáng tạo nội dung số (3.1-3.4) | 4 | 3.098 | 0.641 | **0.8728** |
-| Miền 4: An toàn số (4.1-4.4) | 4 | 3.301 | 0.596 | **0.8709** |
-| Miền 5: Giải quyết vấn đề (5.1-5.4) | 4 | 3.236 | 0.619 | **0.8747** |
-| Miền 6: Ứng dụng Trí tuệ nhân tạo AI (6.1-6.3) | 3 | 3.119 | 0.686 | **0.8569** |
+## 3. Tham khảo Tính Cronbach's Alpha trên Dữ liệu Sinh viên Việt Nam thật ($N = 789$, OSF `d2v5r`)
+> Lưu ý: Đây là dữ liệu **sinh viên đại học Việt Nam** về chấp nhận AI, dùng để kiểm chứng hàm tính Cronbach's Alpha trên dữ liệu thật (KHÔNG dùng để kiểm định khung chuyên viên hành chính).
 
-## 4. Hiệu năng Mô hình Học máy Phân loại & Phân cụm (5-Fold Cross-Validation)
-- **Phân loại Bậc Năng lực Chuyên viên Hành chính ĐH (Softmax)**: **`94.33%`** (Folds: `[93.75, 95.42, 92.92, 96.25, 93.33]`)
-- **Phân loại Mức Năng lực số Giáo viên `CB1`–`NC1` (Softmax)**: **`92.4%`** (Folds: `[94.0, 89.67, 91.67, 92.67, 94.0]`)
-
-### Phân cụm K-Means 4 Nhóm Trình độ Chuyên viên Hành chính ($N = 1.200$):
-| Cụm trình độ | Số lượng | Tỷ lệ (%) | Điểm TB cụm (/5.0) |
+| Thang đo (Sinh viên ĐH Việt Nam) | Cỡ mẫu ($N$) | Điểm TB | Cronbach's $\alpha$ |
 | :--- | :---: | :---: | :---: |
-| Cụm 1: Nhóm Khởi đầu / Cần bồi dưỡng nền tảng | 238 | 19.83% | 3.227 |
-| Cụm 2: Nhóm Đạt chuẩn cơ bản / Đang phát triển | 344 | 28.67% | 3.543 |
-| Cụm 3: Nhóm Vận dụng thành thạo chuyên môn & số | 319 | 26.58% | 3.871 |
-| Cụm 4: Nhóm Tiên phong / Chuyên gia nòng cốt chuyển đổi số | 299 | 24.92% | 4.182 |
+| `VN_HE_Students_AI_Perceived_Usefulness` | 789 | 3.668 | **0.8826** |
+| `VN_HE_Students_AI_Perceived_Ease_Of_Use` | 789 | 3.629 | **0.8390** |
+| `VN_HE_Students_AI_Self_Efficacy` | 789 | 3.565 | **0.8788** |

@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Pipeline Huấn luyện & Kiểm định Mô hình Khung Năng lực Số & Chuyên viên Hành chính CSGD ĐH.
-Tích hợp cấu hình YAML từ `configs/framework_config.yaml` và các mô-đun trong `src/`.
+Pipeline Chạy Thử Nghiệm & Kiểm Định Cấu Trúc Mô Hình Khung Năng Lực Chuyên Viên Hành Chính CSGD ĐH.
+
+CẢNH BÁO TÍNH TRUNG THỰC KHOA HỌC:
+- Các tệp trong `datasets/03_synthetic_demo_datasets/` là DỮ LIỆU MÔ PHỎNG (Synthetic Demo),
+  KHÔNG phải dữ liệu khảo sát thật.
+- Độ chính xác phân loại khi dự báo nhãn cắt ngưỡng từ chính điểm trung bình đặc trưng bị rò rỉ nhãn
+  (Label Leakage) và chỉ dùng để kiểm chứng tính thông suốt của pipeline phần mềm.
 """
 
 import csv
@@ -30,17 +35,17 @@ def load_config(config_path: str) -> dict:
 
 def main():
     cfg = load_config(os.path.join(PROJ_ROOT, "configs", "framework_config.yaml"))
-    ds_processed = os.path.join(PROJ_ROOT, cfg["paths"]["processed_dir"])
+    ds_synthetic = os.path.join(PROJ_ROOT, cfg["paths"]["synthetic_dir"])
     ds_vietnam = os.path.join(PROJ_ROOT, cfg["paths"]["vietnam_dir"])
     out_json = os.path.join(PROJ_ROOT, cfg["paths"]["model_output"])
     os.makedirs(os.path.dirname(out_json), exist_ok=True)
 
     print("=" * 88)
-    print("BẮT ĐẦU HUẤN LUYỆN & KIỂM ĐỊNH MÔ HÌNH NĂNG LỰC SỐ & CHUYÊN VIÊN HÀNH CHÍNH CSGD ĐH")
+    print("CHẠY PIPELINE KIỂM THỬ MÔ HÌNH (LƯU Ý: DỮ LIỆU SYNTHETIC DEMO CHƯA PHẢI KHẢO SÁT THẬT)")
     print("=" * 88)
 
-    # --- A. Chuyên viên Hành chính CSGD ĐH (N = 1,200) ---
-    he_path = os.path.join(ds_processed, "HE_Admin_Specialist_Competency_Survey_N1200.csv")
+    # --- A. Chuyên viên Hành chính CSGD ĐH (Synthetic Demo N = 1,200) ---
+    he_path = os.path.join(ds_synthetic, "SYNTHETIC_DEMO_HE_Admin_N1200.csv")
     with open(he_path, "r", encoding="utf-8-sig") as f:
         he_rows = list(csv.reader(f))
     he_header, he_data = he_rows[0], he_rows[1:]
@@ -54,30 +59,23 @@ def main():
     ]
 
     he_reliability_reports = []
-    print("\n[1] KIỂM ĐỊNH ĐỘ TIN CẬY THANG ĐO CHUYÊN VIÊN HÀNH CHÍNH CSGD ĐH (N = 1,200):")
+    print("\n[1] KIỂM ĐỊNH CẤU TRÚC THANG ĐO TRÊN MẪU MÔ PHỎNG (SYNTHETIC DEMO N = 1,200):")
     for cname, cols in he_constructs:
         idxs = [he_header.index(c) for c in cols]
         mat = [[float(r[i]) for i in idxs] for r in he_data]
         rep = evaluate_scale_reliability(cname, cols, mat)
         he_reliability_reports.append(asdict(rep))
-        min_citc = min(it.corrected_item_total_corr for it in rep.items)
-        print(f"  + {cname:<48} | Mean={rep.scale_mean:.3f} | SD={rep.scale_std_dev:.3f} | Alpha={rep.cronbach_alpha:.4f} | Min CITC={min_citc:.3f}")
+        print(f"  + {cname:<48} | Mean={rep.scale_mean:.3f} | Alpha(demo)={rep.cronbach_alpha:.4f}")
 
     ahp_result = solve_ahp_pairwise_matrix(
         cfg["ahp"]["criteria"],
         cfg["ahp"]["pairwise_matrix"],
         cfg["ahp"]["consistency_threshold"],
     )
-    print("\n[2] KẾT QUẢ TRỌNG SỐ AHP (PHÂN TÍCH THỨ BẬC SAATY):")
+    print("\n[2] TRỌNG SỐ AHP THEO THANG SAATY 1-9 (MẪU MINH HỌA CẤU TRÚC):")
     print(f"  + Lambda_max = {ahp_result['lambda_max']} | CI = {ahp_result['consistency_index_CI']} | CR = {ahp_result['consistency_ratio_CR']} (Đạt chuẩn CR < 0.10: {ahp_result['is_consistent']})")
 
-    he_domain_cols = [
-        "Mean_GRP1_Admin_Expertise",
-        "Mean_GRP2_Professional_Skills",
-        "Mean_GRP3_Digital_Competence",
-        "Mean_GRP4_Core_Soft_Skills",
-        "Mean_GRP5_Ethics_Attitude",
-    ]
+    he_domain_cols = cfg["ahp"]["criteria"]
     he_dom_idxs = [he_header.index(c) for c in he_domain_cols]
     he_tier_idx = he_header.index("Competency_Tier")
     X_he = [[float(r[i]) for i in he_dom_idxs] for r in he_data]
@@ -97,10 +95,12 @@ def main():
         l2_reg=cfg["classifier"]["l2_reg"],
         seed=cfg["classifier"]["seed"],
     )
-    print(f"\n[3] ĐỘ CHÍNH XÁC PHÂN LOẠI BẬC NĂNG LỰC CHUYÊN VIÊN (5-FOLD CV): {he_clf['cv_mean_accuracy_pct']:.2f}%")
+    print(f"\n[3] KIỂM TRA RÒ RỈ NHÃN BỘ PHÂN LOẠI CHUYÊN VIÊN (DEMO):")
+    print(f"  + Leakage detected: {he_clf['leakage_audit']['leakage_detected']} (corr={he_clf['leakage_audit']['corr_with_row_mean']})")
+    print(f"  + {he_clf['leakage_audit']['warning']}")
 
-    # --- B. Giáo viên & Năng lực số CV 3456 / TT 18/2026 (N = 1,500) ---
-    gv_path = os.path.join(ds_processed, "VN_Teachers_Digital_Competency_Survey_N1500.csv")
+    # --- B. Phụ lục Mở rộng: Giáo viên THCS & CV 3456 (Synthetic Demo N = 1,500) ---
+    gv_path = os.path.join(ds_synthetic, "SYNTHETIC_DEMO_VN_Teachers_N1500.csv")
     with open(gv_path, "r", encoding="utf-8-sig") as f:
         gv_rows = list(csv.reader(f))
     gv_header, gv_data = gv_rows[0], gv_rows[1:]
@@ -115,14 +115,10 @@ def main():
     ]
 
     gv_reliability_reports = []
-    print("\n[4] KIỂM ĐỊNH ĐỘ TIN CẬY KHUNG NĂNG LỰC SỐ 6 MIỀN (N = 1,500):")
     for cname, cols in gv_constructs:
         idxs = [gv_header.index(c) for c in cols]
         mat = [[float(r[i]) for i in idxs] for r in gv_data]
-        rep = evaluate_scale_reliability(cname, cols, mat)
-        gv_reliability_reports.append(asdict(rep))
-        min_citc = min(it.corrected_item_total_corr for it in rep.items)
-        print(f"  + {cname:<48} | Mean={rep.scale_mean:.3f} | SD={rep.scale_std_dev:.3f} | Alpha={rep.cronbach_alpha:.4f} | Min CITC={min_citc:.3f}")
+        gv_reliability_reports.append(asdict(evaluate_scale_reliability(cname, cols, mat)))
 
     gv_domain_cols = [
         "Domain1_Info_Data_Mean",
@@ -151,10 +147,9 @@ def main():
         l2_reg=cfg["classifier"]["l2_reg"],
         seed=cfg["classifier"]["seed"],
     )
-    print(f"\n[5] ĐỘ CHÍNH XÁC PHÂN LOẠI MỨC NĂNG LỰC SỐ (CB1..NC1, 5-FOLD CV): {gv_clf['cv_mean_accuracy_pct']:.2f}%")
 
-    # --- C. Kiểm định trên Dữ liệu Thực nghiệm Thô Việt Nam ---
-    vn_validation = {}
+    # --- C. Tham khảo tính Alpha trên dữ liệu sinh viên ĐH Việt Nam thật (N = 789) ---
+    vn_ref = {}
     ai_vn_path = os.path.join(ds_vietnam, "VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv")
     if os.path.exists(ai_vn_path):
         with open(ai_vn_path, "r", encoding="utf-8-sig") as f:
@@ -162,9 +157,9 @@ def main():
         hdr, dat = rows[0], rows[1:]
         vn_scales = []
         for cname, cols in [
-            ("VN_HE_AI_Perceived_Usefulness", ["edu_PU1", "edu_PU2", "edu_PU3", "edu_PU4", "edu_PU5"]),
-            ("VN_HE_AI_Perceived_Ease_Of_Use", ["edu_PEOU1", "edu_PEOU2", "edu_PEOU3", "edu_PEOU4"]),
-            ("VN_HE_AI_Self_Efficacy", ["edu_SE1", "edu_SE2", "edu_SE3", "edu_SE4"]),
+            ("VN_HE_Students_AI_Perceived_Usefulness", ["edu_PU1", "edu_PU2", "edu_PU3", "edu_PU4", "edu_PU5"]),
+            ("VN_HE_Students_AI_Perceived_Ease_Of_Use", ["edu_PEOU1", "edu_PEOU2", "edu_PEOU3", "edu_PEOU4"]),
+            ("VN_HE_Students_AI_Self_Efficacy", ["edu_SE1", "edu_SE2", "edu_SE3", "edu_SE4"]),
         ]:
             idxs = [hdr.index(c) for c in cols]
             mat = []
@@ -175,15 +170,20 @@ def main():
                     pass
             rep = evaluate_scale_reliability(cname, cols, mat)
             vn_scales.append({"scale": cname, "n": rep.n_samples, "mean": rep.scale_mean, "alpha": rep.cronbach_alpha})
-        vn_validation["AI_Acceptance_HE_Vietnam"] = vn_scales
+        vn_ref["AI_Acceptance_HE_Vietnam_Students_Reference"] = vn_scales
 
     artifact = {
         "metadata": {
             "project": cfg["project"]["name"],
             "owner": cfg["project"]["owner"],
-            "datasets_trained": {
-                "HE_Admin_Specialist_Survey": len(he_data),
-                "VN_Teachers_Digital_Competency_Survey": len(gv_data),
+            "is_synthetic_demo": True,
+            "scientific_notice": (
+                "Các mô hình trong file này được huấn luyện trên dữ liệu mô phỏng (SYNTHETIC_DEMO) "
+                "nhằm kiểm thử pipeline và chạy demo giao diện Web. Không dùng thay thế cho khảo sát thật."
+            ),
+            "datasets_used_for_demo": {
+                "SYNTHETIC_DEMO_HE_Admin": len(he_data),
+                "SYNTHETIC_DEMO_VN_Teachers": len(gv_data),
             },
         },
         "ahp_model": ahp_result,
@@ -192,16 +192,16 @@ def main():
             "kmeans_profiles": he_kmeans,
             "tier_classifier": he_clf,
         },
-        "digital_competency_3456_model": {
+        "digital_competency_3456_appendix_model": {
             "reliability_reports": gv_reliability_reports,
             "kmeans_profiles": gv_kmeans,
             "level_classifier": gv_clf,
         },
-        "vietnam_empirical_validation": vn_validation,
+        "vietnam_student_ai_reference": vn_ref,
     }
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(artifact, f, ensure_ascii=False, indent=2)
-    print(f"\n[HOÀN TẤT] Đã xuất mô hình huấn luyện tại: {out_json}")
+    print(f"\n[HOÀN TẤT] Đã xuất mô hình demo tại: {out_json}")
 
 
 if __name__ == "__main__":

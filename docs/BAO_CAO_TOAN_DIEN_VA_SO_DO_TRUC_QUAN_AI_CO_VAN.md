@@ -16,7 +16,7 @@ Sơ đồ dưới đây mô tả luồng đi từ lúc một Cán bộ, Giáo vi
 flowchart TD
     START(["👤 Người tham gia làm bài đánh giá\n(Chuyên viên ĐH / Giáo viên / Học sinh)"]) --> INPUT["📝 Bộ Câu hỏi Tình huống Thực tế & Thang đo Chuẩn\n(21 Chỉ báo Chuyên viên ĐH & 265 Chỉ báo CV 3456 / TT 18/2026)"]
     
-    INPUT --> ENGINE["🧠 LÕI MÔ HÌNH AI & THỐNG KÊ ĐÃ HUẤN LUYỆN (88.000+ Mẫu)\n• Trọng số thứ bậc AHP (CR = 0.0012)\n• Phân loại Bậc năng lực Softmax (Độ chính xác 94.33%)\n• Phân cụm K-Means 4 Nhóm trình độ"]
+    INPUT --> ENGINE["🧠 LÕI MÔ HÌNH AI & THỐNG KÊ (BẢN DEMO MINH HỌA)\n• Trọng số thứ bậc AHP thang Saaty 1-9 (CR = 0.0125)\n• Phân loại Bậc Softmax (có cảnh báo rò rỉ nhãn trên Synthetic Demo)\n• Phân cụm K-Means 4 Nhóm trình độ"]
 
     ENGINE --> SPLIT{"Phân luồng hiển thị\ntheo Vai trò"}
 
@@ -37,7 +37,7 @@ flowchart TD
 
 ## PHẦN 2: CHẨN ĐOÁN TRỰC QUAN — Giáo viên, Học sinh & Chuyên viên đang thiếu sót ở đâu? (Dựa trên số liệu thực nghiệm Việt Nam)
 
-Từ kết quả phân tích **32.672 bản ghi thực nghiệm tại Việt Nam** (bao gồm $N=178$ công chức/chuyên viên hành chính của Nguyễn Thị Hồng Mơ 2025; $N=723$ công dân/nhân sự Việt Nam của Trung Quang Nguyen 2024; $N=789$ sinh viên ĐH Việt Nam về AI `edu789`; $N=1.061$ học sinh Việt Nam của Viện KHGD Việt Nam và $N=1.500$ giáo viên), điểm số trung bình trên thang 5.0 cho thấy **"Điểm nghẽn (Thiếu sót lớn nhất)"** nằm ở đâu:
+Từ kịch bản minh họa trên **tập dữ liệu tổng hợp (Synthetic Demo, $N=1.200$ và $N=1.500$)** kết hợp đối chiếu với các bộ dữ liệu tham chiếu tại Việt Nam (như $N=178$ công chức của Nguyễn Thị Hồng Mơ 2025; $N=723$ nhân sự của Trung Quang Nguyen 2024; $N=789$ sinh viên ĐH Việt Nam về AI `edu789`; $N=1.061$ học sinh của Viện KHGD Việt Nam), bảng điểm minh họa trên thang 5.0 cho thấy **"Điểm nghẽn giả định"** thường nằm ở đâu (lưu ý: số liệu thực tế của đơn vị cần được cập nhật sau khi khảo sát thật):
 
 ```mermaid
 xychart-beta

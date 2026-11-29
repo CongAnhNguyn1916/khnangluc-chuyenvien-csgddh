@@ -1,31 +1,33 @@
 {
   "metadata": {
-    "project": "Khung năng lực chuyên viên hành chính CSGD ĐH & Khung năng lực số",
-    "owner": "CongAnhNguyn1916",
-    "datasets_trained": {
-      "HE_Admin_Specialist_Survey": 1200,
-      "VN_Teachers_Digital_Competency_Survey": 1500
+    "project": "Xây dựng khung năng lực cho chuyên viên hành chính tại CSGD ĐH",
+    "owner": "CongAnhNguyn1916 (CongAnhNguyen1916)",
+    "is_synthetic_demo": true,
+    "scientific_notice": "Các mô hình trong file này được huấn luyện trên dữ liệu mô phỏng (SYNTHETIC_DEMO) nhằm kiểm thử pipeline và chạy demo giao diện Web. Không dùng thay thế cho khảo sát thật.",
+    "datasets_used_for_demo": {
+      "SYNTHETIC_DEMO_HE_Admin": 1200,
+      "SYNTHETIC_DEMO_VN_Teachers": 1500
     }
   },
   "ahp_model": {
     "criteria": [
-      "GRP1_Admin_Expertise",
-      "GRP2_Office_Management",
-      "GRP3_Digital_And_AI",
-      "GRP4_Core_Soft_Skills",
-      "GRP5_Public_Ethics"
+      "Mean_GRP1_Admin_Expertise",
+      "Mean_GRP2_Professional_Skills",
+      "Mean_GRP3_Digital_Competence",
+      "Mean_GRP4_Core_Soft_Skills",
+      "Mean_GRP5_Ethics_Attitude"
     ],
     "weights": {
-      "GRP1_Admin_Expertise": 0.216,
-      "GRP2_Office_Management": 0.2464,
-      "GRP3_Digital_And_AI": 0.229,
-      "GRP4_Core_Soft_Skills": 0.1634,
-      "GRP5_Public_Ethics": 0.1452
+      "Mean_GRP1_Admin_Expertise": 0.2136,
+      "Mean_GRP2_Professional_Skills": 0.3084,
+      "Mean_GRP3_Digital_Competence": 0.2441,
+      "Mean_GRP4_Core_Soft_Skills": 0.122,
+      "Mean_GRP5_Ethics_Attitude": 0.1119
     },
-    "lambda_max": 5.0052,
-    "consistency_index_CI": 0.0013,
+    "lambda_max": 5.0554,
+    "consistency_index_CI": 0.0139,
     "random_index_RI": 1.11,
-    "consistency_ratio_CR": 0.0012,
+    "consistency_ratio_CR": 0.0125,
     "is_consistent": true
   },
   "he_admin_model": {
@@ -290,7 +292,7 @@
       ]
     },
     "tier_classifier": {
-      "model_type": "Multi-Class Softmax Logistic Regression (L2 Regularized)",
+      "model_type": "Multi-Class Softmax Logistic Regression (Pipeline Demo)",
       "classes": [
         "Bậc 1: Cơ bản (Cần đào tạo bồi dưỡng)",
         "Bậc 2: Đạt chuẩn vị trí việc làm",
@@ -326,6 +328,12 @@
         93.33
       ],
       "cv_mean_accuracy_pct": 94.33,
+      "leakage_audit": {
+        "leakage_detected": false,
+        "corr_with_row_mean": 0.8886,
+        "max_feature_corr": 0.7329,
+        "warning": "Không phát hiện rò rỉ nhãn tuyến tính trực tiếp."
+      },
       "weights": [
         [
           -0.3101,
@@ -364,7 +372,7 @@
       ]
     }
   },
-  "digital_competency_3456_model": {
+  "digital_competency_3456_appendix_model": {
     "reliability_reports": [
       {
         "scale_name": "Miền 1: Khai thác dữ liệu và thông tin (1.1-1.3)",
@@ -661,7 +669,7 @@
       ]
     },
     "level_classifier": {
-      "model_type": "Multi-Class Softmax Logistic Regression (L2 Regularized)",
+      "model_type": "Multi-Class Softmax Logistic Regression (Pipeline Demo)",
       "classes": [
         "CB1 (Cơ bản 1)",
         "CB2 (Cơ bản 2)",
@@ -701,6 +709,12 @@
         94.0
       ],
       "cv_mean_accuracy_pct": 92.4,
+      "leakage_audit": {
+        "leakage_detected": true,
+        "corr_with_row_mean": 0.9337,
+        "max_feature_corr": 0.8206,
+        "warning": "CẢNH BÁO RÒ RỈ NHÃN: Nhãn mục tiêu có tương quan >= 0.90 với đặc trưng đầu vào (nhãn được suy ra từ điểm tổng hợp của chính các biến đầu vào). Không sử dụng độ chính xác phân loại này làm kết quả khoa học."
+      },
       "weights": [
         [
           -0.582,
@@ -752,22 +766,22 @@
       ]
     }
   },
-  "vietnam_empirical_validation": {
-    "AI_Acceptance_HE_Vietnam": [
+  "vietnam_student_ai_reference": {
+    "AI_Acceptance_HE_Vietnam_Students_Reference": [
       {
-        "scale": "VN_HE_AI_Perceived_Usefulness",
+        "scale": "VN_HE_Students_AI_Perceived_Usefulness",
         "n": 789,
         "mean": 3.6677,
         "alpha": 0.8826
       },
       {
-        "scale": "VN_HE_AI_Perceived_Ease_Of_Use",
+        "scale": "VN_HE_Students_AI_Perceived_Ease_Of_Use",
         "n": 789,
         "mean": 3.629,
         "alpha": 0.839
       },
       {
-        "scale": "VN_HE_AI_Self_Efficacy",
+        "scale": "VN_HE_Students_AI_Self_Efficacy",
         "n": 789,
         "mean": 3.5653,
         "alpha": 0.8788

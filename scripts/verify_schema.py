@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Kiểm tra Data Contract & Schema cho toàn bộ bộ dữ liệu cốt lõi của dự án."""
+"""Kiểm tra Data Contract & Schema cho các bảng dữ liệu cốt lõi và dữ liệu mô phỏng."""
 
 import csv
 import os
@@ -25,7 +25,7 @@ REQUIRED_SCHEMAS = [
         10,
     ),
     (
-        "datasets/03_processed_benchmark_datasets/HE_Admin_Specialist_Competency_Survey_N1200.csv",
+        "datasets/03_synthetic_demo_datasets/SYNTHETIC_DEMO_HE_Admin_N1200.csv",
         [
             "Staff_ID", "University_Type", "Department", "Position_Rank",
             "Mean_GRP1_Admin_Expertise", "Mean_GRP2_Professional_Skills",
@@ -35,7 +35,7 @@ REQUIRED_SCHEMAS = [
         1200,
     ),
     (
-        "datasets/03_processed_benchmark_datasets/VN_Teachers_Digital_Competency_Survey_N1500.csv",
+        "datasets/03_synthetic_demo_datasets/SYNTHETIC_DEMO_VN_Teachers_N1500.csv",
         [
             "Teacher_ID", "Province_Group", "School_Level",
             "Domain1_Info_Data_Mean", "Domain2_Comm_Collab_Mean",
@@ -46,12 +46,17 @@ REQUIRED_SCHEMAS = [
         1500,
     ),
     (
-        "datasets/04_vietnam_empirical_datasets/VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv",
+        "datasets/03_synthetic_demo_datasets/SYNTHETIC_DEMO_Delphi_AHP_Template.csv",
+        ["Group_Code", "Group_AHP_Weight", "Indicator_Code", "Local_AHP_Weight", "Global_AHP_Weight"],
+        21,
+    ),
+    (
+        "datasets/04_vietnam_reference_datasets/VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv",
         ["edu_PU1", "edu_PEOU1", "edu_SE1"],
         780,
     ),
     (
-        "datasets/04_vietnam_empirical_datasets/VN_OSF_c42s3_VN_Students_Digital_Creativity_data.csv",
+        "datasets/04_vietnam_reference_datasets/VN_OSF_c42s3_VN_Students_Digital_Creativity_data.csv",
         ["stuid", "schid", "a1", "b1"],
         1000,
     ),
