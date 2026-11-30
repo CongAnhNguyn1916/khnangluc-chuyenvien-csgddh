@@ -1,24 +1,37 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Web Server & REST API nhẹ (Zero-Dependency) phục vụ Ứng dụng Web 2 Phân hệ.
+Web Server & REST API nhẹ (Zero-Dependency) phục vụ 2 Cổng Đăng nhập & 2 Kho Tài khoản Tách biệt:
+  - /         : Trang chọn cổng
+  - /admin    : Cổng Quản trị Phòng Đào tạo / TCCB (kho storage/admin_portal.db)
+  - /hocvien  : Cổng Tự đánh giá Giáo viên / Học sinh / Chuyên viên (kho storage/learner_portal.db)
 Chạy lệnh: python3 app/server.py (Mặc định mở tại http://localhost:8080)
 """
 
 import json
 import os
 import sys
+from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlparse
+
+import yaml
 
 PROJ_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJ_ROOT not in sys.path:
     sys.path.insert(0, PROJ_ROOT)
 
+from app.auth_store import DualPortalStore
 from src.advisor import advise_he_staff, advise_teacher_or_student
 from src.classifier import predict_competency_class
 
 MODEL_PATH = os.path.join(PROJ_ROOT, "models", "trained_competency_model.json")
-WEB_PATH = os.path.join(PROJ_ROOT, "web_prototype", "index.html")
+ROLES_PATH = os.path.join(PROJ_ROOT, "configs", "job_role_profiles.yaml")
+HOME_PATH = os.path.join(PROJ_ROOT, "web_prototype", "portal_home.html")
+ADMIN_PATH = os.path.join(PROJ_ROOT, "web_prototype", "admin.html")
+LEARNER_PATH = os.path.join(PROJ_ROOT, "web_prototype", "learner.html")
+
+STORE = DualPortalStore(os.path.join(PROJ_ROOT, "storage"))
 
 
 def load_model():
@@ -26,36 +39,164 @@ def load_model():
         return json.load(f)
 
 
+def load_roles():
+    with open(ROLES_PATH, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
 class CompetencyAppHandler(BaseHTTPRequestHandler):
-    def _send_json(self, payload: dict, status: int = 200):
+    def _send_html(self, file_path: str):
+        with open(file_path, "rb") as f:
+            html = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(html)))
+        self.end_headers()
+        self.wfile.write(html)
+
+    def _send_json(self, payload: dict, status: int = 200, set_cookie: str = None):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
+        if set_cookie:
+            self.send_header("Set-Cookie", set_cookie)
         self.end_headers()
         self.wfile.write(body)
 
+    def _get_cookie(self, name: str):
+        raw = self.headers.get("Cookie", "")
+        if not raw:
+            return None
+        c = SimpleCookie()
+        c.load(raw)
+        return c[name].value if name in c else None
+
+    def _read_json_body(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
+        return json.loads(raw)
+
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
-            with open(WEB_PATH, "rb") as f:
-                html = f.read()
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(html)))
-            self.end_headers()
-            self.wfile.write(html)
-        elif self.path == "/api/model":
+        path = urlparse(self.path).path
+        if path in ("/", "/index.html"):
+            self._send_html(HOME_PATH)
+        elif path in ("/admin", "/admin/"):
+            self._send_html(ADMIN_PATH)
+        elif path in ("/hocvien", "/hocvien/"):
+            self._send_html(LEARNER_PATH)
+        elif path == "/api/model":
             self._send_json(load_model())
+        elif path == "/api/roles":
+            self._send_json(load_roles())
+        elif path == "/api/admin/me":
+            user = STORE.get_user_by_token("admin", self._get_cookie("admin_session"))
+            if not user:
+                self._send_json({"error": "Unauthorized"}, status=401)
+            else:
+                self._send_json({"user": user})
+        elif path == "/api/admin/accounts":
+            user = STORE.get_user_by_token("admin", self._get_cookie("admin_session"))
+            if not user:
+                self._send_json({"error": "Unauthorized"}, status=401)
+            else:
+                self._send_json({
+                    "admin_accounts": STORE.list_accounts("admin"),
+                    "learner_accounts": STORE.list_accounts("learner"),
+                })
+        elif path == "/api/learner/me":
+            user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
+            if not user:
+                self._send_json({"error": "Unauthorized"}, status=401)
+            else:
+                self._send_json({"user": user})
+        elif path == "/api/learner/assessments":
+            user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
+            if not user:
+                self._send_json({"error": "Unauthorized"}, status=401)
+            else:
+                self._send_json({"items": STORE.list_learner_assessments(user["id"])})
         else:
             self._send_json({"error": "Not found"}, status=404)
 
     def do_POST(self):
-        length = int(self.headers.get("Content-Length", "0"))
-        raw = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
-        data = json.loads(raw)
-        model = load_model()
+        path = urlparse(self.path).path
+        data = self._read_json_body()
 
-        if self.path == "/api/predict":
+        if path == "/api/admin/login":
+            auth = STORE.authenticate("admin", data.get("username", ""), data.get("password", ""))
+            if not auth:
+                self._send_json({"error": "Sai tên đăng nhập hoặc mật khẩu Quản trị."}, status=401)
+            else:
+                cookie = f"admin_session={auth['token']}; Path=/; HttpOnly; SameSite=Lax"
+                self._send_json({"user": auth["user"]}, set_cookie=cookie)
+        elif path == "/api/admin/logout":
+            STORE.logout("admin", self._get_cookie("admin_session"))
+            self._send_json({"ok": True}, set_cookie="admin_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax")
+        elif path == "/api/admin/accounts":
+            user = STORE.get_user_by_token("admin", self._get_cookie("admin_session"))
+            if not user:
+                self._send_json({"error": "Unauthorized"}, status=401)
+                return
+            try:
+                portal = data.get("portal", "learner")
+                acc = STORE.create_account(
+                    portal,
+                    data.get("username", ""),
+                    data.get("full_name", ""),
+                    data.get("role_or_type", ""),
+                    data.get("unit", ""),
+                    data.get("password", ""),
+                )
+                self._send_json({"portal": portal, "account": acc}, status=201)
+            except ValueError as ex:
+                self._send_json({"error": str(ex)}, status=400)
+        elif path == "/api/admin/appeals":
+            user = STORE.get_user_by_token("admin", self._get_cookie("admin_session"))
+            if not user:
+                self._send_json({"error": "Unauthorized"}, status=401)
+                return
+            rec = STORE.save_appeal(data.get("staff_id", ""), user["username"], data.get("note", ""))
+            self._send_json({"appeal": rec}, status=201)
+        elif path == "/api/learner/login":
+            auth = STORE.authenticate("learner", data.get("username", ""), data.get("password", ""))
+            if not auth:
+                self._send_json({"error": "Sai tên đăng nhập hoặc mật khẩu Học viên."}, status=401)
+            else:
+                cookie = f"learner_session={auth['token']}; Path=/; HttpOnly; SameSite=Lax"
+                self._send_json({"user": auth["user"]}, set_cookie=cookie)
+        elif path == "/api/learner/register":
+            try:
+                STORE.create_account(
+                    "learner",
+                    data.get("username", ""),
+                    data.get("full_name", ""),
+                    data.get("role_type", "Giáo viên"),
+                    data.get("unit", ""),
+                    data.get("password", ""),
+                )
+                auth = STORE.authenticate("learner", data.get("username", ""), data.get("password", ""))
+                cookie = f"learner_session={auth['token']}; Path=/; HttpOnly; SameSite=Lax"
+                self._send_json({"user": auth["user"]}, status=201, set_cookie=cookie)
+            except ValueError as ex:
+                self._send_json({"error": str(ex)}, status=400)
+        elif path == "/api/learner/logout":
+            STORE.logout("learner", self._get_cookie("learner_session"))
+            self._send_json({"ok": True}, set_cookie="learner_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax")
+        elif path == "/api/learner/assessments":
+            user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
+            if not user:
+                self._send_json({"error": "Unauthorized"}, status=401)
+                return
+            rec = STORE.save_learner_assessment(
+                user["id"],
+                float(data.get("avg_score", 0.0)),
+                data.get("rank_label", ""),
+                [float(x) for x in data.get("scores", [])],
+            )
+            self._send_json({"item": rec}, status=201)
+        elif path == "/api/predict":
+            model = load_model()
             role = data.get("role", "he_admin")
             scores = [float(x) for x in data.get("scores", [])]
             if role == "he_admin":
@@ -73,9 +214,12 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
 
 def run(port: int = 8080):
     server = HTTPServer(("0.0.0.0", port), CompetencyAppHandler)
-    print(f"Đang chạy Hệ thống Web 2 Phân hệ tại: http://localhost:{port}")
+    print(f"Đang chạy Hệ thống Web 2 Cổng Tách biệt tại: http://localhost:{port}")
     server.serve_forever()
 
 
 if __name__ == "__main__":
-    run()
+    port = int(os.environ.get("PORT", "8080"))
+    if len(sys.argv) >= 3 and sys.argv[1] == "--port":
+        port = int(sys.argv[2])
+    run(port=port)

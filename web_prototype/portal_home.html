@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chọn Cổng Đăng nhập — Hệ thống Khung Năng lực Số CSGD ĐH</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .wrap { max-width: 960px; width: 100%; }
+    .hero { text-align: center; margin-bottom: 32px; }
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+    .sub { font-size: 14px; color: #cbd5e1; max-width: 680px; margin: 0 auto; line-height: 1.6; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+    .portal-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+    .portal-card:hover { transform: translateY(-4px); }
+    .tag { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; margin-bottom: 12px; }
+    .tag-admin { background: #dbeafe; color: #1d4ed8; }
+    .tag-learner { background: #ede9fe; color: #6d28d9; }
+    .portal-card h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .portal-card p { font-size: 13.5px; color: #475569; line-height: 1.6; margin-bottom: 16px; }
+    .meta {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #334155;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+    .btn-admin { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+    .btn-learner { background: linear-gradient(135deg, #7c3aed, #db2777); }
+    .footer-note { text-align: center; margin-top: 22px; font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">VN-DIGCOMP 3.0 • KIẾN TRÚC 2 CỔNG TÁCH BIỆT</div>
+      <h1>HỆ THỐNG ĐÁNH GIÁ & CỐ VẤN NĂNG LỰC CSGD ĐẠI HỌC</h1>
+      <p class="sub">Hai phân hệ được tách thành 2 trang đăng nhập độc lập với 2 cơ sở dữ liệu tài khoản riêng biệt (`admin_portal.db` & `learner_portal.db`), đảm bảo phân quyền chặt chẽ.</p>
+    </div>
+
+    <div class="cards">
+      <div class="portal-card">
+        <div>
+          <span class="tag tag-admin">KHO TÀI KHOẢN A • QUẢN TRỊ VIÊN</span>
+          <h2>🏛️ Cổng Phòng Đào tạo & Tổ chức – Cán bộ</h2>
+          <p>Dành riêng cho lãnh đạo phòng, chuyên viên TCCB xem Heatmap đơn vị, điều chỉnh trọng số AHP theo 5 vị trí việc làm, xem AI cố vấn và quản lý cấp tài khoản.</p>
+          <div class="meta">
+            <strong>Đường dẫn:</strong> <code>/admin</code><br/>
+            <strong>Ổ nhớ:</strong> <code>storage/admin_portal.db</code> (chỉ tài khoản được cấp)<br/>
+            <strong>Tài khoản mẫu:</strong> <code>daotao_admin</code> / <code>Admin@123</code>
+          </div>
+        </div>
+        <a href="/admin" class="btn btn-admin">Đăng nhập Cổng Quản trị (/admin) →</a>
+      </div>
+
+      <div class="portal-card">
+        <div>
+          <span class="tag tag-learner">KHO TÀI KHOẢN B • NGƯỜI HỌC / TỰ ĐÁNH GIÁ</span>
+          <h2>🎮 Cổng Tự đánh giá Giáo viên, Học sinh & Chuyên viên</h2>
+          <p>Dành cho giáo viên, học sinh/sinh viên và cán bộ tự chẩn đoán thiếu sót qua 6 miền năng lực số, xem sơ đồ Radar, nhận lộ trình 15 phút/ngày và lưu lịch sử cá nhân.</p>
+          <div class="meta">
+            <strong>Đường dẫn:</strong> <code>/hocvien</code><br/>
+            <strong>Ổ nhớ:</strong> <code>storage/learner_portal.db</code> (tài khoản cấp & tự đăng ký)<br/>
+            <strong>Tài khoản mẫu:</strong> <code>giaovien01</code> / <code>Gv@12345</code>
+          </div>
+        </div>
+        <a href="/hocvien" class="btn btn-learner">Đăng nhập Cổng Tự đánh giá (/hocvien) →</a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      ⚠ Lưu ý khoa học: Dữ liệu minh họa trong hệ thống là Synthetic Demo; kết quả chỉ phục vụ phát triển năng lực, không dùng xếp loại kỷ luật.
+    </div>
+  </div>
+</body>
+</html>

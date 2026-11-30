@@ -44,11 +44,15 @@
       padding: 8px 12px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .brand-title h1 { font-size: 16.5px; font-weight: 700; }
+    .brand-title h1 { font-size: 16px; font-weight: 700; line-height: 1.3; }
     .brand-title p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    button:focus:not(:focus-visible) { outline: none; }
+    button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
     .mode-switcher {
       display: flex;
@@ -102,9 +106,15 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
       margin-bottom: 22px;
+    }
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
     }
     .kpi-card {
       background: var(--card);
@@ -112,7 +122,9 @@
       padding: 16px 20px;
       border: 1px solid var(--border);
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); }
     .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
     .kpi-value { font-size: 26px; font-weight: 800; margin: 7px 0 4px; color: var(--navy); }
     .kpi-sub { font-size: 12px; color: var(--emerald); font-weight: 600; }
@@ -131,6 +143,53 @@
     }
     @media (max-width: 980px) {
       .grid-2col, .grid-equal { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar { position: static; padding: 12px 16px; }
+      .mode-switcher { width: 100%; flex-direction: column; }
+      .mode-btn { width: 100%; text-align: center; }
+      .container { padding: 0 12px 40px; }
+      .card { padding: 16px; }
+    }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .role-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .role-chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .role-chip:hover { border-color: var(--blue); color: var(--blue); background: #eff6ff; }
+    .role-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .appeal-btn {
+      margin-top: 12px;
+      border: 1px solid #93c5fd;
+      background: #fff;
+      color: #1d4ed8;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .appeal-btn:hover { background: #eff6ff; border-color: var(--blue); }
+    .appeal-toast {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
     }
 
     .card {
@@ -151,7 +210,7 @@
       gap: 8px;
     }
     .card-header h3 { font-size: 15.5px; font-weight: 700; color: var(--navy); }
-    .badge { padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+    .badge { padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; white-space: nowrap; display: inline-block; }
     .badge-blue { background: #dbeafe; color: #1d4ed8; }
     .badge-green { background: #d1fae5; color: #047857; }
     .badge-amber { background: #fef3c7; color: #b45309; }
@@ -308,8 +367,9 @@
         <div class="card">
           <div class="card-header">
             <h3>📊 1. Bản đồ Nhiệt (Heatmap) Tổng thể các Phòng / Khoa — Nhìn ngay đơn vị nào đang thiếu hụt gì</h3>
-            <span class="badge badge-blue">Đỏ/Vàng = Vùng thiếu sót cần bồi dưỡng</span>
+            <span class="badge badge-blue">Đỏ/Vàng = Vùng thiếu sót cần bồi dưỡng (n ≥ 5)</span>
           </div>
+          <div class="table-wrap">
           <table>
             <thead>
               <tr>
@@ -386,32 +446,41 @@
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h3>⚖️ Điều chỉnh Trọng số Ưu tiên AHP theo Vị trí Việc làm</h3>
-            <span class="badge badge-green">CR = 0.0125 (Saaty 1–9, &lt; 0.10)</span>
+            <h3>⚖️ Trọng số Ưu tiên AHP theo Vị trí Việc làm (v3)</h3>
+            <span class="badge badge-green" id="ahpStatusBadge">CR = 0.0125 (Saaty 1–9, &lt; 0.10)</span>
+          </div>
+          <div class="role-presets" id="rolePresetsBar">
+            <button type="button" class="role-chip active" onclick="applyRolePreset('saaty_default', this)">↺ Mặc định Saaty</button>
+            <button type="button" class="role-chip" onclick="applyRolePreset('phong_dao_tao', this)">Phòng Đào tạo</button>
+            <button type="button" class="role-chip" onclick="applyRolePreset('phong_to_chuc_can_bo', this)">Tổ chức – CB</button>
+            <button type="button" class="role-chip" onclick="applyRolePreset('phong_tai_chinh', this)">Tài chính</button>
+            <button type="button" class="role-chip" onclick="applyRolePreset('phong_cntt', this)">Phòng CNTT</button>
+            <button type="button" class="role-chip" onclick="applyRolePreset('phong_hanh_chinh_tong_hop', this)">Hành chính TH</button>
           </div>
           <div class="slider-row">
-            <div class="slider-top"><span>1. Kiến thức Pháp luật & Văn bản GDĐH (GRP1)</span><span id="wLabel0">21.6%</span></div>
-            <input type="range" min="5" max="50" value="22" oninput="updateAhpWeights()" class="ahp-slider" />
+            <div class="slider-top"><span>1. Kiến thức Pháp luật & Văn bản GDĐH (GRP1)</span><span id="wLabel0">21.4%</span></div>
+            <input type="range" min="5" max="50" value="21" oninput="updateAhpWeights(false)" class="ahp-slider" />
           </div>
           <div class="slider-row">
-            <div class="slider-top"><span>2. Kỹ năng Thực thi & Quản trị Văn phòng (GRP2)</span><span id="wLabel1">24.6%</span></div>
-            <input type="range" min="5" max="50" value="25" oninput="updateAhpWeights()" class="ahp-slider" />
+            <div class="slider-top"><span>2. Kỹ năng Thực thi & Quản trị Văn phòng (GRP2)</span><span id="wLabel1">30.8%</span></div>
+            <input type="range" min="5" max="50" value="31" oninput="updateAhpWeights(false)" class="ahp-slider" />
           </div>
           <div class="slider-row">
-            <div class="slider-top"><span>3. Năng lực Số & Ứng dụng AI (GRP3 - CV 3456)</span><span id="wLabel2">22.9%</span></div>
-            <input type="range" min="5" max="50" value="23" oninput="updateAhpWeights()" class="ahp-slider" />
+            <div class="slider-top"><span>3. Năng lực Số & Ứng dụng AI (GRP3 - CV 3456)</span><span id="wLabel2">24.4%</span></div>
+            <input type="range" min="5" max="50" value="24" oninput="updateAhpWeights(false)" class="ahp-slider" />
           </div>
           <div class="slider-row">
-            <div class="slider-top"><span>4. Giải quyết vấn đề, Ngoại ngữ & Hội nhập (GRP4)</span><span id="wLabel3">16.3%</span></div>
-            <input type="range" min="5" max="50" value="16" oninput="updateAhpWeights()" class="ahp-slider" />
+            <div class="slider-top"><span>4. Giải quyết vấn đề, Ngoại ngữ & Hội nhập (GRP4)</span><span id="wLabel3">12.2%</span></div>
+            <input type="range" min="5" max="50" value="12" oninput="updateAhpWeights(false)" class="ahp-slider" />
           </div>
           <div class="slider-row">
-            <div class="slider-top"><span>5. Phẩm chất, Đạo đức công vụ & Thái độ (GRP5)</span><span id="wLabel4">14.5%</span></div>
-            <input type="range" min="5" max="50" value="14" oninput="updateAhpWeights()" class="ahp-slider" />
+            <div class="slider-top"><span>5. Phẩm chất, Đạo đức công vụ & Thái độ (GRP5)</span><span id="wLabel4">11.2%</span></div>
+            <input type="range" min="5" max="50" value="11" oninput="updateAhpWeights(false)" class="ahp-slider" />
           </div>
         </div>
       </div>
@@ -429,6 +498,7 @@
             <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
               Danh sách Cán bộ / Chuyên viên (Bấm chọn 1 cán bộ để AI phân tích khoảng trống năng lực và đề xuất phương án bồi dưỡng):
             </p>
+            <div class="table-wrap">
             <table>
               <thead>
                 <tr>
@@ -445,7 +515,7 @@
                   <td><strong>CV_0104</strong></td>
                   <td>Nguyễn Thu Hà<br/><span style="font-size:11px;color:var(--muted)">Phòng Hành chính - Tổng hợp</span></td>
                   <td>14 năm</td>
-                  <td><strong>3.38</strong></td>
+                  <td><strong class="staff-ahp-cell" data-staff-idx="0">3.57</strong></td>
                   <td><span class="badge badge-amber">Bậc 2: Cơ bản</span></td>
                   <td><span style="color:var(--rose);font-weight:700;">Thiếu kỹ năng AI (2.0) & Báo cáo số (2.5)</span></td>
                 </tr>
@@ -453,7 +523,7 @@
                   <td><strong>CV_0219</strong></td>
                   <td>Trần Minh Quân<br/><span style="font-size:11px;color:var(--muted)">Phòng Đào tạo</span></td>
                   <td>1.5 năm</td>
-                  <td><strong>3.54</strong></td>
+                  <td><strong class="staff-ahp-cell" data-staff-idx="1">3.60</strong></td>
                   <td><span class="badge badge-blue">Bậc 2: Đạt chuẩn</span></td>
                   <td><span style="color:var(--amber);font-weight:700;">Thiếu Luật GDĐH (2.5) & Quy trình ISO (2.7)</span></td>
                 </tr>
@@ -461,7 +531,7 @@
                   <td><strong>CV_0542</strong></td>
                   <td>Lê Hoàng Yến<br/><span style="font-size:11px;color:var(--muted)">Văn phòng Khoa CNTT</span></td>
                   <td>5 năm</td>
-                  <td><strong>3.46</strong></td>
+                  <td><strong class="staff-ahp-cell" data-staff-idx="2">3.50</strong></td>
                   <td><span class="badge badge-blue">Bậc 2: Đạt chuẩn</span></td>
                   <td><span style="color:var(--rose);font-weight:700;">Quản trị CSDL (2.7) & Ngoại ngữ (2.5)</span></td>
                 </tr>
@@ -469,7 +539,7 @@
                   <td><strong>CV_0312</strong></td>
                   <td>Phạm Văn Hùng<br/><span style="font-size:11px;color:var(--muted)">Phòng Tổ chức - Cán bộ</span></td>
                   <td>18 năm</td>
-                  <td><strong>2.55</strong></td>
+                  <td><strong class="staff-ahp-cell" data-staff-idx="3">2.97</strong></td>
                   <td><span class="badge badge-rose">Bậc 1: Cần bồi dưỡng</span></td>
                   <td><span style="color:var(--rose);font-weight:700;">Hổng toàn diện Năng lực số (2.1) & AI (1.8)</span></td>
                 </tr>
@@ -477,12 +547,13 @@
                   <td><strong>CV_0088</strong></td>
                   <td>Đỗ Phương Thảo<br/><span style="font-size:11px;color:var(--muted)">Phòng Khảo thí & ĐBCL</span></td>
                   <td>8 năm</td>
-                  <td><strong>4.42</strong></td>
+                  <td><strong class="staff-ahp-cell" data-staff-idx="4">4.43</strong></td>
                   <td><span class="badge badge-green">Bậc 4: Chuyên gia</span></td>
                   <td><span style="color:var(--emerald);font-weight:700;">Đạt vượt chuẩn cả 5 nhóm (Mentor)</span></td>
                 </tr>
               </tbody>
             </table>
+            </div>
           </div>
 
           <!-- Khung Sơ đồ Radar SVG + Phiếu AI Cố vấn cho cán bộ đang chọn -->
@@ -496,7 +567,7 @@
 
             <!-- Sơ đồ Radar SVG đối sánh Thực tế Cán bộ vs Chuẩn Vị trí Việc làm -->
             <div class="radar-wrap">
-              <svg id="adminRadarSvg" width="320" height="240" viewBox="0 0 340 250"></svg>
+              <svg id="adminRadarSvg" viewBox="0 0 460 290" style="width:100%;max-width:460px;height:auto;overflow:visible;"></svg>
               <div class="radar-legend">
                 <span><i class="legend-dot" style="background:rgba(37,99,235,0.65);"></i>Năng lực hiện tại của Cán bộ</span>
                 <span><i class="legend-dot" style="background:transparent;border:2px dashed #e11d48;"></i>Mức Chuẩn Vị trí Việc làm (4.0/5.0)</span>
@@ -534,12 +605,12 @@
 
           <div style="margin-bottom:13px;">
             <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--navy);">
-              1. [Miền 1 & 4 - Khai thác thông tin & Bảo mật dữ liệu HS]: Khi tìm tài liệu mạng và sử dụng hình ảnh, thông tin học sinh:
+              1. [Miền 1 - Khai thác dữ liệu & Thông tin số]: Khi tìm kiếm, kiểm chứng và tổ chức tài liệu học tập trên mạng:
             </div>
-            <button class="quiz-option" onclick="setLearnerAns(0, 1, this)">A. Còn gặp khó khăn khi chọn lọc tài liệu và chưa rõ cách bảo mật thông tin. (CB1)</button>
-            <button class="quiz-option" onclick="setLearnerAns(0, 2, this)">B. Tự tải, chỉnh sửa được tài liệu và đặt mật khẩu tài khoản cơ bản. (CB2)</button>
-            <button class="quiz-option selected" onclick="setLearnerAns(0, 3, this)">C. Kiểm chứng độ tin cậy, trích dẫn nguồn, phân quyền file và bảo vệ dữ liệu học sinh. (TC1/TC2)</button>
-            <button class="quiz-option" onclick="setLearnerAns(0, 4, this)">D. Xử lý rủi ro an toàn mạng, tạo học liệu chuẩn bản quyền và hướng dẫn đồng nghiệp/HS. (NC1)</button>
+            <button class="quiz-option" onclick="setLearnerAns(0, 1, this)">A. Còn gặp khó khăn khi chọn lọc tài liệu đáng tin cậy trên Internet. (CB1)</button>
+            <button class="quiz-option" onclick="setLearnerAns(0, 2, this)">B. Tự tìm kiếm, tải về và lưu trữ tài liệu cơ bản trên máy tính. (CB2)</button>
+            <button class="quiz-option selected" onclick="setLearnerAns(0, 3, this)">C. Biết kiểm chứng độ tin cậy, trích dẫn nguồn chuẩn xác và sắp xếp kho tư liệu khoa học. (TC1/TC2)</button>
+            <button class="quiz-option" onclick="setLearnerAns(0, 4, this)">D. Đánh giá phản biện nguồn tin, chuẩn hóa học liệu mở và hướng dẫn đồng nghiệp/HS. (NC1)</button>
           </div>
 
           <div style="margin-bottom:13px;">
@@ -564,22 +635,32 @@
 
           <div style="margin-bottom:13px;">
             <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--navy);">
-              4. [Miền 5 - Kiểm tra đánh giá số & Cá nhân hóa người học]: Khi kiểm tra và hỗ trợ học sinh có trình độ khác nhau:
+              4. [Miền 4 - An toàn & Bảo vệ Dữ liệu cá nhân số]: Khi quản lý tài khoản, phân quyền chia sẻ file và bảo vệ dữ liệu học sinh:
             </div>
-            <button class="quiz-option" onclick="setLearnerAns(3, 1, this)">A. Chưa tự tạo được bài kiểm tra trực tuyến hoặc nhiệm vụ phân hóa. (CB1)</button>
-            <button class="quiz-option selected" onclick="setLearnerAns(3, 2, this)">B. Tạo được đề trắc nghiệm Google Forms/Quizizz và gửi thêm video cho HS yếu. (CB2)</button>
-            <button class="quiz-option" onclick="setLearnerAns(3, 3, this)">C. Chấm tự động, thống kê câu sai phổ biến và giao bài tập số theo 3 mức độ khó. (TC1/TC2)</button>
-            <button class="quiz-option" onclick="setLearnerAns(3, 4, this)">D. Phân tích dữ liệu tiến bộ qua nhiều bài kiểm tra để thiết kế lộ trình cá nhân hóa. (NC1)</button>
+            <button class="quiz-option" onclick="setLearnerAns(3, 1, this)">A. Dùng chung mật khẩu đơn giản, chưa phân biệt được email/đường link giả mạo. (CB1)</button>
+            <button class="quiz-option" onclick="setLearnerAns(3, 2, this)">B. Đặt mật khẩu mạnh cho tài khoản cá nhân và hạn chế chia sẻ thông tin công khai. (CB2)</button>
+            <button class="quiz-option selected" onclick="setLearnerAns(3, 3, this)">C. Bật xác thực 2 lớp (2FA), phân quyền Google Drive chặt chẽ và tuân thủ bảo vệ dữ liệu HS. (TC1/TC2)</button>
+            <button class="quiz-option" onclick="setLearnerAns(3, 4, this)">D. Nhận diện rủi ro an toàn mạng, xử lý sự cố lộ lọt dữ liệu và tập huấn an toàn số cho lớp/trường. (NC1)</button>
+          </div>
+
+          <div style="margin-bottom:13px;">
+            <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--navy);">
+              5. [Miền 5 - Kiểm tra đánh giá số & Cá nhân hóa người học]: Khi kiểm tra và hỗ trợ học sinh có trình độ khác nhau:
+            </div>
+            <button class="quiz-option" onclick="setLearnerAns(4, 1, this)">A. Chưa tự tạo được bài kiểm tra trực tuyến hoặc nhiệm vụ phân hóa. (CB1)</button>
+            <button class="quiz-option selected" onclick="setLearnerAns(4, 2, this)">B. Tạo được đề trắc nghiệm Google Forms/Quizizz và gửi thêm video cho HS yếu. (CB2)</button>
+            <button class="quiz-option" onclick="setLearnerAns(4, 3, this)">C. Chấm tự động, thống kê câu sai phổ biến và giao bài tập số theo 3 mức độ khó. (TC1/TC2)</button>
+            <button class="quiz-option" onclick="setLearnerAns(4, 4, this)">D. Phân tích dữ liệu tiến bộ qua nhiều bài kiểm tra để thiết kế lộ trình cá nhân hóa. (NC1)</button>
           </div>
 
           <div style="margin-bottom:4px;">
             <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--navy);">
-              5. [Miền 6 - Ứng dụng Trí tuệ nhân tạo AI (ChatGPT, Gemini)]: Khi dùng AI phục vụ việc dạy và học:
+              6. [Miền 6 - Ứng dụng Trí tuệ nhân tạo AI (ChatGPT, Gemini)]: Khi dùng AI phục vụ việc dạy và học:
             </div>
-            <button class="quiz-option selected" onclick="setLearnerAns(4, 1, this)">A. Chưa biết cách sử dụng hoặc mới chỉ hỏi thử vài câu đơn giản. (CB1)</button>
-            <button class="quiz-option" onclick="setLearnerAns(4, 2, this)">B. Biết đặt câu hỏi cho AI để tìm ý tưởng, soạn giáo án và bài tập cơ bản. (CB2)</button>
-            <button class="quiz-option" onclick="setLearnerAns(4, 3, this)">C. Viết Prompt chi tiết, kiểm chứng nội dung AI tạo ra và bảo đảm an toàn dữ liệu. (TC1/TC2)</button>
-            <button class="quiz-option" onclick="setLearnerAns(4, 4, this)">D. Tích hợp AI cá nhân hóa học tập, hướng dẫn HS dùng AI có đạo đức & hỗ trợ đồng nghiệp. (NC1)</button>
+            <button class="quiz-option selected" onclick="setLearnerAns(5, 1, this)">A. Chưa biết cách sử dụng hoặc mới chỉ hỏi thử vài câu đơn giản. (CB1)</button>
+            <button class="quiz-option" onclick="setLearnerAns(5, 2, this)">B. Biết đặt câu hỏi cho AI để tìm ý tưởng, soạn giáo án và bài tập cơ bản. (CB2)</button>
+            <button class="quiz-option" onclick="setLearnerAns(5, 3, this)">C. Viết Prompt chi tiết, kiểm chứng nội dung AI tạo ra và bảo đảm an toàn dữ liệu. (TC1/TC2)</button>
+            <button class="quiz-option" onclick="setLearnerAns(5, 4, this)">D. Tích hợp AI cá nhân hóa học tập, hướng dẫn HS dùng AI có đạo đức & hỗ trợ đồng nghiệp. (NC1)</button>
           </div>
         </div>
 
@@ -592,7 +673,7 @@
 
           <!-- Sơ đồ Radar 6 Miền Năng lực số -->
           <div class="radar-wrap">
-            <svg id="learnerRadarSvg" width="350" height="255" viewBox="0 0 360 265"></svg>
+            <svg id="learnerRadarSvg" viewBox="0 0 460 290" style="width:100%;max-width:460px;height:auto;overflow:visible;"></svg>
             <div class="radar-legend">
               <span><i class="legend-dot" style="background:rgba(124,58,237,0.65);"></i>Năng lực hiện tại của Bạn</span>
               <span><i class="legend-dot" style="background:transparent;border:2px dashed #059669;"></i>Mức Chuẩn Thành thạo TC2 (4.0/5.0)</span>
@@ -616,7 +697,7 @@
     function drawRadarChart(svgId, labels, values, targetValues, fillColor, strokeColor, targetColor) {
       const svg = document.getElementById(svgId);
       if (!svg) return;
-      const cx = 175, cy = 128, maxR = 86;
+      const cx = 230, cy = 145, maxR = 82;
       const n = labels.length;
       let html = '';
 
@@ -631,19 +712,21 @@
         html += `<polygon points="${pts.join(' ')}" fill="none" stroke="${lvl === 4 ? '#cbd5e1' : '#e2e8f0'}" stroke-width="1"/>`;
       }
 
-      // Vẽ trục và nhãn
+      // Vẽ trục và nhãn (mở rộng viewBox 460x290 tránh cắt chữ trên mọi kích thước)
       for (let i = 0; i < n; i++) {
         const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
         const x2 = cx + maxR * Math.cos(angle);
         const y2 = cy + maxR * Math.sin(angle);
         html += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#cbd5e1" stroke-width="1"/>`;
 
-        const lx = cx + (maxR + 24) * Math.cos(angle);
-        const ly = cy + (maxR + 18) * Math.sin(angle);
-        const anchor = Math.abs(Math.cos(angle)) < 0.2 ? 'middle' : (Math.cos(angle) > 0 ? 'start' : 'end');
+        const cosA = Math.cos(angle);
+        const sinA = Math.sin(angle);
+        const lx = cx + (maxR + 18) * cosA;
+        const ly = cy + (maxR + 20) * sinA;
+        const anchor = Math.abs(cosA) < 0.2 ? 'middle' : (cosA > 0 ? 'start' : 'end');
         const isGap = values[i] < 3.0;
         const lblColor = isGap ? '#be123c' : '#1e293b';
-        html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle" fill="${lblColor}" font-size="11" font-weight="700">${labels[i]} (${values[i]})</text>`;
+        html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle" fill="${lblColor}" font-size="11.5" font-weight="700">${labels[i]} (${values[i]})</text>`;
       }
 
       // Đa giác Chuẩn cần đạt (Target 4.0)
@@ -753,7 +836,43 @@
       }
     ];
 
+    let currentStaffIdx = 0;
+    let currentRoleTargets = [4.0, 4.0, 4.0, 4.0, 4.0];
+
+    const rolePresets = {
+      saaty_default: { label: 'CR = 0.0125 (Saaty 1–9, < 0.10)', weights: [21.36, 30.84, 24.41, 12.20, 11.19], targets: [4.0, 4.0, 4.0, 4.0, 4.0], badgeClass: 'badge badge-green' },
+      phong_dao_tao: { label: 'Vị trí: Phòng Đào tạo (v3)', weights: [28, 27, 23, 12, 10], targets: [4.0, 3.8, 3.6, 3.5, 4.0], badgeClass: 'badge badge-blue' },
+      phong_to_chuc_can_bo: { label: 'Vị trí: Tổ chức – Cán bộ (v3)', weights: [30, 25, 17, 13, 15], targets: [4.0, 3.8, 3.4, 3.6, 4.2], badgeClass: 'badge badge-blue' },
+      phong_tai_chinh: { label: 'Vị trí: Tài chính – Kế toán (v3)', weights: [27, 29, 20, 9, 15], targets: [4.0, 4.0, 3.5, 3.2, 4.3], badgeClass: 'badge badge-blue' },
+      phong_cntt: { label: 'Vị trí: Phòng CNTT (v3)', weights: [15, 25, 38, 12, 10], targets: [3.4, 3.8, 4.3, 3.4, 4.0], badgeClass: 'badge badge-purple' },
+      phong_hanh_chinh_tong_hop: { label: 'Vị trí: Hành chính – TH (v3)', weights: [24, 30, 20, 16, 10], targets: [3.8, 4.0, 3.5, 3.8, 4.0], badgeClass: 'badge badge-blue' }
+    };
+
+    function applyRolePreset(roleKey, btnEl) {
+      const preset = rolePresets[roleKey];
+      if (!preset) return;
+      document.querySelectorAll('.role-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const sliders = document.querySelectorAll('.ahp-slider');
+      preset.weights.forEach((w, idx) => { sliders[idx].value = Math.round(w); });
+      currentRoleTargets = preset.targets;
+      const badge = document.getElementById('ahpStatusBadge');
+      badge.textContent = preset.label;
+      badge.className = preset.badgeClass;
+      updateAhpWeights(true);
+      selectStaff(currentStaffIdx, null);
+    }
+
+    function submitAppeal(staffId) {
+      const toast = document.getElementById('appealToast');
+      if (toast) {
+        toast.textContent = `✅ Đã ghi nhận yêu cầu rà soát hồ sơ ${staffId} (Human Review v3). Hội đồng chuyên môn sẽ đối chiếu minh chứng và phản hồi kèm lịch sử điều chỉnh.`;
+        toast.style.display = 'block';
+      }
+    }
+
     function selectStaff(idx, rowEl) {
+      currentStaffIdx = idx;
       if (rowEl) {
         document.querySelectorAll('.staff-row').forEach(r => r.classList.remove('active-row'));
         rowEl.classList.add('active-row');
@@ -764,33 +883,36 @@
 
       drawRadarChart(
         'adminRadarSvg',
-        ['1.Pháp luật', '2.Quản trị VP', '3.Năng lực Số & AI', '4.Ngoại ngữ/GQVĐ', '5.Đạo đức CV'],
+        ['1.Pháp luật', '2.Quản trị VP', '3.Số & AI', '4.Ngoại ngữ', '5.Đạo đức CV'],
         st.scores,
-        [4.0, 4.0, 4.0, 4.0, 4.0],
+        currentRoleTargets,
         'rgba(37, 99, 235, 0.28)',
         '#2563eb',
         '#e11d48'
       );
 
-      const gapHtml = st.gaps.map(g =>
-        `<span class="gap-pill" style="background:${g.includes('Không có') ? '#d1fae5;color:#065f46' : '#ffe4e6;color:#9f1239'}">⚠ ${g}</span>`
-      ).join('');
+      const gapHtml = st.gaps.map(g => {
+        const isOk = g.includes('Không có');
+        return `<span class="gap-pill" style="background:${isOk ? '#d1fae5;color:#065f46' : '#ffe4e6;color:#9f1239'}">${isOk ? '✅' : '⚠'} ${g}</span>`;
+      }).join('');
 
       document.getElementById('aiStaffAdviceBox').innerHTML = `
-        <h4>🤖 Phiếu AI Cố vấn & Góp ý Phương án Bồi dưỡng Cá nhân (Dành cho Phòng Đào tạo / TCCB phê duyệt)</h4>
+        <h4>🤖 Phiếu AI Cố vấn & Góp ý Phương án Bồi dưỡng Cá nhân <span style="font-size:11px;font-weight:600;color:#64748b;">(Sai số đo ước lượng ± 0.18 SE • Phục vụ phát triển, không xếp loại kỷ luật)</span></h4>
         <div style="margin-bottom:8px;">${gapHtml}</div>
         <p style="font-size:12.5px;color:#1e293b;margin-bottom:6px;"><strong>✓ Điểm mạnh ghi nhận:</strong> ${st.strengths}</p>
         <p style="font-size:12.5px;color:#1e293b;margin-bottom:10px;"><strong>🔍 Chẩn đoán nguyên nhân thiếu sót:</strong> ${st.aiAdvice}</p>
         <div class="step-box">${st.plan30}</div>
         <div class="step-box">${st.plan60}</div>
         <div class="step-box" style="margin-bottom:0;">${st.plan90}</div>
+        <button type="button" class="appeal-btn" onclick="submitAppeal('${st.id}')">📩 Đề nghị rà soát điểm / Gửi minh chứng bổ sung (Human Review)</button>
+        <div id="appealToast" class="appeal-toast"></div>
       `;
     }
 
     // =========================================================================
     // DỮ LIỆU & LOGIC CHẨN ĐOÁN THIẾU SÓT CHO GIÁO VIÊN / HỌC SINH (PHÂN HỆ 2)
     // =========================================================================
-    const learnerAns = [3, 3, 2, 2, 1]; // 5 câu đại diện 6 miền
+    const learnerAns = [3, 3, 2, 3, 2, 1]; // 6 tình huống tương ứng 1-1 với 6 miền CV 3456
 
     function setLearnerAns(qIdx, val, btnEl) {
       learnerAns[qIdx] = val;
@@ -807,9 +929,9 @@
       const d1 = mapScore[learnerAns[0]];
       const d2 = mapScore[learnerAns[1]];
       const d3 = mapScore[learnerAns[2]];
-      const d4 = mapScore[learnerAns[0]];
-      const d5 = mapScore[learnerAns[3]];
-      const d6 = mapScore[learnerAns[4]];
+      const d4 = mapScore[learnerAns[3]];
+      const d5 = mapScore[learnerAns[4]];
+      const d6 = mapScore[learnerAns[5]];
       const scores = [d1, d2, d3, d4, d5, d6];
 
       drawRadarChart(
@@ -830,9 +952,10 @@
       document.getElementById('learnerOverallBadge').textContent = `Mức hiện tại: ${rank} (${avg} / 5.00)`;
 
       const domainDetails = [
-        {name: "Miền 1 & 4: Khai thác thông tin & Bảo mật dữ liệu (1.1–1.3, 4.1–4.2)", score: d1, fix: "Thực hành kiểm chứng nguồn tin (.edu.vn/.gov.vn), trích dẫn nguồn và cài đặt phân quyền Google Drive ẩn thông tin nhạy cảm của học sinh."},
+        {name: "Miền 1: Khai thác dữ liệu & Thông tin số (1.1–1.3)", score: d1, fix: "Thực hành kiểm chứng nguồn tin (.edu.vn/.gov.vn), trích dẫn nguồn chuẩn xác và sắp xếp kho học liệu khoa học."},
         {name: "Miền 2: Giao tiếp & Hợp tác chuyên môn số (2.1–2.6)", score: d2, fix: "Xây dựng cây thư mục học liệu đám mây có cấu trúc và sử dụng Google Docs/Padlet để đồng biên soạn tài liệu cùng đồng nghiệp/nhóm học tập."},
         {name: "Miền 3: Sáng tạo học liệu & Tổ chức tiết dạy số (3.1–3.4)", score: d3, fix: "Chuyển từ slide chữ tĩnh sang bài giảng tương tác bằng Canva, nhúng câu hỏi Quizizz/Padlet hoặc mô phỏng PhET để học sinh tương tác trực tiếp."},
+        {name: "Miền 4: An toàn & Bảo vệ Dữ liệu cá nhân số (4.1–4.4)", score: d4, fix: "Bật xác thực 2 lớp (2FA), cài đặt phân quyền Google Drive chặt chẽ, nhận diện email lừa đảo và tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15."},
         {name: "Miền 5: Kiểm tra đánh giá số & Cá nhân hóa người học (5.1–5.4)", score: d5, fix: "Sử dụng thống kê câu hỏi sai nhiều nhất trên Google Forms/Quizizz để chia học sinh thành 3 nhóm và giao bài tập bổ trợ tự động theo sức học."},
         {name: "Miền 6: Ứng dụng Trí tuệ nhân tạo AI có trách nhiệm (6.1–6.3)", score: d6, fix: "Áp dụng công thức Prompt 4 bước (Vai trò + Bối cảnh lớp + Nhiệm vụ + Ràng buộc bảo mật), luôn kiểm chứng lại kiến thức AI sinh ra và tuyệt đối không dán dữ liệu cá nhân học sinh lên AI."}
       ];
@@ -888,11 +1011,18 @@
       }
     }
 
-    function updateAhpWeights() {
+    function updateAhpWeights(fromPreset = false) {
       const sliders = document.querySelectorAll('.ahp-slider');
       let vals = Array.from(sliders).map(s => parseFloat(s.value));
       let total = vals.reduce((a, b) => a + b, 0);
       let weights = vals.map(v => v / total);
+
+      if (!fromPreset) {
+        document.querySelectorAll('.role-chip').forEach(b => b.classList.remove('active'));
+        const badge = document.getElementById('ahpStatusBadge');
+        badge.textContent = 'Chế độ mô phỏng tùy chỉnh (Không phải CR cố định)';
+        badge.className = 'badge badge-amber';
+      }
 
       weights.forEach((w, idx) => {
         document.getElementById('wLabel' + idx).textContent = (w * 100).toFixed(1) + '%';
@@ -909,10 +1039,20 @@
       });
       document.getElementById('kpiAhpMean').innerHTML =
         (sumAll / rows.length).toFixed(3) + ' <span style="font-size:14px;font-weight:600;color:#64748b">/ 5.00</span>';
+
+      // Cập nhật đồng bộ cột Điểm AHP trong danh sách cán bộ theo trọng số hiện tại
+      document.querySelectorAll('.staff-ahp-cell').forEach(cell => {
+        const idx = parseInt(cell.getAttribute('data-staff-idx'), 10);
+        const sc = staffProfiles[idx].scores;
+        let wScore = 0;
+        for (let i = 0; i < 5; i++) wScore += sc[i] * weights[i];
+        cell.textContent = wScore.toFixed(2);
+      });
     }
 
     // Khởi tạo biểu đồ ngay khi tải trang
     window.addEventListener('DOMContentLoaded', () => {
+      updateAhpWeights(true);
       selectStaff(0, document.querySelector('.staff-row'));
       renderLearnerDiagnosis();
     });
