@@ -88,9 +88,14 @@ python3 scripts/check_quality_gates.py
 # 5. Chạy bộ Unit Tests
 python3 -m unittest discover -s tests -v
 
-# 6. Khởi chạy Web App 2 Phân hệ (mở tại http://localhost:8080)
+# 6. Khởi chạy Web App 2 Cổng tách biệt (/admin và /hocvien)
 python3 app/server.py
+
+# 7. Khởi chạy như Ứng dụng Desktop độc lập (Offline + SQLite)
+./run_app.sh        # Hoặc run_app.bat trên Windows
 ```
+
+> 📖 Xem hướng dẫn đưa Web lên mạng & gắn tên miền riêng tại [docs/DEPLOY_VA_TEN_MIEN.md](docs/DEPLOY_VA_TEN_MIEN.md) (`Dockerfile` & `render.yaml` đã tích hợp sẵn).
 
 ---
 
