@@ -98,3 +98,16 @@ LỚP XUYÊN SUỐT
 | **Giai đoạn 3 — MVP phần mềm** | Backend API, UI 2 phân hệ, đánh giá, kết quả, lộ trình học, khiếu nại & bảo mật | `feat/web-api`, `feat/web-ui`, `feat/privacy-engineering`, `feat/human-review` | Chống IDOR, $n\ge 5$ + suppression, luồng khiếu nại hoạt động |
 | **Giai đoạn 4 — AI & phân tích nâng cao** | MIRT/CAT 5 miền, RAG pháp quy có quản lý hiệu lực, Criterion ML, Dashboard | `feat/mirt-cat`, `feat/rag-security`, `feat/criterion-ml`, `feat/analytics-dashboard` | CAT cân bằng 5 miền $\le 15$ phút; RAG từ chối đúng khi thiếu nguồn |
 | **Giai đoạn 5 — Đánh giá & triển khai** | Kiểm định ngoài mẫu, load test, pentest, đo tác động bồi dưỡng, vận hành | `feat/production-ops`, `feat/impact-evaluation`, `docs/paper-repro` | Có AI kill-switch, DR/RPO/RTO, tái lập toàn bộ bằng 1 lệnh |
+
+---
+
+## 5. Tham chiếu Mã nguồn mở & Chính sách Giấy phép (Open-Source References)
+
+| Dự án tham chiếu | Phần học hỏi / tích hợp | Giấy phép | Nguyên tắc áp dụng |
+|---|---|---|---|
+| **HRPulsar** (`github.com/HRPulsar/hrpulsar`) | Kiến trúc SaaS quản lý năng lực phân cấp, Sidebar 4 phân hệ, IDP | `AGPL-3.0` | **Chỉ học bố cục UI/UX & luồng nghiệp vụ**, tự viết mã nguồn sạch (không copy code AGPL) |
+| **Skima** (`github.com/henfrydls/Skima`) | Skills Matrix, Heatmap, biểu đồ khoảng cách năng lực | `MIT` | Học thiết kế bảng khoảng cách & tiến bộ theo thời gian |
+| **CaSS** (`github.com/cassproject/CASS`) | Mô hình dữ liệu khung năng lực, chỉ báo, minh chứng | `Apache-2.0` | Tham khảo cấu trúc cây khung năng lực 5 nhóm – 21 chỉ báo |
+| **catsim** (`github.com/douglasrizzo/catsim`) | Thuật toán CAT chọn câu hỏi & điều kiện dừng | `BSD-3-Clause` | Đối chiếu chuẩn hóa mô-đun `src/irt.py` |
+| **ViLeXa** (`github.com/trtkiet/ViLeXa`) | Hybrid RAG pháp quy tiếng Việt, trích dẫn điều khoản | `MIT` | Tham khảo kiến trúc cho nhánh `feat/ai-advisor-rag` |
+| **AHPy** (`github.com/PhilipGriffith/AHPy`) | Thuật toán AHP chuẩn Python | `MIT` | Tham khảo kiểm thử đối chiếu với `src/ahp.py` |
