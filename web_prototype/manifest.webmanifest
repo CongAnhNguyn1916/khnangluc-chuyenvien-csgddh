@@ -1,0 +1,17 @@
+{
+  "name": "Hệ thống Năng lực CSGD ĐH",
+  "short_name": "Năng lực ĐH",
+  "description": "Đánh giá, Chẩn đoán Thiếu sót & AI Cố vấn Lộ trình Năng lực Chuyên viên Hành chính & Năng lực số",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

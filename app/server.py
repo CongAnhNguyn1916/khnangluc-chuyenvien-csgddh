@@ -30,6 +30,9 @@ ROLES_PATH = os.path.join(PROJ_ROOT, "configs", "job_role_profiles.yaml")
 HOME_PATH = os.path.join(PROJ_ROOT, "web_prototype", "portal_home.html")
 ADMIN_PATH = os.path.join(PROJ_ROOT, "web_prototype", "admin.html")
 LEARNER_PATH = os.path.join(PROJ_ROOT, "web_prototype", "learner.html")
+MANIFEST_PATH = os.path.join(PROJ_ROOT, "web_prototype", "manifest.webmanifest")
+SW_PATH = os.path.join(PROJ_ROOT, "web_prototype", "sw.js")
+ICON_PATH = os.path.join(PROJ_ROOT, "web_prototype", "icon.svg")
 
 STORE = DualPortalStore(os.path.join(PROJ_ROOT, "storage"))
 
@@ -45,14 +48,17 @@ def load_roles():
 
 
 class CompetencyAppHandler(BaseHTTPRequestHandler):
-    def _send_html(self, file_path: str):
+    def _send_file(self, file_path: str, content_type: str):
         with open(file_path, "rb") as f:
-            html = f.read()
+            data = f.read()
         self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(html)))
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
         self.end_headers()
-        self.wfile.write(html)
+        self.wfile.write(data)
+
+    def _send_html(self, file_path: str):
+        self._send_file(file_path, "text/html; charset=utf-8")
 
     def _send_json(self, payload: dict, status: int = 200, set_cookie: str = None):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -85,6 +91,12 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
             self._send_html(ADMIN_PATH)
         elif path in ("/hocvien", "/hocvien/"):
             self._send_html(LEARNER_PATH)
+        elif path == "/manifest.webmanifest":
+            self._send_file(MANIFEST_PATH, "application/manifest+json; charset=utf-8")
+        elif path == "/sw.js":
+            self._send_file(SW_PATH, "application/javascript; charset=utf-8")
+        elif path == "/icon.svg":
+            self._send_file(ICON_PATH, "image/svg+xml")
         elif path == "/api/model":
             self._send_json(load_model())
         elif path == "/api/roles":
