@@ -217,7 +217,10 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                 advice = advise_he_staff(scores, ahp_w)
                 self._send_json({"prediction": pred, "advice": advice})
             else:
-                pred = predict_competency_class(model["digital_competency_3456_model"]["level_classifier"], scores)
+                teacher_model = model.get("digital_competency_3456_appendix_model") or model.get(
+                    "digital_competency_3456_model"
+                )
+                pred = predict_competency_class(teacher_model["level_classifier"], scores)
                 advice = advise_teacher_or_student(scores)
                 self._send_json({"prediction": pred, "advice": advice})
         else:

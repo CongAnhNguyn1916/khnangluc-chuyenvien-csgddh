@@ -27,6 +27,20 @@ class TestDesktopAndPWA(unittest.TestCase):
             with urllib.request.urlopen(base + "/icon.svg") as r:
                 self.assertEqual(r.status, 200)
                 self.assertIn("<svg", r.read().decode("utf-8"))
+            for role, scores in [
+                ("he_admin", [4.0, 3.8, 2.5, 3.2, 4.3]),
+                ("teacher", [3.8, 3.6, 2.7, 3.8, 2.9, 1.8]),
+            ]:
+                req = urllib.request.Request(
+                    base + "/api/predict",
+                    data=json.dumps({"role": role, "scores": scores}).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req) as r:
+                    self.assertEqual(r.status, 200)
+                    payload = json.loads(r.read().decode("utf-8"))
+                    self.assertIn("prediction", payload)
+                    self.assertIn("advice", payload)
         finally:
             srv.shutdown()
             srv.server_close()
