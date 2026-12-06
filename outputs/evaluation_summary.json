@@ -103,6 +103,138 @@
     "perm_p_value": 0.0196,
     "n_permutations": 50
   },
+  "vn_student_mlp_demo": {
+    "mlp_r2": 0.6274,
+    "mlp_rmse": 0.4782,
+    "hidden_sizes": [
+      16,
+      8
+    ],
+    "epochs": 45
+  },
+  "vn_student_eda_and_dif": {
+    "n_rows": 789,
+    "n_complete_rows": 789,
+    "missing_rate_pct": 0.0,
+    "scale_stats": {
+      "PU": {
+        "n": 789,
+        "mean": 3.6677,
+        "std": 0.8036,
+        "cronbach_alpha": 0.8826,
+        "mcdonalds_omega": 0.8826
+      },
+      "PEOU": {
+        "n": 789,
+        "mean": 3.629,
+        "std": 0.7997,
+        "cronbach_alpha": 0.839,
+        "mcdonalds_omega": 0.839
+      },
+      "SE": {
+        "n": 789,
+        "mean": 3.5653,
+        "std": 0.8223,
+        "cronbach_alpha": 0.8788,
+        "mcdonalds_omega": 0.8788
+      },
+      "ATT": {
+        "n": 789,
+        "mean": 3.6493,
+        "std": 0.8311,
+        "cronbach_alpha": 0.8446,
+        "mcdonalds_omega": 0.8446
+      },
+      "FC": {
+        "n": 789,
+        "mean": 3.4214,
+        "std": 0.8611,
+        "cronbach_alpha": 0.8377,
+        "mcdonalds_omega": 0.8377
+      },
+      "BI": {
+        "n": 789,
+        "mean": 3.5574,
+        "std": 0.7902,
+        "cronbach_alpha": 0.888,
+        "mcdonalds_omega": 0.888
+      }
+    },
+    "gender_dif_checks": [
+      {
+        "item_key": "edu_PU1",
+        "ref_group": "Nữ",
+        "focal_group": "Nam",
+        "strata_checked": 3,
+        "mean_abs_diff": 0.1974,
+        "dif_flagged": false
+      },
+      {
+        "item_key": "edu_SE1",
+        "ref_group": "Nữ",
+        "focal_group": "Nam",
+        "strata_checked": 3,
+        "mean_abs_diff": 0.037,
+        "dif_flagged": false
+      },
+      {
+        "item_key": "edu_BI1",
+        "ref_group": "Nữ",
+        "focal_group": "Nam",
+        "strata_checked": 3,
+        "mean_abs_diff": 0.2135,
+        "dif_flagged": false
+      }
+    ]
+  },
+  "retrieval_benchmark_legal_crosswalk": {
+    "k": 5,
+    "n_corpus": 8,
+    "n_queries": 8,
+    "bm25": {
+      "mrr_at_k": 1.0,
+      "recall_at_k": 1.0
+    },
+    "char_tfidf_semantic": {
+      "mrr_at_k": 1.0,
+      "recall_at_k": 1.0
+    }
+  },
+  "power_analysis_simulation": {
+    "effect_r": 0.2,
+    "alpha": 0.05,
+    "target_power": 0.8,
+    "n_simulations_per_n": 100,
+    "power_by_n": {
+      "100": 0.56,
+      "200": 0.79,
+      "300": 0.96,
+      "400": 0.98,
+      "500": 0.99,
+      "600": 1.0
+    },
+    "recommended_min_n": 300
+  },
+  "angoff_standard_setting_template": {
+    "Bac_2_Co_ban": {
+      "cut_proportion": 0.56,
+      "cut_scale_5": 3.24,
+      "sd": 0.0308,
+      "n_judges": 5
+    },
+    "Bac_3_Thanh_thao": {
+      "cut_proportion": 0.75,
+      "cut_scale_5": 4.0,
+      "sd": 0.0224,
+      "n_judges": 5
+    },
+    "Bac_4_Chuyen_gia": {
+      "cut_proportion": 0.872,
+      "cut_scale_5": 4.488,
+      "sd": 0.0192,
+      "n_judges": 5
+    }
+  },
   "irt_cat_simulation_demo": {
     "true_theta": 0.8,
     "theta_hat": 0.7559,

@@ -9,6 +9,9 @@ import sqlite3
 import time
 from typing import Dict, List, Optional
 
+from src.fairness import apply_privacy_suppression
+from src.psychometrics import mean
+
 SESSION_TTL_SECONDS = 7 * 24 * 3600
 
 
@@ -213,6 +216,51 @@ class DualPortalStore:
                 (staff_id, requested_by, note, now),
             )
             return {"id": cur.lastrowid, "staff_id": staff_id, "status": "pending_review", "created_at": now}
+
+    def list_appeals(self, limit: int = 20) -> List[Dict]:
+        with self._connect(self.admin_db_path) as conn:
+            rows = conn.execute(
+                "SELECT id, staff_id, requested_by, note, status, created_at FROM appeals ORDER BY id DESC LIMIT ?",
+                (int(limit),),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def get_live_unit_analytics(self, min_group_size: int = 5) -> Dict:
+        with self._connect(self.learner_db_path) as conn:
+            rows = conn.execute(
+                """
+                SELECT a.unit, s.avg_score
+                FROM assessments s
+                JOIN accounts a ON a.id = s.account_id
+                """
+            ).fetchall()
+
+        unit_scores: Dict[str, List[float]] = {}
+        for r in rows:
+            unit_name = (r["unit"] or "Chưa phân đơn vị").strip()
+            unit_scores.setdefault(unit_name, []).append(float(r["avg_score"]))
+
+        unit_counts = {u: len(vals) for u, vals in unit_scores.items()}
+        suppression = apply_privacy_suppression(unit_counts, min_group_size=min_group_size)
+        units_out = []
+        for u, cnt in unit_counts.items():
+            visible_cnt = suppression["display_counts"][u]
+            is_suppressed = visible_cnt is None
+            units_out.append(
+                {
+                    "unit": u,
+                    "count": None if is_suppressed else visible_cnt,
+                    "avg_score": None if is_suppressed else round(mean(unit_scores[u]), 2),
+                    "suppressed": is_suppressed,
+                }
+            )
+        return {
+            "total_assessments": len(rows),
+            "min_group_size": min_group_size,
+            "primary_suppressed": suppression["primary_suppressed"],
+            "complementary_suppressed": suppression["complementary_suppressed"],
+            "units": units_out,
+        }
 
     def save_learner_assessment(self, account_id: int, avg_score: float, rank_label: str, scores: List[float]) -> Dict:
         now = int(time.time())

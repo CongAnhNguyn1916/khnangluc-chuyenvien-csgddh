@@ -116,6 +116,14 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                     "admin_accounts": STORE.list_accounts("admin"),
                     "learner_accounts": STORE.list_accounts("learner"),
                 })
+        elif path == "/api/admin/analytics":
+            user = STORE.get_user_by_token("admin", self._get_cookie("admin_session"))
+            if not user:
+                self._send_json({"error": "Unauthorized"}, status=401)
+            else:
+                analytics = STORE.get_live_unit_analytics(min_group_size=5)
+                analytics["appeals"] = STORE.list_appeals(limit=20)
+                self._send_json(analytics)
         elif path == "/api/learner/me":
             user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
             if not user:

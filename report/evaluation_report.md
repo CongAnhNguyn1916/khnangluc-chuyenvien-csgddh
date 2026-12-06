@@ -30,7 +30,25 @@
 | `VN_HE_Students_AI_Perceived_Ease_Of_Use` | 789 | 3.629 | **0.8390** |
 | `VN_HE_Students_AI_Self_Efficacy` | 789 | 3.565 | **0.8788** |
 
-- **Demo Dự báo Tiêu chí (`BI` từ `PU, PEOU, SE, ATT, FC`, 5-Fold CV)**: Ridge $R^2 = `0.6702`$ vs. Dummy $R^2 = `-0.0051`$ | Kiểm định hoán vị ($N=50$): $p = `0.0196`$.
+- **So sánh Dự báo Tiêu chí (`BI` từ `PU, PEOU, SE, ATT, FC`, 5-Fold CV)**: Dummy $R^2 = `-0.0051`$ | Ridge $R^2 = `0.6702`$ (Permutation $p = `0.0196`$) | Neural MLP (`[16, 8]`) $R^2 = `0.6274`$ ($RMSE = `0.4782`$).
+- **EDA & Độ tin cậy ($\alpha$ vs. $\omega$)**: `n = 789`, missing = `0.0%`.
 
-## 4. Kiểm thử Thuật toán Đánh giá Thích ứng IRT 2PL & CAT (`src/irt.py`)
-- **Mô phỏng kiểm thử thuật toán (30 câu, $\theta_{\text{thực}} = 0.8$)**: Dùng **20/30** câu hỏi, ước lượng $\hat{\theta} = `0.7559`$ ($SE = `0.3484`$).
+| Cấu trúc (OSF `d2v5r`) | Mean | SD | Cronbach's $\alpha$ | McDonald's $\omega$ |
+| :--- | :---: | :---: | :---: | :---: |
+| `PU` | 3.668 | 0.804 | 0.8826 | **0.8826** |
+| `PEOU` | 3.629 | 0.800 | 0.8390 | **0.8390** |
+| `SE` | 3.565 | 0.822 | 0.8788 | **0.8788** |
+| `ATT` | 3.649 | 0.831 | 0.8446 | **0.8446** |
+| `FC` | 3.421 | 0.861 | 0.8377 | **0.8377** |
+| `BI` | 3.557 | 0.790 | 0.8880 | **0.8880** |
+- **Kiểm tra DIF theo giới tính (`Nam` vs. `Nữ`)**: `edu_PU1` ($\Delta=0.1974$, flagged=`False`), `edu_SE1` ($\Delta=0.037$, flagged=`False`), `edu_BI1` ($\Delta=0.2135$, flagged=`False`).
+
+## 4. Benchmark Truy hồi Pháp quy & Ánh xạ Ngữ nghĩa (`src/semantic_crosswalk.py`)
+- **Tập đối chuẩn (8 truy vấn / 8 văn bản-khung)**:
+  - BM25 Baseline: `MRR@5 = 1.0`, `Recall@5 = 1.0`
+  - Char-Ngram TF-IDF Cosine: `MRR@5 = 1.0`, `Recall@5 = 1.0`
+
+## 5. IRT/CAT, Power Analysis & Angoff Template
+- **Mô phỏng CAT 1PL/2PL (30 câu, $\theta_{\text{thực}} = 0.8$)**: Dùng **20/30** câu hỏi, ước lượng $\hat{\theta} = `0.7559`$ ($SE = `0.3484`$).
+- **Monte Carlo Power Analysis ($r=0.2$, $\alpha=0.05$, target=0.8)**: `recommended_min_n = 300` (`power_by_n`: `{'100': 0.56, '200': 0.79, '300': 0.96, '400': 0.98, '500': 0.99, '600': 1.0}`).
+- **Mẫu quy đổi Angoff (minh họa phương pháp, chờ chấm chuyên gia thật)**: Bậc 2 = `3.24/5.0`, Bậc 3 = `4.0/5.0`, Bậc 4 = `4.488/5.0`.

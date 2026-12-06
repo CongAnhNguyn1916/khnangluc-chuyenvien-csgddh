@@ -12,11 +12,18 @@ if PROJ_ROOT not in sys.path:
     sys.path.insert(0, PROJ_ROOT)
 
 from src.criterion import k_fold_r2_and_permutation_test
+from src.eda_and_power import (
+    compute_angoff_cut_scores,
+    run_real_vn_eda_and_dif,
+    simulate_power_analysis,
+)
 from src.irt import simulate_cat_session
+from src.neural_mlp import evaluate_mlp_cv
 from src.psychometrics import mean
+from src.semantic_crosswalk import run_retrieval_benchmark
 
 
-def _run_vn_student_criterion_demo():
+def _run_vn_student_criterion_and_mlp_demo():
     csv_path = os.path.join(
         PROJ_ROOT,
         "datasets",
@@ -24,7 +31,7 @@ def _run_vn_student_criterion_demo():
         "VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv",
     )
     if not os.path.exists(csv_path):
-        return None
+        return None, None, None
 
     groups = {
         "PU": [f"edu_PU{i}" for i in range(1, 6)],
@@ -48,8 +55,11 @@ def _run_vn_student_criterion_demo():
                 continue
 
     if len(X) < 30:
-        return None
-    return k_fold_r2_and_permutation_test(X, y, n_splits=5, n_perm=50, l2=1.0, seed=42)
+        return None, None, None
+    crit = k_fold_r2_and_permutation_test(X, y, n_splits=5, n_perm=50, l2=1.0, seed=42)
+    mlp = evaluate_mlp_cv(X, y, n_splits=5, hidden_sizes=(16, 8), lr=0.01, epochs=45, l2=1e-3, seed=42)
+    eda_dif = run_real_vn_eda_and_dif(csv_path)
+    return crit, mlp, eda_dif
 
 
 def _run_irt_cat_demo():
@@ -73,8 +83,17 @@ def main():
 
     he_clf = model["he_admin_model"]["tier_classifier"]
     ahp = model["ahp_model"]
-    criterion_demo = _run_vn_student_criterion_demo()
+    criterion_demo, mlp_demo, eda_dif_demo = _run_vn_student_criterion_and_mlp_demo()
     cat_demo = _run_irt_cat_demo()
+    retrieval_bench = run_retrieval_benchmark(k=5)
+    power_demo = simulate_power_analysis(effect_r=0.20, alpha=0.05, target_power=0.80, n_sim=100, seed=42)
+    angoff_template = compute_angoff_cut_scores(
+        {
+            "Bac_2_Co_ban": [0.55, 0.58, 0.52, 0.60, 0.55],
+            "Bac_3_Thanh_thao": [0.74, 0.72, 0.75, 0.78, 0.76],
+            "Bac_4_Chuyen_gia": [0.88, 0.85, 0.90, 0.86, 0.87],
+        }
+    )
 
     summary = {
         "is_synthetic_demo": True,
@@ -84,6 +103,11 @@ def main():
         "he_clusters_demo": model["he_admin_model"]["kmeans_profiles"]["profiles"],
         "vietnam_student_ai_reference": model.get("vietnam_student_ai_reference", {}),
         "vn_student_criterion_demo": criterion_demo,
+        "vn_student_mlp_demo": mlp_demo,
+        "vn_student_eda_and_dif": eda_dif_demo,
+        "retrieval_benchmark_legal_crosswalk": retrieval_bench,
+        "power_analysis_simulation": power_demo,
+        "angoff_standard_setting_template": angoff_template,
         "irt_cat_simulation_demo": cat_demo,
     }
 
@@ -123,16 +147,40 @@ def main():
     for sc in model.get("vietnam_student_ai_reference", {}).get("AI_Acceptance_HE_Vietnam_Students_Reference", []):
         lines.append(f"| `{sc['scale']}` | {sc['n']} | {sc['mean']:.3f} | **{sc['alpha']:.4f}** |")
 
-    if criterion_demo:
+    if criterion_demo and mlp_demo:
         lines += [
             "",
-            f"- **Demo Dự báo Tiêu chí (`BI` từ `PU, PEOU, SE, ATT, FC`, 5-Fold CV)**: Ridge $R^2 = `{criterion_demo['ridge_r2']}`$ vs. Dummy $R^2 = `{criterion_demo['dummy_r2']}`$ | Kiểm định hoán vị ($N={criterion_demo['n_permutations']}$): $p = `{criterion_demo['perm_p_value']}`$.",
+            f"- **So sánh Dự báo Tiêu chí (`BI` từ `PU, PEOU, SE, ATT, FC`, 5-Fold CV)**: Dummy $R^2 = `{criterion_demo['dummy_r2']}`$ | Ridge $R^2 = `{criterion_demo['ridge_r2']}`$ (Permutation $p = `{criterion_demo['perm_p_value']}`$) | Neural MLP (`{mlp_demo['hidden_sizes']}`) $R^2 = `{mlp_demo['mlp_r2']}`$ ($RMSE = `{mlp_demo['mlp_rmse']}`$).",
         ]
+
+    if eda_dif_demo:
+        lines += [
+            f"- **EDA & Độ tin cậy ($\\alpha$ vs. $\\omega$)**: `n = {eda_dif_demo['n_rows']}`, missing = `{eda_dif_demo['missing_rate_pct']}%`.",
+            "",
+            "| Cấu trúc (OSF `d2v5r`) | Mean | SD | Cronbach's $\\alpha$ | McDonald's $\\omega$ |",
+            "| :--- | :---: | :---: | :---: | :---: |",
+        ]
+        for sname, svals in eda_dif_demo["scale_stats"].items():
+            lines.append(
+                f"| `{sname}` | {svals['mean']:.3f} | {svals['std']:.3f} | {svals['cronbach_alpha']:.4f} | **{svals['mcdonalds_omega']:.4f}** |"
+            )
+        dif_summary = ", ".join(
+            f"`{d['item_key']}` ($\\Delta={d['mean_abs_diff']}$, flagged=`{d['dif_flagged']}`)"
+            for d in eda_dif_demo["gender_dif_checks"]
+        )
+        lines.append(f"- **Kiểm tra DIF theo giới tính (`Nam` vs. `Nữ`)**: {dif_summary}.")
 
     lines += [
         "",
-        "## 4. Kiểm thử Thuật toán Đánh giá Thích ứng IRT 2PL & CAT (`src/irt.py`)",
-        f"- **Mô phỏng kiểm thử thuật toán (30 câu, $\\theta_{{\\text{{thực}}}} = {cat_demo['true_theta']}$)**: Dùng **{cat_demo['n_items_used']}/{cat_demo['item_bank_size']}** câu hỏi, ước lượng $\\hat{{\\theta}} = `{cat_demo['theta_hat']}`$ ($SE = `{cat_demo['se']}`$).",
+        "## 4. Benchmark Truy hồi Pháp quy & Ánh xạ Ngữ nghĩa (`src/semantic_crosswalk.py`)",
+        f"- **Tập đối chuẩn ({retrieval_bench['n_queries']} truy vấn / {retrieval_bench['n_corpus']} văn bản-khung)**:",
+        f"  - BM25 Baseline: `MRR@{retrieval_bench['k']} = {retrieval_bench['bm25']['mrr_at_k']}`, `Recall@{retrieval_bench['k']} = {retrieval_bench['bm25']['recall_at_k']}`",
+        f"  - Char-Ngram TF-IDF Cosine: `MRR@{retrieval_bench['k']} = {retrieval_bench['char_tfidf_semantic']['mrr_at_k']}`, `Recall@{retrieval_bench['k']} = {retrieval_bench['char_tfidf_semantic']['recall_at_k']}`",
+        "",
+        "## 5. IRT/CAT, Power Analysis & Angoff Template",
+        f"- **Mô phỏng CAT 1PL/2PL (30 câu, $\\theta_{{\\text{{thực}}}} = {cat_demo['true_theta']}$)**: Dùng **{cat_demo['n_items_used']}/{cat_demo['item_bank_size']}** câu hỏi, ước lượng $\\hat{{\\theta}} = `{cat_demo['theta_hat']}`$ ($SE = `{cat_demo['se']}`$).",
+        f"- **Monte Carlo Power Analysis ($r={power_demo['effect_r']}$, $\\alpha={power_demo['alpha']}$, target={power_demo['target_power']})**: `recommended_min_n = {power_demo['recommended_min_n']}` (`power_by_n`: `{power_demo['power_by_n']}`).",
+        f"- **Mẫu quy đổi Angoff (minh họa phương pháp, chờ chấm chuyên gia thật)**: Bậc 2 = `{angoff_template['Bac_2_Co_ban']['cut_scale_5']}/5.0`, Bậc 3 = `{angoff_template['Bac_3_Thanh_thao']['cut_scale_5']}/5.0`, Bậc 4 = `{angoff_template['Bac_4_Chuyen_gia']['cut_scale_5']}/5.0`.",
     ]
 
     report_path = os.path.join(PROJ_ROOT, "report", "evaluation_report.md")

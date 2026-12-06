@@ -262,6 +262,19 @@
             <div class="slider-row"><div class="slider-top"><span>5. Đạo đức công vụ (GRP5)</span><span id="wLabel4">11.2%</span></div><input type="range" min="5" max="50" value="11" oninput="updateAhpWeights(false)" class="ahp-slider" /></div>
           </div>
         </div>
+
+        <div class="card" style="margin-top:20px;margin-bottom:0;">
+          <div class="card-header">
+            <h3>📡 Dữ liệu Thực tế từ Kho /hocvien (Áp dụng Ẩn danh 2 lớp n ≥ 5)</h3>
+            <span class="badge badge-green" id="liveAnalyticsBadge">Đang đồng bộ SQLite...</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Đơn vị</th><th>Số bài làm</th><th>Điểm TB</th><th>Trạng thái ẩn danh</th></tr></thead>
+              <tbody id="liveAnalyticsBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- MỤC 2: CÂY KHUNG NĂNG LỰC 5 NHÓM - 21 CHỈ BÁO (HỌC TỪ CASS / HRPULSAR) -->
@@ -303,6 +316,19 @@
               <div class="radar-wrap"><svg id="adminRadarSvg" viewBox="0 0 460 290" style="width:100%;max-width:440px;height:auto;overflow:visible;"></svg></div>
               <div class="ai-advice-box" id="aiStaffAdviceBox"></div>
             </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>📩 Danh sách Yêu cầu Rà soát / Khiếu nại (Human Review DB)</h3>
+            <span class="badge badge-blue">Lưu tại admin_portal.db</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mã HS</th><th>Người đề nghị</th><th>Nội dung</th><th>Trạng thái</th></tr></thead>
+              <tbody id="liveAppealsBody"></tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -372,6 +398,7 @@
         selectStaff(0, document.querySelector('.staff-row'));
         renderFrameworkTree();
         loadIssuedAccounts();
+        loadLiveAnalytics();
       } else {
         document.getElementById('loginView').style.display = 'flex';
         document.getElementById('appView').style.display = 'none';
@@ -543,6 +570,36 @@
       });
     }
 
+    async function loadLiveAnalytics() {
+      const res = await fetch('/api/admin/analytics');
+      if (!res.ok) return;
+      const data = await res.json();
+      document.getElementById('liveAnalyticsBadge').textContent = `Tổng bài làm thật: ${data.total_assessments}`;
+      const tbody = document.getElementById('liveAnalyticsBody');
+      if (!data.units || data.units.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Chưa có bài tự đánh giá nào được lưu từ cổng /hocvien.</td></tr>';
+      } else {
+        tbody.innerHTML = data.units.map(u => `
+          <tr>
+            <td><strong>${u.unit}</strong></td>
+            <td>${u.suppressed ? '<em>Ẩn (n &lt; 5 / bổ sung)</em>' : u.count}</td>
+            <td>${u.suppressed ? '<em>Ẩn để chống suy ngược</em>' : `<strong>${u.avg_score} / 5.00</strong>`}</td>
+            <td><span class="badge ${u.suppressed ? 'badge-amber' : 'badge-green'}">${u.suppressed ? 'Đã ẩn danh' : 'Đủ ngưỡng hiển thị'}</span></td>
+          </tr>
+        `).join('');
+      }
+      const abody = document.getElementById('liveAppealsBody');
+      if (abody) {
+        if (!data.appeals || data.appeals.length === 0) {
+          abody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Chưa có yêu cầu rà soát nào.</td></tr>';
+        } else {
+          abody.innerHTML = data.appeals.map(a => `
+            <tr><td><strong>${a.staff_id}</strong></td><td>${a.requested_by}</td><td>${a.note}</td><td><span class="badge badge-amber">${a.status}</span></td></tr>
+          `).join('');
+        }
+      }
+    }
+
     async function submitAppeal(staffId) {
       const res = await fetch('/api/admin/appeals', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -552,6 +609,7 @@
       if (res.ok && toast) {
         toast.textContent = `✅ Đã lưu yêu cầu rà soát hồ sơ ${staffId} vào admin_portal.db (Human Review).`;
         toast.style.display = 'block';
+        loadLiveAnalytics();
       }
     }
 
