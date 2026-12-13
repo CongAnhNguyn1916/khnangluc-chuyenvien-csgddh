@@ -56,6 +56,10 @@ DEFAULT_GOLD_QUERIES = [
     {"query": "ánh xạ DigComp sang kỹ năng nghề nghiệp ESCO", "expected_id": "DIGCOMP-3.0"},
     {"query": "quản lý hồ sơ sinh viên và quy chế đào tạo tín chỉ", "expected_id": "LUAT-GDDH"},
     {"query": "chuẩn hóa soạn thảo tờ trình và lưu trữ văn bản ISO", "expected_id": "ISO-9001-HE"},
+    {"query": "làm sao để xin phép trước khi gửi thông tin học viên ra máy chủ nước ngoài", "expected_id": "91/2025/QH15"},
+    {"query": "tắt ngay chatbot khi phát hiện trả lời sai nghiêm trọng", "expected_id": "142/2026/ND-CP"},
+    {"query": "soạn bài giảng điện tử và bảo vệ tài khoản học sinh", "expected_id": "3456/BGDDT-GDPT"},
+    {"query": "công nhận tín chỉ và chuẩn đầu ra của sinh viên đại học", "expected_id": "LUAT-GDDH"},
 ]
 
 

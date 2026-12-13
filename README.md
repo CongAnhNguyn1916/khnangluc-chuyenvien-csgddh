@@ -64,7 +64,10 @@ Dự án xây dựng khung mã nguồn, cấu trúc dữ liệu, bộ công cụ
 ├── .github/workflows/ci.yml                 # GitHub Actions CI chạy tự động các cổng kiểm tra
 ├── CITATION.cff & LICENSE                   # Siêu dữ liệu trích dẫn khoa học & Giấy phép MIT
 ├── web_prototype/
-│   └── index.html                           # Giao diện Web 2 Phân hệ (Demo minh họa)
+│   ├── portal_home.html                     # Trang chọn cổng (/admin và /hocvien)
+│   ├── admin.html                           # Cổng Quản trị Phòng Đào tạo / TCCB (Sidebar 4 mục)
+│   ├── learner.html                         # Cổng Tự đánh giá Sinh viên / Giáo viên + Biểu đồ xu hướng & AI Thầy/Cô
+│   └── manifest.webmanifest & sw.js         # Cấu hình PWA cài đặt dạng ứng dụng
 └── requirements.txt                         # Danh sách thư viện phụ thuộc (PyYAML)
 ```
 

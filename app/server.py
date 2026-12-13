@@ -22,7 +22,7 @@ if PROJ_ROOT not in sys.path:
     sys.path.insert(0, PROJ_ROOT)
 
 from app.auth_store import DualPortalStore
-from src.advisor import advise_he_staff, advise_teacher_or_student
+from src.advisor import advise_he_staff, advise_semester_trend, advise_teacher_or_student
 from src.classifier import predict_competency_class
 
 MODEL_PATH = os.path.join(PROJ_ROOT, "models", "trained_competency_model.json")
@@ -135,7 +135,9 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
             if not user:
                 self._send_json({"error": "Unauthorized"}, status=401)
             else:
-                self._send_json({"items": STORE.list_learner_assessments(user["id"])})
+                items = STORE.list_learner_assessments(user["id"])
+                trend_advice = advise_semester_trend(list(reversed(items)), user.get("role_type", ""))
+                self._send_json({"items": items, "trend_advice": trend_advice})
         else:
             self._send_json({"error": "Not found"}, status=404)
 
@@ -213,8 +215,11 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                 float(data.get("avg_score", 0.0)),
                 data.get("rank_label", ""),
                 [float(x) for x in data.get("scores", [])],
+                term_label=data.get("term_label", "HK2 2026-2027"),
             )
-            self._send_json({"item": rec}, status=201)
+            items = STORE.list_learner_assessments(user["id"])
+            trend_advice = advise_semester_trend(list(reversed(items)), user.get("role_type", ""))
+            self._send_json({"item": rec, "trend_advice": trend_advice}, status=201)
         elif path == "/api/predict":
             model = load_model()
             role = data.get("role", "he_admin")

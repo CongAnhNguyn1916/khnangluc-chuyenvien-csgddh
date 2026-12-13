@@ -12,23 +12,54 @@ def compute_mcdonalds_omega(item_cols: List[List[float]]) -> float:
     if k < 2 or not item_cols[0]:
         return 0.0
     n = len(item_cols[0])
-    total_scores = [sum(item_cols[j][i] for j in range(k)) for i in range(n)]
-    tot_var = variance(total_scores)
-    if tot_var <= 1e-12:
+    if n < 2:
         return 0.0
 
-    item_vars = [variance(col) for col in item_cols]
-    cov_sum = 0.0
+    means = [mean(col) for col in item_cols]
+    cov = [[0.0] * k for _ in range(k)]
     for j in range(k):
-        mj = mean(item_cols[j])
-        for m in range(j + 1, k):
-            mm = mean(item_cols[m])
-            cov = sum((item_cols[j][i] - mj) * (item_cols[m][i] - mm) for i in range(n)) / max(1, n - 1)
-            cov_sum += 2.0 * max(0.0, cov)
+        for m in range(j, k):
+            c = sum((item_cols[j][i] - means[j]) * (item_cols[m][i] - means[m]) for i in range(n)) / (n - 1)
+            cov[j][m] = c
+            cov[m][j] = c
 
-    avg_cov = cov_sum / (k * (k - 1))
-    implied_common = (k ** 2) * avg_cov
-    omega = min(1.0, max(0.0, implied_common / (implied_common + sum(max(0.0, v - avg_cov) for v in item_vars) + 1e-12)))
+    item_vars = [max(1e-9, cov[j][j]) for j in range(k)]
+    if sum(item_vars) <= 1e-12:
+        return 0.0
+
+    communalities = [
+        min(0.95 * item_vars[j], max(0.05 * item_vars[j], max(abs(cov[j][m]) for m in range(k) if m != j)))
+        for j in range(k)
+    ]
+    loadings = [0.0] * k
+
+    for _ in range(15):
+        red = [[cov[j][m] if j != m else communalities[j] for m in range(k)] for j in range(k)]
+        vec = [1.0 / math.sqrt(k)] * k
+        eigval = 0.0
+        for _ in range(25):
+            nxt = [sum(red[j][m] * vec[m] for m in range(k)) for j in range(k)]
+            norm = math.sqrt(sum(x * x for x in nxt))
+            if norm <= 1e-12:
+                break
+            vec = [x / norm for x in nxt]
+            eigval = norm
+        if sum(vec) < 0.0:
+            vec = [-x for x in vec]
+        scale = math.sqrt(max(0.0, eigval))
+        for j in range(k):
+            lam = scale * vec[j]
+            max_lam = math.sqrt(0.99 * item_vars[j])
+            if lam > max_lam:
+                lam = max_lam
+            elif lam < -max_lam:
+                lam = -max_lam
+            loadings[j] = lam
+            communalities[j] = lam * lam
+
+    sum_lam_sq = sum(loadings) ** 2
+    sum_err = sum(max(1e-6, item_vars[j] - (loadings[j] ** 2)) for j in range(k))
+    omega = min(1.0, max(0.0, sum_lam_sq / (sum_lam_sq + sum_err + 1e-12)))
     return round(omega, 4)
 
 

@@ -118,3 +118,119 @@ def advise_teacher_or_student(scores: List[float], target: float = 4.0, gap_thre
             strengths.append({"code": k, "name": info["label"], "score": scores[i]})
     gaps.sort(key=lambda x: x["score"])
     return {"overall_mean": avg, "strengths": strengths, "priority_gaps": gaps}
+
+
+def advise_semester_trend(history_items: List[Dict], role_type: str = "Học sinh / Sinh viên") -> Dict:
+    keys = ["D1", "D2", "D3", "D4", "D5", "D6"]
+    role_lower = (role_type or "").lower()
+    is_student = ("sinh viên" in role_lower) or ("học sinh" in role_lower)
+    salutation = "em" if is_student else "Thầy/Cô"
+    mentor_title = "Thầy/Cô hướng dẫn" if is_student else "Cố vấn chuyên môn"
+
+    if not history_items:
+        return {
+            "trend": "initial",
+            "delta": 0.0,
+            "mentor_title": mentor_title,
+            "headline": f"Chào {salutation}, hãy hoàn thành bài đánh giá kỳ đầu tiên để thầy/cô vẽ biểu đồ theo dõi tiến bộ nhé!",
+            "mentor_message": (
+                f"Chỉ cần lưu một bài đánh giá ở dưới, {mentor_title} sẽ nhìn ra ngay điểm mạnh và điểm cần bù đắp của {salutation} qua từng học kỳ."
+            ),
+            "action_tips": [
+                "Trả lời trung thực 6 tình huống theo thói quen thực tế.",
+                "Bấm 'Lưu kết quả Kỳ này' để tạo mốc điểm đầu tiên trên biểu đồ.",
+                "Ưu tiên rèn 1 miền thấp nhất 15 phút mỗi ngày trong 2 tuần tới.",
+            ],
+        }
+
+    latest = history_items[-1]
+    latest_scores = latest.get("scores") or [latest.get("avg_score", 0.0)] * 6
+    weak_idx = min(range(len(latest_scores)), key=lambda i: latest_scores[i])
+    weak_info = GV_DOMAIN_RECOMMENDATIONS[keys[weak_idx]]
+
+    if len(history_items) == 1:
+        return {
+            "trend": "initial",
+            "delta": 0.0,
+            "mentor_title": mentor_title,
+            "headline": f"Đã có mốc khởi đầu kỳ {latest.get('term_label', 'hiện tại')} ({latest['avg_score']:.2f}/5.00)",
+            "mentor_message": (
+                f"Chào {salutation}, điểm nền của {salutation} ở kỳ {latest.get('term_label', 'đầu tiên')} là {latest['avg_score']:.2f}/5.00. "
+                f"Ở kỳ tới, {salutation} chỉ cần tập trung bồi đắp {weak_info['label']} (hiện {latest_scores[weak_idx]:.1f}/5.0) là đường biểu đồ sẽ đi lên rất rõ."
+            ),
+            "action_tips": [
+                weak_info["fix"],
+                f"Đặt mục tiêu tăng thêm +0.30 điểm trung bình ở kỳ tiếp theo.",
+                "Lưu kết quả cuối mỗi học kỳ để AI theo dõi đúng nhịp tiến bộ.",
+            ],
+        }
+
+    prev = history_items[-2]
+    prev_scores = prev.get("scores") or [prev.get("avg_score", 0.0)] * 6
+    delta = round(float(latest["avg_score"]) - float(prev["avg_score"]), 2)
+
+    diffs = [round(float(latest_scores[i]) - float(prev_scores[i]), 2) for i in range(min(len(latest_scores), len(prev_scores)))]
+    best_gain_idx = max(range(len(diffs)), key=lambda i: diffs[i])
+    worst_drop_idx = min(range(len(diffs)), key=lambda i: diffs[i])
+    gain_info = GV_DOMAIN_RECOMMENDATIONS[keys[best_gain_idx]]
+    drop_info = GV_DOMAIN_RECOMMENDATIONS[keys[worst_drop_idx]]
+
+    if delta > 0.05:
+        return {
+            "trend": "up",
+            "delta": delta,
+            "mentor_title": mentor_title,
+            "headline": f"Khuyến khích tích cực: {salutation.capitalize()} đã tăng +{delta:.2f} điểm so với {prev.get('term_label', 'kỳ trước')}!",
+            "mentor_message": (
+                f"{mentor_title} rất vui khi thấy đường năng lực của {salutation} đi lên từ {prev['avg_score']:.2f} lên {latest['avg_score']:.2f}/5.00 ở kỳ {latest.get('term_label', '')}. "
+                f"Tiến bộ rõ nét nhất là {gain_info['label']} ({diffs[best_gain_idx]:+.1f} điểm). "
+                + (
+                    f"Em hãy giữ vững nhịp học đều đặn này, đồng thời chú ý nâng thêm {weak_info['label']} ({latest_scores[weak_idx]:.1f}/5.0) để sớm chạm chuẩn NC1 nhé!"
+                    if is_student
+                    else f"Thầy/Cô hãy phát huy cách làm hiệu quả vừa qua và chia sẻ kinh nghiệm cho tổ chuyên môn, đồng thời gia cố nhẹ {weak_info['label']} ({latest_scores[weak_idx]:.1f}/5.0)."
+                )
+            ),
+            "action_tips": [
+                f"Giữ thói quen tốt đã giúp {gain_info['label']} bứt phá.",
+                f"Mục tiêu kế tiếp cho {weak_info['label']}: {weak_info['fix']}",
+                "Thử sức làm bài tình huống ở mức TC2/NC1 để khóa vững phong độ.",
+            ],
+        }
+
+    if delta < -0.05:
+        return {
+            "trend": "down",
+            "delta": delta,
+            "mentor_title": mentor_title,
+            "headline": f"Nhắc nhở ân cần: Phong độ kỳ {latest.get('term_label', '')} giảm {abs(delta):.2f} điểm — mình cùng chỉnh lại nhịp nhé",
+            "mentor_message": (
+                f"Chào {salutation}, nhìn trên biểu đồ từ {prev.get('term_label', 'kỳ trước')} ({prev['avg_score']:.2f}) sang kỳ {latest.get('term_label', '')} ({latest['avg_score']:.2f}), "
+                f"điểm chung có chùng xuống nhẹ, tập trung ở {drop_info['label']} ({diffs[worst_drop_idx]:+.1f} điểm). "
+                + (
+                    "Đừng nản lòng nhé em — ai cũng có giai đoạn bận thi cử hoặc ít thực hành nên tụt nhịp một chút. Chỉ cần ôn lại đúng phần đang hổng 15 phút mỗi ngày là em kéo đường điểm lên lại ngay."
+                    if is_student
+                    else "Điều này thường xảy ra khi khối lượng giảng dạy/hành chính tăng cao làm ít thời gian thực hành công cụ mới. Thầy/Cô chỉ cần dành 15 phút mỗi ngày làm quen lại đúng phần hụt dưới đây."
+                )
+            ),
+            "action_tips": [
+                f"Ưu tiên số 1 cho {drop_info['label']}: {drop_info['fix']}",
+                f"Ôn lại kiến thức nền ở {weak_info['label']} (hiện {latest_scores[weak_idx]:.1f}/5.0).",
+                "Thực hành lại sau 2 tuần và lưu mốc đánh giá mới để kiểm tra đường xu hướng bật tăng trở lại.",
+            ],
+        }
+
+    return {
+        "trend": "stable",
+        "delta": delta,
+        "mentor_title": mentor_title,
+        "headline": f"Phong độ ổn định ở mức {latest['avg_score']:.2f}/5.00 ({delta:+.2f} so với kỳ trước)",
+        "mentor_message": (
+            f"Chào {salutation}, biểu đồ qua hai kỳ gần nhất giữ mức ổn định ({prev['avg_score']:.2f} → {latest['avg_score']:.2f}/5.00). "
+            f"Để tạo bước nhảy vọt ở kỳ tới, {salutation} nên tập trung vào {weak_info['label']} (đang ở {latest_scores[weak_idx]:.1f}/5.0)."
+        ),
+        "action_tips": [
+            weak_info["fix"],
+            "Chuyển từ mức quen tay (CB2/TC1) sang thử thách tình huống nâng cao hơn.",
+            "Đặt mục tiêu rõ ràng +0.25 điểm trung bình cho học kỳ tiếp theo.",
+        ],
+    }

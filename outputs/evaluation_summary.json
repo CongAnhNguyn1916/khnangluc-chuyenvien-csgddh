@@ -122,42 +122,42 @@
         "mean": 3.6677,
         "std": 0.8036,
         "cronbach_alpha": 0.8826,
-        "mcdonalds_omega": 0.8826
+        "mcdonalds_omega": 0.8828
       },
       "PEOU": {
         "n": 789,
         "mean": 3.629,
         "std": 0.7997,
         "cronbach_alpha": 0.839,
-        "mcdonalds_omega": 0.839
+        "mcdonalds_omega": 0.8405
       },
       "SE": {
         "n": 789,
         "mean": 3.5653,
         "std": 0.8223,
         "cronbach_alpha": 0.8788,
-        "mcdonalds_omega": 0.8788
+        "mcdonalds_omega": 0.8796
       },
       "ATT": {
         "n": 789,
         "mean": 3.6493,
         "std": 0.8311,
         "cronbach_alpha": 0.8446,
-        "mcdonalds_omega": 0.8446
+        "mcdonalds_omega": 0.8471
       },
       "FC": {
         "n": 789,
         "mean": 3.4214,
         "std": 0.8611,
         "cronbach_alpha": 0.8377,
-        "mcdonalds_omega": 0.8377
+        "mcdonalds_omega": 0.8395
       },
       "BI": {
         "n": 789,
         "mean": 3.5574,
         "std": 0.7902,
         "cronbach_alpha": 0.888,
-        "mcdonalds_omega": 0.888
+        "mcdonalds_omega": 0.8888
       }
     },
     "gender_dif_checks": [
@@ -190,14 +190,14 @@
   "retrieval_benchmark_legal_crosswalk": {
     "k": 5,
     "n_corpus": 8,
-    "n_queries": 8,
+    "n_queries": 12,
     "bm25": {
-      "mrr_at_k": 1.0,
+      "mrr_at_k": 0.8194,
       "recall_at_k": 1.0
     },
     "char_tfidf_semantic": {
-      "mrr_at_k": 1.0,
-      "recall_at_k": 1.0
+      "mrr_at_k": 0.9167,
+      "recall_at_k": 0.9167
     }
   },
   "power_analysis_simulation": {

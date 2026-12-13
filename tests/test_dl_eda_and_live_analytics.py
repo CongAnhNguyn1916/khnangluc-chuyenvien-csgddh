@@ -35,7 +35,7 @@ class TestDLEdaAndLiveAnalytics(unittest.TestCase):
 
     def test_semantic_retrieval_benchmark(self):
         res = run_retrieval_benchmark(k=5)
-        self.assertEqual(res["n_queries"], 8)
+        self.assertEqual(res["n_queries"], 12)
         self.assertGreaterEqual(res["bm25"]["mrr_at_k"], 0.5)
         self.assertGreaterEqual(res["char_tfidf_semantic"]["recall_at_k"], 0.75)
 

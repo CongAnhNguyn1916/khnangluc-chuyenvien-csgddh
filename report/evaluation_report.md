@@ -35,18 +35,18 @@
 
 | Cấu trúc (OSF `d2v5r`) | Mean | SD | Cronbach's $\alpha$ | McDonald's $\omega$ |
 | :--- | :---: | :---: | :---: | :---: |
-| `PU` | 3.668 | 0.804 | 0.8826 | **0.8826** |
-| `PEOU` | 3.629 | 0.800 | 0.8390 | **0.8390** |
-| `SE` | 3.565 | 0.822 | 0.8788 | **0.8788** |
-| `ATT` | 3.649 | 0.831 | 0.8446 | **0.8446** |
-| `FC` | 3.421 | 0.861 | 0.8377 | **0.8377** |
-| `BI` | 3.557 | 0.790 | 0.8880 | **0.8880** |
+| `PU` | 3.668 | 0.804 | 0.8826 | **0.8828** |
+| `PEOU` | 3.629 | 0.800 | 0.8390 | **0.8405** |
+| `SE` | 3.565 | 0.822 | 0.8788 | **0.8796** |
+| `ATT` | 3.649 | 0.831 | 0.8446 | **0.8471** |
+| `FC` | 3.421 | 0.861 | 0.8377 | **0.8395** |
+| `BI` | 3.557 | 0.790 | 0.8880 | **0.8888** |
 - **Kiểm tra DIF theo giới tính (`Nam` vs. `Nữ`)**: `edu_PU1` ($\Delta=0.1974$, flagged=`False`), `edu_SE1` ($\Delta=0.037$, flagged=`False`), `edu_BI1` ($\Delta=0.2135$, flagged=`False`).
 
 ## 4. Benchmark Truy hồi Pháp quy & Ánh xạ Ngữ nghĩa (`src/semantic_crosswalk.py`)
-- **Tập đối chuẩn (8 truy vấn / 8 văn bản-khung)**:
-  - BM25 Baseline: `MRR@5 = 1.0`, `Recall@5 = 1.0`
-  - Char-Ngram TF-IDF Cosine: `MRR@5 = 1.0`, `Recall@5 = 1.0`
+- **Tập đối chuẩn (12 truy vấn / 8 văn bản-khung)**:
+  - BM25 Baseline: `MRR@5 = 0.8194`, `Recall@5 = 1.0`
+  - Char-Ngram TF-IDF Cosine: `MRR@5 = 0.9167`, `Recall@5 = 0.9167`
 
 ## 5. IRT/CAT, Power Analysis & Angoff Template
 - **Mô phỏng CAT 1PL/2PL (30 câu, $\theta_{\text{thực}} = 0.8$)**: Dùng **20/30** câu hỏi, ước lượng $\hat{\theta} = `0.7559`$ ($SE = `0.3484`$).

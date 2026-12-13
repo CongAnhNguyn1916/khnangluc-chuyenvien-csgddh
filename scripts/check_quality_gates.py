@@ -83,7 +83,7 @@ def main():
             errors.append(f"[G5] Thiếu tài liệu v3 bắt buộc: {req_doc.relative_to(ROOT)}")
 
     print("=" * 72)
-    print("KIỂM TRA CỔNG CHẤT LƯỢNG (QUALITY GATES G1-G4)")
+    print("KIỂM TRA CỔNG CHẤT LƯỢNG (QUALITY GATES G1-G5)")
     print("=" * 72)
     if errors:
         for e in errors:

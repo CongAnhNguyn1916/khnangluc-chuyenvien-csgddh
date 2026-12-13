@@ -440,16 +440,25 @@
       `).join('');
     }
 
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     async function loadIssuedAccounts() {
       const res = await fetch('/api/admin/accounts');
       if (!res.ok) return;
       const data = await res.json();
       let html = '';
       data.admin_accounts.forEach(a => {
-        html += `<tr><td><span class="badge badge-blue">Kho Admin</span></td><td><strong>${a.username}</strong></td><td>${a.full_name}</td><td>${a.role} — ${a.unit}</td></tr>`;
+        html += `<tr><td><span class="badge badge-blue">Kho Admin</span></td><td><strong>${escapeHtml(a.username)}</strong></td><td>${escapeHtml(a.full_name)}</td><td>${escapeHtml(a.role)} — ${escapeHtml(a.unit)}</td></tr>`;
       });
       data.learner_accounts.forEach(a => {
-        html += `<tr><td><span class="badge badge-purple">Kho Học viên</span></td><td><strong>${a.username}</strong></td><td>${a.full_name}</td><td>${a.role_type} — ${a.unit}</td></tr>`;
+        html += `<tr><td><span class="badge badge-purple">Kho Học viên</span></td><td><strong>${escapeHtml(a.username)}</strong></td><td>${escapeHtml(a.full_name)}</td><td>${escapeHtml(a.role_type)} — ${escapeHtml(a.unit)}</td></tr>`;
       });
       document.getElementById('issuedAccountsBody').innerHTML = html;
     }
@@ -581,9 +590,9 @@
       } else {
         tbody.innerHTML = data.units.map(u => `
           <tr>
-            <td><strong>${u.unit}</strong></td>
-            <td>${u.suppressed ? '<em>Ẩn (n &lt; 5 / bổ sung)</em>' : u.count}</td>
-            <td>${u.suppressed ? '<em>Ẩn để chống suy ngược</em>' : `<strong>${u.avg_score} / 5.00</strong>`}</td>
+            <td><strong>${escapeHtml(u.unit)}</strong></td>
+            <td>${u.suppressed ? '<em>Ẩn (n &lt; 5 / bổ sung)</em>' : escapeHtml(u.count)}</td>
+            <td>${u.suppressed ? '<em>Ẩn để chống suy ngược</em>' : `<strong>${escapeHtml(u.avg_score)} / 5.00</strong>`}</td>
             <td><span class="badge ${u.suppressed ? 'badge-amber' : 'badge-green'}">${u.suppressed ? 'Đã ẩn danh' : 'Đủ ngưỡng hiển thị'}</span></td>
           </tr>
         `).join('');
@@ -594,7 +603,7 @@
           abody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Chưa có yêu cầu rà soát nào.</td></tr>';
         } else {
           abody.innerHTML = data.appeals.map(a => `
-            <tr><td><strong>${a.staff_id}</strong></td><td>${a.requested_by}</td><td>${a.note}</td><td><span class="badge badge-amber">${a.status}</span></td></tr>
+            <tr><td><strong>${escapeHtml(a.staff_id)}</strong></td><td>${escapeHtml(a.requested_by)}</td><td>${escapeHtml(a.note)}</td><td><span class="badge badge-amber">${escapeHtml(a.status)}</span></td></tr>
           `).join('');
         }
       }

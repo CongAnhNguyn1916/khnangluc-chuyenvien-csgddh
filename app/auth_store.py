@@ -109,6 +109,7 @@ class DualPortalStore:
                 CREATE TABLE IF NOT EXISTS assessments (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     account_id INTEGER NOT NULL,
+                    term_label TEXT NOT NULL DEFAULT 'HK1 2026-2027',
                     avg_score REAL NOT NULL,
                     rank_label TEXT NOT NULL,
                     scores_json TEXT NOT NULL,
@@ -116,6 +117,10 @@ class DualPortalStore:
                 );
                 """
             )
+            try:
+                conn.execute("ALTER TABLE assessments ADD COLUMN term_label TEXT NOT NULL DEFAULT 'HK1 2026-2027'")
+            except sqlite3.OperationalError:
+                pass
             cur = conn.execute("SELECT COUNT(*) AS c FROM accounts")
             if cur.fetchone()["c"] == 0:
                 now = int(time.time())
@@ -129,6 +134,29 @@ class DualPortalStore:
                         "INSERT INTO accounts (username, full_name, role_type, unit, password_hash, salt, is_active, created_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?)",
                         (uname, fname, rtype, unit, ph, salt, now),
                     )
+            cnt_ass = conn.execute("SELECT COUNT(*) AS c FROM assessments").fetchone()["c"]
+            if cnt_ass == 0:
+                now = int(time.time())
+                seed_trajectories = {
+                    "hocsinh01": [
+                        ("HK1 2025-2026", 2.55, "CB1 (Cần hỗ trợ)", [2.7, 2.7, 1.8, 2.7, 2.7, 2.7], now - 160 * 86400),
+                        ("HK2 2025-2026", 3.18, "TC1 / CB2", [3.8, 2.7, 2.7, 3.8, 2.7, 3.4], now - 80 * 86400),
+                        ("HK1 2026-2027", 3.82, "TC2 (Thành thạo)", [3.8, 3.8, 3.8, 3.8, 3.8, 3.9], now - 7 * 86400),
+                    ],
+                    "giaovien01": [
+                        ("HK1 2025-2026", 3.05, "TC1 / CB2", [3.8, 3.8, 2.7, 3.8, 2.4, 1.8], now - 160 * 86400),
+                        ("HK2 2025-2026", 3.63, "TC2 (Thành thạo)", [3.8, 3.8, 3.8, 3.8, 3.8, 2.8], now - 80 * 86400),
+                        ("HK1 2026-2027", 3.28, "TC1 / CB2", [3.8, 3.8, 2.7, 3.8, 2.9, 2.7], now - 7 * 86400),
+                    ],
+                }
+                for uname, traj in seed_trajectories.items():
+                    row = conn.execute("SELECT id FROM accounts WHERE username = ?", (uname,)).fetchone()
+                    if row:
+                        for term, avg_s, rnk, scs, ts in traj:
+                            conn.execute(
+                                "INSERT INTO assessments (account_id, term_label, avg_score, rank_label, scores_json, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                                (row["id"], term, avg_s, rnk, json.dumps(scs), ts),
+                            )
 
     def _db_path_for(self, portal: str) -> str:
         if portal == "admin":
@@ -262,15 +290,24 @@ class DualPortalStore:
             "units": units_out,
         }
 
-    def save_learner_assessment(self, account_id: int, avg_score: float, rank_label: str, scores: List[float]) -> Dict:
+    def save_learner_assessment(
+        self,
+        account_id: int,
+        avg_score: float,
+        rank_label: str,
+        scores: List[float],
+        term_label: str = "HK2 2026-2027",
+    ) -> Dict:
         now = int(time.time())
+        clean_term = (term_label or "HK2 2026-2027").strip()[:40]
         with self._connect(self.learner_db_path) as conn:
             cur = conn.execute(
-                "INSERT INTO assessments (account_id, avg_score, rank_label, scores_json, created_at) VALUES (?, ?, ?, ?, ?)",
-                (account_id, float(avg_score), rank_label, json.dumps(scores), now),
+                "INSERT INTO assessments (account_id, term_label, avg_score, rank_label, scores_json, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (account_id, clean_term, float(avg_score), rank_label, json.dumps(scores), now),
             )
             return {
                 "id": cur.lastrowid,
+                "term_label": clean_term,
                 "avg_score": round(float(avg_score), 2),
                 "rank_label": rank_label,
                 "scores": scores,
@@ -280,7 +317,7 @@ class DualPortalStore:
     def list_learner_assessments(self, account_id: int) -> List[Dict]:
         with self._connect(self.learner_db_path) as conn:
             rows = conn.execute(
-                "SELECT id, avg_score, rank_label, scores_json, created_at FROM assessments WHERE account_id = ? ORDER BY id DESC LIMIT 20",
+                "SELECT id, term_label, avg_score, rank_label, scores_json, created_at FROM assessments WHERE account_id = ? ORDER BY id DESC LIMIT 20",
                 (account_id,),
             ).fetchall()
             out = []
