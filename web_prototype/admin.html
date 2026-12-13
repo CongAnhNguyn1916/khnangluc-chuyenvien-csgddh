@@ -361,11 +361,15 @@
             </div>
             <div>
               <h4 style="font-size:13.5px;margin-bottom:8px;">📋 Danh sách tài khoản đã cấp trong 2 kho</h4>
-              <div class="table-wrap" style="max-height:400px;overflow-y:auto;">
+              <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
                 <table>
                   <thead><tr><th>Kho</th><th>Username</th><th>Họ tên</th><th>Vai trò & Đơn vị</th></tr></thead>
                   <tbody id="issuedAccountsBody"></tbody>
                 </table>
+              </div>
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <button type="button" class="btn-primary" style="background:#0f766e;" onclick="createSafeBackup()">💾 Tạo bản sao lưu an toàn (SQLite Online Backup + SHA-256)</button>
+                <div id="backupToast" class="toast-ok"></div>
               </div>
             </div>
           </div>
@@ -485,6 +489,17 @@
         document.getElementById('newAccName').value = '';
         loadIssuedAccounts();
       } else alert(d.error || 'Không thể tạo tài khoản');
+    }
+
+    async function createSafeBackup() {
+      const res = await fetch('/api/admin/backup', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}' });
+      const toast = document.getElementById('backupToast');
+      if (res.ok && toast) {
+        const d = await res.json();
+        const b = d.backup.backups;
+        toast.innerHTML = `✅ Đã sao lưu an toàn vào <code>storage/backups/</code>:<br/>• ${escapeHtml(b.admin.filename)} (SHA-256: <code>${escapeHtml(b.admin.sha256.slice(0, 16))}...</code>)<br/>• ${escapeHtml(b.learner.filename)} (SHA-256: <code>${escapeHtml(b.learner.sha256.slice(0, 16))}...</code>)`;
+        toast.style.display = 'block';
+      }
     }
 
     function drawRadarChart(svgId, labels, values, targetValues, fillColor, strokeColor, targetColor) {

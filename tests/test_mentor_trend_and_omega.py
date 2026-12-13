@@ -1,14 +1,18 @@
 import http.cookiejar
 import json
 import os
+import sqlite3
 import sys
+import tempfile
 import threading
 import unittest
+import urllib.error
 import urllib.request
 from http.server import HTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from app.auth_store import DualPortalStore
 from app.server import CompetencyAppHandler
 from src.advisor import advise_semester_trend
 from src.eda_and_power import compute_mcdonalds_omega
@@ -85,6 +89,74 @@ class TestMentorTrendAndOmega(unittest.TestCase):
                 self.assertEqual(r.status, 201)
                 self.assertEqual(saved["item"]["term_label"], "HK2 2026-2027")
                 self.assertEqual(saved["trend_advice"]["trend"], "up")
+                self.assertTrue(saved["vault_integrity"]["vault_ok"])
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_period_filtering_hmac_tamper_detection_and_safe_backup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DualPortalStore(tmp)
+            auth = store.authenticate("learner", "hocsinh01", "Hs@12345")
+            self.assertIsNotNone(auth)
+            uid = auth["user"]["id"]
+
+            store.save_learner_assessment(
+                uid, 3.95, "TC2", [3.8, 3.8, 4.7, 3.8, 3.8, 3.8], term_label="Tháng 12/2026", period_type="month"
+            )
+            only_months = store.list_learner_assessments(uid, period_type="month")
+            self.assertEqual(len(only_months), 1)
+            self.assertEqual(only_months[0]["term_label"], "Tháng 12/2026")
+            self.assertTrue(only_months[0]["integrity_verified"])
+
+            only_sems = store.list_learner_assessments(uid, period_type="semester")
+            self.assertEqual(len(only_sems), 3)
+
+            v_ok = store.verify_learner_vault_integrity(uid)
+            self.assertTrue(v_ok["vault_ok"])
+            self.assertEqual(v_ok["tampered_records"], 0)
+
+            with sqlite3.connect(store.learner_db_path) as conn:
+                conn.execute("UPDATE assessments SET avg_score = 4.99 WHERE id = ?", (only_months[0]["id"],))
+
+            v_tampered = store.verify_learner_vault_integrity(uid)
+            self.assertFalse(v_tampered["vault_ok"])
+            self.assertEqual(v_tampered["tampered_records"], 1)
+
+            backup = store.create_safe_backup()
+            self.assertIn("admin", backup["backups"])
+            self.assertIn("learner", backup["backups"])
+            self.assertTrue(os.path.exists(os.path.join(store.backup_dir, backup["backups"]["learner"]["filename"])))
+
+        srv = HTTPServer(("127.0.0.1", 0), CompetencyAppHandler)
+        port = srv.server_address[1]
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{port}"
+        try:
+            req_unauth = urllib.request.Request(
+                base + "/api/admin/backup", data=b"{}", headers={"Content-Type": "application/json"}
+            )
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(req_unauth)
+            self.assertEqual(ctx.exception.code, 401)
+
+            cj = http.cookiejar.CookieJar()
+            opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+            req_login = urllib.request.Request(
+                base + "/api/admin/login",
+                data=json.dumps({"username": "daotao_admin", "password": "Admin@123"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+            )
+            with opener.open(req_login) as r:
+                self.assertEqual(r.status, 200)
+
+            req_bkp = urllib.request.Request(
+                base + "/api/admin/backup", data=b"{}", headers={"Content-Type": "application/json"}
+            )
+            with opener.open(req_bkp) as r:
+                self.assertEqual(r.status, 201)
+                b_json = json.loads(r.read().decode("utf-8"))
+                self.assertEqual(len(b_json["backup"]["backups"]["learner"]["sha256"]), 64)
         finally:
             srv.shutdown()
             srv.server_close()

@@ -13,7 +13,7 @@ import os
 import sys
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import yaml
 
@@ -135,9 +135,17 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
             if not user:
                 self._send_json({"error": "Unauthorized"}, status=401)
             else:
-                items = STORE.list_learner_assessments(user["id"])
+                qs = parse_qs(urlparse(self.path).query)
+                ptype = qs.get("period_type", [None])[0]
+                if ptype not in ("semester", "month"):
+                    ptype = None
+                items = STORE.list_learner_assessments(user["id"], period_type=ptype)
                 trend_advice = advise_semester_trend(list(reversed(items)), user.get("role_type", ""))
-                self._send_json({"items": items, "trend_advice": trend_advice})
+                self._send_json({
+                    "items": items,
+                    "trend_advice": trend_advice,
+                    "vault_integrity": STORE.verify_learner_vault_integrity(user["id"]),
+                })
         else:
             self._send_json({"error": "Not found"}, status=404)
 
@@ -180,6 +188,12 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                 return
             rec = STORE.save_appeal(data.get("staff_id", ""), user["username"], data.get("note", ""))
             self._send_json({"appeal": rec}, status=201)
+        elif path == "/api/admin/backup":
+            user = STORE.get_user_by_token("admin", self._get_cookie("admin_session"))
+            if not user:
+                self._send_json({"error": "Unauthorized"}, status=401)
+                return
+            self._send_json({"backup": STORE.create_safe_backup()}, status=201)
         elif path == "/api/learner/login":
             auth = STORE.authenticate("learner", data.get("username", ""), data.get("password", ""))
             if not auth:
@@ -210,16 +224,23 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
             if not user:
                 self._send_json({"error": "Unauthorized"}, status=401)
                 return
+            ptype = data.get("period_type", "semester")
             rec = STORE.save_learner_assessment(
                 user["id"],
                 float(data.get("avg_score", 0.0)),
                 data.get("rank_label", ""),
                 [float(x) for x in data.get("scores", [])],
                 term_label=data.get("term_label", "HK2 2026-2027"),
+                period_type=ptype,
             )
-            items = STORE.list_learner_assessments(user["id"])
+            filter_ptype = ptype if ptype in ("semester", "month") else None
+            items = STORE.list_learner_assessments(user["id"], period_type=filter_ptype)
             trend_advice = advise_semester_trend(list(reversed(items)), user.get("role_type", ""))
-            self._send_json({"item": rec, "trend_advice": trend_advice}, status=201)
+            self._send_json({
+                "item": rec,
+                "trend_advice": trend_advice,
+                "vault_integrity": STORE.verify_learner_vault_integrity(user["id"]),
+            }, status=201)
         elif path == "/api/predict":
             model = load_model()
             role = data.get("role", "he_admin")

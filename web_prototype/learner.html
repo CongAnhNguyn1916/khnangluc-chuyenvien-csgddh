@@ -234,8 +234,13 @@
       <div class="grid-hero">
         <div class="card">
           <div class="card-header">
-            <h3>📈 Biểu đồ 1 Đường: Xu hướng Năng lực qua từng Học kỳ</h3>
-            <span class="badge badge-teal" id="trendPillBadge">Đang tải...</span>
+            <h3>📈 Biểu đồ 1 Đường: Xu hướng theo Kỳ / Tháng</h3>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="badge badge-teal" id="fltAllBtn" style="border:1px solid #0f766e;cursor:pointer;" onclick="setTrendFilter('all')">Tất cả</button>
+              <button type="button" class="badge" id="fltSemBtn" style="border:1px solid #cbd5e1;background:#f8fafc;color:#334155;cursor:pointer;" onclick="setTrendFilter('semester')">Học kỳ</button>
+              <button type="button" class="badge" id="fltMonBtn" style="border:1px solid #cbd5e1;background:#f8fafc;color:#334155;cursor:pointer;" onclick="setTrendFilter('month')">Tháng</button>
+              <span class="badge badge-teal" id="trendPillBadge">Đang tải...</span>
+            </div>
           </div>
           <div class="chart-wrap">
             <svg id="trendLineSvg" viewBox="0 0 540 235" style="width:100%;max-width:540px;height:auto;"></svg>
@@ -289,7 +294,11 @@
         </div>
 
         <div class="term-bar">
-          <label for="termSelect" style="font-size:12.5px;font-weight:700;color:var(--slate);">Học kỳ / Đợt đánh giá:</label>
+          <label for="periodTypeSelect" style="font-size:12.5px;font-weight:700;color:var(--slate);">Chu kỳ lưu:</label>
+          <select id="periodTypeSelect" onchange="syncPeriodControls()">
+            <option value="semester">Theo Học kỳ</option>
+            <option value="month">Theo Tháng</option>
+          </select>
           <select id="termSelect" onchange="syncTermInput()">
             <option value="HK2 2026-2027">HK2 2026-2027 (Kỳ mới)</option>
             <option value="Hè 2027">Học kỳ Hè 2027</option>
@@ -297,8 +306,9 @@
             <option value="HK1 2026-2027">HK1 2026-2027</option>
             <option value="custom">Tự nhập tên kỳ...</option>
           </select>
+          <input id="monthPicker" type="month" value="2026-12" style="display:none;" />
           <input id="termCustom" type="text" placeholder="VD: Đợt ôn tập Tháng 12" style="display:none;min-width:190px;" />
-          <span style="font-size:12px;color:var(--muted);">Thử thay đổi đáp án lên cao hơn hoặc thấp hơn kỳ trước rồi bấm <strong>Lưu kết quả</strong> để xem Thầy/Cô AI phản hồi ngay!</span>
+          <span style="font-size:12px;color:var(--muted);">Lưu an toàn với chữ ký HMAC-SHA256 tại <code>learner_portal.db</code>.</span>
         </div>
 
         <div class="quiz-grid">
@@ -358,12 +368,12 @@
       <!-- LỊCH SỬ TỰ ĐÁNH GIÁ -->
       <div class="card">
         <div class="card-header">
-          <h3>📜 Lịch sử Đánh giá qua các Học kỳ</h3>
-          <span class="badge badge-teal">Dữ liệu riêng theo tài khoản</span>
+          <h3>📜 Lịch sử Đánh giá (Kho Lưu trữ An toàn)</h3>
+          <span class="badge badge-mint" id="vaultIntegrityBadge">🛡️ Đang kiểm tra HMAC-SHA256...</span>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Kỳ học</th><th>Thời gian lưu</th><th>Điểm TB</th><th>Xếp mức</th><th>Chi tiết 6 miền</th></tr></thead>
+            <thead><tr><th>Chu kỳ</th><th>Kỳ / Tháng</th><th>Thời gian lưu</th><th>Điểm TB</th><th>Xếp mức</th><th>Toàn vẹn</th><th>Chi tiết 6 miền</th></tr></thead>
             <tbody id="historyBody"></tbody>
           </table>
         </div>
@@ -394,18 +404,56 @@
       document.getElementById('lPass').value = pass;
     }
 
-    function syncTermInput() {
-      const sel = document.getElementById('termSelect').value;
-      document.getElementById('termCustom').style.display = sel === 'custom' ? 'inline-block' : 'none';
+    let currentTrendFilter = 'all';
+
+    function syncPeriodControls() {
+      const ptype = document.getElementById('periodTypeSelect').value;
+      document.getElementById('termSelect').style.display = ptype === 'semester' ? 'inline-block' : 'none';
+      document.getElementById('monthPicker').style.display = ptype === 'month' ? 'inline-block' : 'none';
+      syncTermInput();
     }
 
-    function getSelectedTerm() {
+    function syncTermInput() {
+      const ptype = document.getElementById('periodTypeSelect').value;
+      const sel = document.getElementById('termSelect').value;
+      document.getElementById('termCustom').style.display = (ptype === 'semester' && sel === 'custom') ? 'inline-block' : 'none';
+    }
+
+    function getSelectedPeriodAndTerm() {
+      const ptype = document.getElementById('periodTypeSelect').value;
+      if (ptype === 'month') {
+        const mv = document.getElementById('monthPicker').value || '2026-12';
+        const parts = mv.split('-');
+        const label = parts.length === 2 ? `Tháng ${parts[1]}/${parts[0]}` : mv;
+        return { period_type: 'month', term_label: label };
+      }
       const sel = document.getElementById('termSelect').value;
       if (sel === 'custom') {
         const custom = document.getElementById('termCustom').value.trim();
-        return custom || 'Đợt tự đánh giá';
+        return { period_type: 'semester', term_label: custom || 'Đợt tự đánh giá' };
       }
-      return sel;
+      return { period_type: 'semester', term_label: sel };
+    }
+
+    async function setTrendFilter(flt) {
+      currentTrendFilter = flt;
+      const mapBtn = { all: 'fltAllBtn', semester: 'fltSemBtn', month: 'fltMonBtn' };
+      Object.entries(mapBtn).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        if (k === flt) {
+          b.className = 'badge badge-teal';
+          b.style.border = '1px solid #0f766e';
+          b.style.background = '';
+          b.style.color = '';
+        } else {
+          b.className = 'badge';
+          b.style.border = '1px solid #cbd5e1';
+          b.style.background = '#f8fafc';
+          b.style.color = '#334155';
+        }
+      });
+      await loadHistoryAndTrend();
     }
 
     async function checkLearnerSession() {
@@ -677,21 +725,28 @@
     }
 
     async function saveMyAssessment() {
-      const term = getSelectedTerm();
+      const picked = getSelectedPeriodAndTerm();
       const res = await fetch('/api/learner/assessments', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ term_label: term, avg_score: currentAvg, rank_label: currentRank, scores: currentScores })
+        body: JSON.stringify({
+          period_type: picked.period_type,
+          term_label: picked.term_label,
+          avg_score: currentAvg,
+          rank_label: currentRank,
+          scores: currentScores
+        })
       });
       if (res.ok) {
         const t = document.getElementById('saveToast');
-        t.textContent = `✅ Đã lưu kết quả kỳ "${term}" (${currentAvg}/5.00) và cập nhật biểu đồ xu hướng cùng lời khuyên Thầy/Cô!`;
+        t.textContent = `✅ Đã lưu an toàn kỳ "${picked.term_label}" (${currentAvg}/5.00 • HMAC-SHA256) và cập nhật biểu đồ cùng lời khuyên Thầy/Cô!`;
         t.style.display = 'block';
         await loadHistoryAndTrend();
       }
     }
 
     async function loadHistoryAndTrend() {
-      const res = await fetch('/api/learner/assessments');
+      const q = (currentTrendFilter === 'semester' || currentTrendFilter === 'month') ? `?period_type=${currentTrendFilter}` : '';
+      const res = await fetch('/api/learner/assessments' + q);
       if (!res.ok) return;
       const data = await res.json();
       const items = data.items || [];
@@ -700,18 +755,37 @@
       drawSemesterTrendChart(chrono);
       renderMentorTrendAdvice(data.trend_advice);
 
+      const vBadge = document.getElementById('vaultIntegrityBadge');
+      if (vBadge && data.vault_integrity) {
+        const vi = data.vault_integrity;
+        if (vi.vault_ok) {
+          vBadge.className = 'badge badge-mint';
+          vBadge.textContent = `🛡️ Kho an toàn • HMAC-SHA256: ${vi.verified_records}/${vi.total_records} bản ghi toàn vẹn`;
+        } else {
+          vBadge.className = 'badge badge-amber';
+          vBadge.textContent = `⚠ Phát hiện ${vi.tampered_records} bản ghi bị chỉnh sửa trái phép`;
+        }
+      }
+
       const tbody = document.getElementById('historyBody');
       if (items.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">Chưa có lần lưu nào. Hãy bấm "Lưu kết quả Kỳ này" ở trên!</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">Chưa có dữ liệu cho bộ lọc này. Hãy bấm "Lưu kết quả Kỳ này" ở trên!</td></tr>';
         return;
       }
       tbody.innerHTML = items.map(it => {
         const dt = new Date(it.created_at * 1000).toLocaleString('vi-VN');
+        const pLabel = it.period_type === 'month' ? 'Tháng' : 'Học kỳ';
+        const pCls = it.period_type === 'month' ? 'badge-sky' : 'badge-teal';
+        const okBadge = it.integrity_verified
+          ? '<span class="badge badge-mint">✓ Toàn vẹn</span>'
+          : '<span class="badge badge-amber">⚠ Sai lệch HMAC</span>';
         return `<tr>
+          <td><span class="badge ${pCls}">${pLabel}</span></td>
           <td><strong>${escapeHtml(it.term_label || 'Kỳ học')}</strong></td>
           <td>${escapeHtml(dt)}</td>
           <td><strong>${Number(it.avg_score).toFixed(2)}/5.00</strong></td>
           <td><span class="badge badge-teal">${escapeHtml(it.rank_label)}</span></td>
+          <td>${okBadge}</td>
           <td>[${(it.scores || []).map(x => Number(x).toFixed(1)).join(', ')}]</td>
         </tr>`;
       }).join('');
