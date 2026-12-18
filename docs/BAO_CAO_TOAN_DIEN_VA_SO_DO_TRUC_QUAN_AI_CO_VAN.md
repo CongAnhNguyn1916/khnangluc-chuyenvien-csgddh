@@ -149,9 +149,9 @@ Dưới đây là 4 mẫu phiếu cố vấn cụ thể mà Engine AI tự độ
 
 ---
 
-## PHẦN 5: TRẢI NGHIỆM TRỰC TIẾP TRÊN ỨNG DỤNG WEB ĐÃ NÂNG CẤP (`web_prototype/index.html`)
+## PHẦN 5: TRẢI NGHIỆM TRỰC TIẾP TRÊN ỨNG DỤNG WEB ĐÃ NÂNG CẤP (2 Phân hệ `/admin` & `/hocvien`)
 
-Tôi đã tích hợp toàn bộ các tính năng trực quan này vào tệp ứng dụng Web [index.html](file:///home/conganh/Documents/Xây%20dựng%20khung%20năng%20lực%20cho%20chuyên%20viên%20hành%20chính%20tại%20CSGD%20ĐH-20261016T143046Z-1-001/web_prototype/index.html) trong kho dự án của bạn:
+Tôi đã tích hợp toàn bộ các tính năng trực quan này vào hệ thống ứng dụng Web 2 cổng trong thư mục `web_prototype/` (`portal_home.html`, `admin.html`, `learner.html`):
 1. **Biểu đồ Mạng nhện (SVG Radar Chart 2 lớp)**: Vẽ trực tiếp đường đa giác **Năng lực hiện tại của cá nhân (màu tím/xanh)** đè lên đường **Chuẩn yêu cầu của Nhà trường (màu cam nét đứt)** — vùng nào lõm vào trong là người xem biết ngay mình đang thiếu sót vùng đó.
 2. **Bảng Tra cứu & AI Cố vấn Từng Cán bộ cho các cô Phòng Đào tạo (Phân hệ 1)**: Các cô có thể bấm chọn từng cán bộ trong danh sách (hoặc lọc theo Phòng/Khoa, lọc nhóm yếu AI), hệ thống sẽ hiển thị ngay **Biểu đồ Radar của cán bộ đó**, chỉ ra **Các chỉ báo đang thiếu hụt so với chuẩn** và **Khung AI Góp ý Phương án Học tập 30–60–90 ngày** kèm nút xuất phiếu PDF/in báo cáo.
 3. **Bảng Chẩn đoán "Bạn Đang Thiếu Sót Gì & Cần Cải Thiện Thế Nào" cho Giáo viên/Học sinh (Phân hệ 2)**: Khi người học chọn câu trả lời tình huống A/B/C/D, hệ thống tự động viết lời nhận xét chi tiết cho từng miền năng lực (Miền nào Đạt tốt, Miền nào Thiếu sót cần học ngay, và 3 bước hành động cụ thể trong tuần).

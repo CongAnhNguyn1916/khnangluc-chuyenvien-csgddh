@@ -49,8 +49,23 @@ def main():
             errors.append(f"[G2] Thiếu Data Card bắt buộc: {card.relative_to(ROOT)}")
 
     # G3: Không chứa các con số thổi phồng của v1 trong README và báo cáo đánh giá
-    banned_tokens = ["94.33%", "94,33%", "92.4%", "92,4%", "55.000+", "88.000+", "CR = 0.0012", "CR=0.0012"]
-    for doc in [readme_path, report_path]:
+    design_doc = ROOT / "docs" / "THIET_KE_HE_THONG_WEB_2_PHAN_HE_VA_DANH_GIA_CHUC_NANG.md"
+    visual_doc = ROOT / "docs" / "BAO_CAO_TOAN_DIEN_VA_SO_DO_TRUC_QUAN_AI_CO_VAN.md"
+    banned_tokens = [
+        "94.33%",
+        "94,33%",
+        "92.4%",
+        "92,4%",
+        "55.000+",
+        "88.000+",
+        "CR = 0.0012",
+        "CR=0.0012",
+        "0,0012",
+        "Manuscript-R1",
+        "Manuscript - R1",
+        "/home/conganh",
+    ]
+    for doc in [readme_path, report_path, design_doc, visual_doc]:
         if doc.exists():
             txt = doc.read_text(encoding="utf-8")
             for tok in banned_tokens:

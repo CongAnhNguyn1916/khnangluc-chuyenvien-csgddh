@@ -18,19 +18,21 @@ Dự án xây dựng khung mã nguồn, cấu trúc dữ liệu, bộ công cụ
 ## 📁 Cấu trúc Kho lưu trữ
 
 ```text
-├── Xây dựng khung năng lực cho chuyên viên hành chính tại CSGD ĐH/   # 27 tài liệu tham khảo gốc (PDF)
 ├── app/
-│   └── server.py                            # Web Server & REST API (/api/model, /api/predict)
+│   ├── server.py                            # Web Server & REST API (/admin, /hocvien, /api/*)
+│   ├── auth_store.py                        # Kho SQLite an toàn (0o700/0o600), HMAC-SHA256 & backup
+│   └── desktop_app.py                       # Khởi chạy ứng dụng Desktop độc lập
 ├── configs/
 │   ├── framework_config.yaml                # Cấu hình tập trung (đường dẫn, ma trận Saaty 1-9, tham số mô hình)
 │   ├── job_role_profiles.yaml               # Trọng số AHP & chuẩn mục tiêu riêng cho 5 nhóm vị trí việc làm (v3)
 │   └── quality_gates.yaml                   # Ngưỡng cổng chất lượng CI (rò rỉ nhãn, Delphi, AHP, IRT/CAT, bảo mật)
 ├── datasets/
-│   ├── 01_vietnam_frameworks/               # Bảng mã chỉ báo CV 3456 (265 chỉ báo), 10 mẫu biểu mẫu tham khảo, Danh mục PDF
+│   ├── 01_vietnam_frameworks/               # Bảng mã chỉ báo CV 3456 (265 chỉ báo), 10 mẫu biểu mẫu tham khảo, Danh mục 24 tài liệu chính thức
 │   ├── 02_external_reference_datasets/      # Dữ liệu tham khảo quốc tế (DigComp, DigCompEdu, Harvard/OSF)
 │   ├── 03_synthetic_demo_datasets/          # DỮ LIỆU MÔ PHỎNG (Synthetic Demo) để chạy thử pipeline & Web
 │   └── 04_vietnam_reference_datasets/       # Dữ liệu mở Việt Nam từ OSF (sinh viên AI N=789, học sinh VNIES N=1.061...)
 ├── docs/
+│   ├── REFERENCES.md                        # Danh mục 24 tài liệu tham khảo chính thức (PDF gốc lưu ngoài repo)
 │   ├── KE_HOACH_NANG_CAP_V3.md              # Kế hoạch nâng cấp toàn diện v3 (4 tầng, 8 nhóm bổ sung, pháp lý AI)
 │   ├── KE_HOACH_NANG_CAP_V2.md              # Kế hoạch nâng cấp v2 (nền tảng khoa học)
 │   ├── LEGAL_AI_GOVERNANCE.md               # Quản trị pháp lý (Luật 91/2025, Luật 134/2025, NĐ 142/2026) & Hồ sơ rủi ro AI
@@ -49,7 +51,7 @@ Dự án xây dựng khung mã nguồn, cấu trúc dữ liệu, bộ công cụ
 ├── scripts/
 │   ├── verify_schema.py                     # Kiểm tra Data Contract & Schema
 │   ├── evaluate_all.py                      # Xuất báo cáo kiểm thử pipeline (kèm demo Criterion & CAT)
-│   └── check_quality_gates.py               # Cổng kiểm tra tự động G1-G4 (CI Quality Gates)
+│   └── check_quality_gates.py               # Cổng kiểm tra tự động G1-G5 (CI Quality Gates)
 ├── src/
 │   ├── psychometrics.py                     # Cronbach's Alpha, CITC, Alpha-if-deleted
 │   ├── delphi.py                            # Delphi (IQR, % đồng ý, Kendall's W) & CVI / Aiken's V

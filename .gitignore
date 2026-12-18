@@ -23,3 +23,7 @@ storage/backups/
 ~$*.xls*
 ~$*.ppt*
 .~lock.*
+
+# Tài liệu tham khảo PDF (lưu ngoài repo để tránh nặng Git & vấn đề bản quyền)
+*.pdf
+Xây dựng khung năng lực cho chuyên viên hành chính tại CSGD ĐH/
