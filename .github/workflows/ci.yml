@@ -20,7 +20,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pyyaml
+          pip install -r requirements.txt
 
       - name: Verify data schema & contracts
         run: python3 scripts/verify_schema.py
@@ -30,8 +30,10 @@ jobs:
           python3 src/train_competency_framework.py
           python3 scripts/evaluate_all.py
 
-      - name: Check quality gates (G1-G4)
-        run: python3 scripts/check_quality_gates.py
+      - name: Check quality gates (G1-G5)
+        run: |
+          python3 scripts/check_quality_gates.py
+          python3 scripts/real_study_ingest.py --check-templates
 
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v

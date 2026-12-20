@@ -1,9 +1,2 @@
-# Core configuration parser (lõi mô hình & web server dùng Pure Python 3 chuẩn)
 PyYAML>=6.0
-
-# Optional packages for extended Notebook / Data Science exploration
-# pandas>=2.0.0
-# scikit-learn>=1.4.0
-# matplotlib>=3.8.0
-# streamlit>=1.35.0
-# pytest>=8.0.0
+pydantic>=2.0

@@ -9,13 +9,13 @@ description = "Digital competency framework, psychometrics, learning plan, and d
 requires-python = ">=3.10"
 dependencies = [
     "pyyaml>=6.0",
+    "pydantic>=2.0",
 ]
 
 [project.optional-dependencies]
 prod = [
     "fastapi>=0.110",
     "uvicorn>=0.29",
-    "pydantic>=2.0",
 ]
 dev = [
     "pytest>=8.0",
