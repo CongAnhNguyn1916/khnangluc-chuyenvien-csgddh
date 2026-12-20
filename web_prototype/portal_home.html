@@ -6,7 +6,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#2563eb" />
-  <title>Chọn Cổng Đăng nhập — Hệ thống Khung Năng lực Số CSGD ĐH</title>
+  <title>Hệ thống Đánh giá & Cố vấn Phát triển Năng lực — CSGD Đại học</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body {
@@ -86,16 +86,16 @@
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="badge">VN-DIGCOMP 3.0 • KIẾN TRÚC 2 CỔNG TÁCH BIỆT</div>
+      <div class="badge">VN-DIGCOMP 3.0 • KIẾN TRÚC 2 PHÂN HỆ ĐỘC LẬP</div>
       <h1>HỆ THỐNG ĐÁNH GIÁ & CỐ VẤN NĂNG LỰC CSGD ĐẠI HỌC</h1>
-      <p class="sub">Hai phân hệ được tách thành 2 trang đăng nhập độc lập với 2 cơ sở dữ liệu tài khoản riêng biệt (<code>admin_portal.db</code> &amp; <code>learner_portal.db</code>), đảm bảo phân quyền chặt chẽ.</p>
+      <p class="sub">Hệ thống được thiết kế theo kiến trúc 2 phân hệ độc lập với cơ sở dữ liệu và phiên xác thực tách biệt hoàn toàn, đảm bảo phân quyền chặt chẽ và bảo mật dữ liệu cá nhân.</p>
     </div>
 
     <div class="cards">
       <div class="portal-card">
         <div>
-          <span class="tag tag-admin">KHO TÀI KHOẢN A • QUẢN TRỊ VIÊN</span>
-          <h2>🏛️ Cổng Phòng Đào tạo & Tổ chức – Cán bộ</h2>
+          <span class="tag tag-admin">PHÂN HỆ QUẢN TRỊ • PHÒNG ĐÀO TẠO &amp; TỔ CHỨC – CÁN BỘ</span>
+          <h2>🏛️ Cổng Quản trị & Quy hoạch Năng lực</h2>
           <p>Dành riêng cho lãnh đạo phòng và chuyên viên TCCB theo dõi Heatmap đơn vị, thống kê ẩn danh đa chiều, điều chỉnh trọng số AHP theo 5 vị trí việc làm, duyệt minh chứng học tập IDP và quản lý cấp tài khoản.</p>
           <div class="feature-pills">
             <span class="fpill fpill-blue">Heatmap &amp; Ẩn danh n ≥ 5</span>
@@ -104,19 +104,19 @@
             <span class="fpill fpill-blue">Sao lưu SHA-256</span>
           </div>
           <div class="meta">
-            <strong>Đường dẫn:</strong> <code>/admin</code><br/>
-            <strong>Ổ nhớ:</strong> <code>storage/admin_portal.db</code> (chỉ tài khoản được cấp)<br/>
+            <strong>Đối tượng:</strong> Lãnh đạo đơn vị, chuyên viên Phòng Đào tạo &amp; TCCB<br/>
+            <strong>Cơ chế:</strong> Kho dữ liệu quản trị độc lập (chỉ tài khoản được cấp)<br/>
             <strong>Tài khoản mẫu:</strong> <code>daotao_admin</code> / <code>Admin@123</code>
           </div>
         </div>
-        <a href="/admin" class="btn btn-admin">Đăng nhập Cổng Quản trị (/admin) →</a>
+        <a href="/admin" class="btn btn-admin">Đăng nhập Cổng Quản trị &amp; Quy hoạch →</a>
       </div>
 
       <div class="portal-card">
         <div>
-          <span class="tag tag-learner">KHO TÀI KHOẢN B • NGƯỜI HỌC / TỰ ĐÁNH GIÁ</span>
-          <h2>🎮 Cổng Tự đánh giá Giáo viên, Học sinh & Chuyên viên</h2>
-          <p>Dành cho giáo viên, học sinh/sinh viên và cán bộ tự chẩn đoán thiếu sót qua 6 miền năng lực số, theo dõi tiến bộ qua từng kỳ, làm bài tình huống SJT 12 câu và thực thi lộ trình học tập cá nhân 30–60–90 ngày.</p>
+          <span class="tag tag-learner">PHÂN HỆ CÁ NHÂN • CÁN BỘ, GIẢNG VIÊN &amp; NGƯỜI HỌC</span>
+          <h2>🎓 Cổng Đánh giá & Phát triển Năng lực Cá nhân</h2>
+          <p>Dành cho chuyên viên hành chính, giảng viên, giáo viên và người học đánh giá năng lực định kỳ, làm bài tình huống SJT 12 câu, theo dõi tiến bộ qua từng kỳ và thực thi lộ trình bồi dưỡng IDP 30–60–90 ngày.</p>
           <div class="feature-pills">
             <span class="fpill fpill-teal">Biểu đồ Xu hướng &amp; Miền</span>
             <span class="fpill fpill-teal">IDP 30–60–90 ngày</span>
@@ -124,12 +124,12 @@
             <span class="fpill fpill-teal">Chữ ký HMAC-SHA256</span>
           </div>
           <div class="meta">
-            <strong>Đường dẫn:</strong> <code>/hocvien</code><br/>
-            <strong>Ổ nhớ:</strong> <code>storage/learner_portal.db</code> (tài khoản cấp & tự đăng ký)<br/>
+            <strong>Đối tượng:</strong> Chuyên viên hành chính, giảng viên, giáo viên &amp; sinh viên<br/>
+            <strong>Cơ chế:</strong> Kho hồ sơ cá nhân độc lập (tài khoản cấp &amp; tự đăng ký)<br/>
             <strong>Mẫu SV (đi lên):</strong> <code>hocsinh01</code> / <code>Hs@12345</code> • <strong>Mẫu GV (cần chỉnh nhịp):</strong> <code>giaovien01</code> / <code>Gv@12345</code>
           </div>
         </div>
-        <a href="/hocvien" class="btn btn-learner">Đăng nhập Cổng Tự đánh giá (/hocvien) →</a>
+        <a href="/hocvien" class="btn btn-learner">Đăng nhập Cổng Đánh giá &amp; Phát triển →</a>
       </div>
     </div>
 

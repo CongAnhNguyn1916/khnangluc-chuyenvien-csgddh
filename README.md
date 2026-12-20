@@ -65,7 +65,7 @@ flowchart LR
 
 ### Danh mục Ca sử dụng (Use Cases)
 
-#### Phân hệ Quản trị (`/admin` — Cán bộ Phòng Đào tạo / Tổ chức – Cán bộ)
+#### Cổng Quản trị & Quy hoạch Năng lực (Phòng Đào tạo / Tổ chức – Cán bộ)
 
 | Mã UC | Tên ca sử dụng | Tác nhân | Luồng xử lý chính & Đầu ra |
 | :--- | :--- | :--- | :--- |
@@ -76,7 +76,7 @@ flowchart LR
 | `UC-05` | Xử lý khiếu nại & yêu cầu đánh giá lại | Quản trị viên | Tiếp nhận và cập nhật trạng thái xử lý yêu cầu phúc khảo hoặc minh chứng bổ sung của người dùng qua `POST /api/admin/appeals`. |
 | `UC-06` | Sao lưu trực tuyến cơ sở dữ liệu | Quản trị viên | Kích hoạt `POST /api/admin/backup` để tạo bản sao lưu nhất quán qua `sqlite3.Connection.backup()` kèm mã kiểm tra `SHA-256`. |
 
-#### Phân hệ Tự đánh giá (`/hocvien` — Chuyên viên, Giáo viên, Học sinh/Sinh viên)
+#### Cổng Đánh giá & Phát triển Năng lực Cá nhân (Chuyên viên, Giáo viên, Học sinh/Sinh viên)
 
 | Mã UC | Tên ca sử dụng | Tác nhân | Luồng xử lý chính & Đầu ra |
 | :--- | :--- | :--- | :--- |
@@ -143,7 +143,7 @@ Các biện pháp an toàn dữ liệu và quản trị AI đã triển khai tro
 | Nhóm endpoint | Phương thức | Mô tả |
 | :--- | :--- | :--- |
 | `/healthz` | `GET` | Kiểm tra trạng thái máy chủ và các phiên bản migration CSDL |
-| `/`, `/admin`, `/hocvien` | `GET` | Phục vụ trang chọn cổng, Cổng Quản trị và Cổng Tự đánh giá |
+| `/`, `/admin`, `/hocvien` | `GET` | Phục vụ trang chọn cổng, Cổng Quản trị & Quy hoạch Năng lực và Cổng Đánh giá & Phát triển Năng lực Cá nhân |
 | `/api/model`, `/api/roles` | `GET` | Trả về tham số khung mô hình demo và cấu hình 5 nhóm vị trí việc làm |
 | `/api/predict` | `POST` | Tính bậc năng lực, khoảng trống theo vị trí và khuyến nghị 30-60-90 ngày |
 | `/api/admin/login`, `/api/admin/logout`, `/api/admin/me` | `POST`, `GET` | Xác thực và quản lý phiên riêng của quản trị viên |

@@ -6,7 +6,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#2563eb" />
-  <title>Cổng Quản trị (/admin) — Phòng Đào tạo & Tổ chức - Cán bộ</title>
+  <title>Cổng Quản trị & Quy hoạch Năng lực — Phòng Đào tạo & Tổ chức - Cán bộ</title>
   <style>
     :root {
       --navy: #0f172a; --navy-light: #1e293b; --blue: #2563eb; --emerald: #059669;
@@ -167,16 +167,16 @@
   <section id="loginView" class="auth-screen">
     <div class="auth-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span class="badge badge-blue">KHO QUẢN TRỊ • admin_portal.db</span>
+        <span class="badge badge-blue">PHÂN HỆ QUẢN TRỊ • BẢO MẬT NỘI BỘ</span>
         <a href="/" style="font-size:12px;color:#2563eb;text-decoration:none;font-weight:600;">← Chọn cổng khác</a>
       </div>
-      <h1>🏛️ Đăng nhập Phòng Đào tạo / TCCB</h1>
-      <p>Chỉ sử dụng tài khoản nội bộ đã được nhà trường cấp phát trong ổ nhớ Quản trị.</p>
+      <h1>🏛️ Cổng Quản trị &amp; Quy hoạch Năng lực</h1>
+      <p>Chỉ sử dụng tài khoản nội bộ đã được nhà trường cấp phát cho Phòng Đào tạo &amp; TCCB.</p>
       <div id="loginErr" class="err-msg"></div>
       <form onsubmit="handleAdminLogin(event)">
         <div class="field"><label>Tên đăng nhập</label><input id="loginUser" type="text" required placeholder="VD: daotao_admin" /></div>
         <div class="field"><label>Mật khẩu</label><input id="loginPass" type="password" required placeholder="Nhập mật khẩu" /></div>
-        <button type="submit" class="btn-primary">Đăng nhập Cổng Quản trị</button>
+        <button type="submit" class="btn-primary">Đăng nhập Cổng Quản trị &amp; Quy hoạch</button>
       </form>
       <div class="demo-hint">
         <strong>Tài khoản cấp sẵn (Demo):</strong><br/>
@@ -192,9 +192,9 @@
     <aside class="sidebar">
       <div>
         <div class="sb-brand">
-          <div class="sb-badge">ADMIN PORTAL • KHO A</div>
-          <div class="sb-title">Quản trị Năng lực CSGD ĐH</div>
-          <div class="sb-sub">storage/admin_portal.db</div>
+          <div class="sb-badge">PHÂN HỆ QUẢN TRỊ</div>
+          <div class="sb-title">Quản trị &amp; Quy hoạch Năng lực</div>
+          <div class="sb-sub">Phòng Đào tạo &amp; Tổ chức – Cán bộ</div>
         </div>
         <nav class="sb-nav">
           <button type="button" class="nav-item active" onclick="switchSection('overview', this)">📊 Tổng quan & Heatmap</button>
@@ -266,7 +266,7 @@
 
         <div class="card" style="margin-top:20px;margin-bottom:0;">
           <div class="card-header">
-            <h3>📡 Dữ liệu Thực tế từ Kho /hocvien (Áp dụng Ẩn danh 2 lớp n ≥ 5)</h3>
+            <h3>📡 Dữ liệu Thực tế từ Cổng Đánh giá Cá nhân (Áp dụng Ẩn danh 2 lớp n ≥ 5)</h3>
             <span class="badge badge-green" id="liveAnalyticsBadge">Đang đồng bộ SQLite...</span>
           </div>
           <div class="table-wrap">
@@ -343,7 +343,7 @@
         <div class="card">
           <div class="card-header">
             <h3>📩 Danh sách Yêu cầu Rà soát / Khiếu nại (Human Review DB)</h3>
-            <span class="badge badge-blue">Lưu tại admin_portal.db</span>
+            <span class="badge badge-blue">Hồ sơ thẩm định nội bộ</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -383,8 +383,8 @@
               <form onsubmit="issueNewAccount(event)">
                 <div class="field"><label>Cấp vào kho dữ liệu</label>
                   <select id="newAccPortal" onchange="toggleLearnerMetaFields()">
-                    <option value="learner">Kho Học viên / Giáo viên (/hocvien — learner_portal.db)</option>
-                    <option value="admin">Kho Quản trị Phòng Đào tạo (/admin — admin_portal.db)</option>
+                    <option value="learner">Cổng Đánh giá &amp; Phát triển Năng lực Cá nhân</option>
+                    <option value="admin">Cổng Quản trị &amp; Quy hoạch Năng lực</option>
                   </select>
                 </div>
                 <div class="field"><label>Tên đăng nhập</label><input id="newAccUser" type="text" required placeholder="vd: chuyenvien02" /></div>
@@ -568,7 +568,7 @@
       if (res.ok && toast) {
         const d = await res.json();
         const b = d.backup.backups;
-        toast.innerHTML = `✅ Đã sao lưu an toàn vào <code>storage/backups/</code>:<br/>• ${escapeHtml(b.admin.filename)} (SHA-256: <code>${escapeHtml(b.admin.sha256.slice(0, 16))}...</code>)<br/>• ${escapeHtml(b.learner.filename)} (SHA-256: <code>${escapeHtml(b.learner.sha256.slice(0, 16))}...</code>)`;
+        toast.innerHTML = `✅ Đã tạo bản sao lưu an toàn kèm mã kiểm tra toàn vẹn:<br/>• ${escapeHtml(b.admin.filename)} (SHA-256: <code>${escapeHtml(b.admin.sha256.slice(0, 16))}...</code>)<br/>• ${escapeHtml(b.learner.filename)} (SHA-256: <code>${escapeHtml(b.learner.sha256.slice(0, 16))}...</code>)`;
         toast.style.display = 'block';
       }
     }
@@ -687,7 +687,7 @@
       if (!res.ok) return;
       const data = await res.json();
       document.getElementById('liveAnalyticsBadge').textContent = `Tổng bài làm thật: ${data.total_assessments}`;
-      renderPrivacyBucketRows('liveAnalyticsBody', data.units, 'unit', 'Chưa có bài tự đánh giá nào được lưu từ cổng /hocvien.');
+      renderPrivacyBucketRows('liveAnalyticsBody', data.units, 'unit', 'Chưa có bài đánh giá nào được lưu từ Cổng Đánh giá & Phát triển Cá nhân.');
       renderPrivacyBucketRows('liveTenureBody', data.by_tenure ? data.by_tenure.groups : [], 'group', 'Chưa có dữ liệu phân tổ thâm niên.');
       renderPrivacyBucketRows('liveTierBody', data.by_oecd_tier ? data.by_oecd_tier.groups : [], 'group', 'Chưa có dữ liệu phân tổ ngạch / bậc.');
       const abody = document.getElementById('liveAppealsBody');
@@ -709,7 +709,7 @@
       });
       const toast = document.getElementById('appealToast');
       if (res.ok && toast) {
-        toast.textContent = `✅ Đã lưu yêu cầu rà soát hồ sơ ${staffId} vào admin_portal.db (Human Review).`;
+        toast.textContent = `✅ Đã lưu yêu cầu rà soát hồ sơ ${staffId} vào hệ thống thẩm định (Human Review).`;
         toast.style.display = 'block';
         loadLiveAnalytics();
       }
