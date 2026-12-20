@@ -30,7 +30,7 @@
 | `VN_HE_Students_AI_Perceived_Ease_Of_Use` | 789 | 3.629 | **0.8390** |
 | `VN_HE_Students_AI_Self_Efficacy` | 789 | 3.565 | **0.8788** |
 
-- **So sánh Dự báo Tiêu chí (`BI` từ `PU, PEOU, SE, ATT, FC`, 5-Fold CV)**: Dummy $R^2 = `-0.0051`$ | Ridge $R^2 = `0.6702`$ (Permutation $p = `0.0196`$) | Neural MLP (`[16, 8]`) $R^2 = `0.6274`$ ($RMSE = `0.4782`$).
+- **So sánh Dự báo Tiêu chí (`BI` từ `PU, PEOU, SE, ATT, FC`, 5-Fold CV)**: Dummy $R^2 = `-0.0051`$ | Ridge $R^2 = `0.6702`$ (Permutation $p = `0.0196`$) | Neural MLP (`[16, 8]`) $R^2 = `0.6274`$ ($RMSE = `0.4782`$) | Neural MLP + Dropout(0.15) $R^2 = `0.5762`$ ($RMSE = `0.5108`$).
 - **EDA & Độ tin cậy ($\alpha$ vs. $\omega$)**: `n = 789`, missing = `0.0%`.
 
 | Cấu trúc (OSF `d2v5r`) | Mean | SD | Cronbach's $\alpha$ | McDonald's $\omega$ |

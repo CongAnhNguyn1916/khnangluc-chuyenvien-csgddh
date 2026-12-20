@@ -21,12 +21,16 @@ class MLPRegressor:
         lr: float = 0.01,
         epochs: int = 50,
         l2: float = 1e-3,
+        dropout_rate: float = 0.0,
         seed: int = 42,
     ):
+        if dropout_rate < 0.0 or dropout_rate >= 1.0:
+            raise ValueError("dropout_rate must be in [0.0, 1.0)")
         self.hidden_sizes = hidden_sizes
         self.lr = lr
         self.epochs = epochs
         self.l2 = l2
+        self.dropout_rate = dropout_rate
         self.seed = seed
         self.means: List[float] = []
         self.stds: List[float] = []
@@ -48,9 +52,10 @@ class MLPRegressor:
             self.weights.append(w_mat)
             self.biases.append(b_vec)
 
-    def _forward(self, x: List[float]):
+    def _forward(self, x: List[float], training: bool = False, rng: random.Random = None):
         acts = [x]
         pre_acts = []
+        masks: List[List[float]] = []
         cur = x
         n_layers = len(self.weights)
         for l_idx in range(n_layers):
@@ -63,10 +68,18 @@ class MLPRegressor:
             pre_acts.append(z)
             if l_idx < n_layers - 1:
                 cur = [v if v > 0.0 else 0.0 for v in z]
+                if training and self.dropout_rate > 0.0 and rng is not None:
+                    keep_prob = 1.0 - self.dropout_rate
+                    scale = 1.0 / keep_prob
+                    mask = [scale if rng.random() < keep_prob else 0.0 for _ in cur]
+                    cur = [cur[j] * mask[j] for j in range(len(cur))]
+                else:
+                    mask = [1.0 for _ in cur]
+                masks.append(mask)
             else:
                 cur = z
             acts.append(cur)
-        return acts, pre_acts
+        return acts, pre_acts, masks
 
     def fit(self, X: List[List[float]], y: List[float]):
         n = len(X)
@@ -87,7 +100,7 @@ class MLPRegressor:
         for _ in range(self.epochs):
             rng.shuffle(indices)
             for idx in indices:
-                acts, pre_acts = self._forward(Xn[idx])
+                acts, pre_acts, masks = self._forward(Xn[idx], training=True, rng=rng)
                 err_out = acts[-1][0] - yn[idx]
                 deltas: List[List[float]] = [[] for _ in range(n_layers)]
                 deltas[-1] = [_clip(2.0 * err_out)]
@@ -98,10 +111,10 @@ class MLPRegressor:
                     z = pre_acts[l_idx]
                     d_cur = []
                     for j in range(len(z)):
-                        if z[j] <= 0.0:
+                        if z[j] <= 0.0 or masks[l_idx][j] == 0.0:
                             d_cur.append(0.0)
                         else:
-                            g = sum(nxt_w[m][j] * nxt_d[m] for m in range(len(nxt_d)))
+                            g = sum(nxt_w[m][j] * nxt_d[m] for m in range(len(nxt_d))) * masks[l_idx][j]
                             d_cur.append(_clip(g))
                     deltas[l_idx] = d_cur
 
@@ -119,7 +132,7 @@ class MLPRegressor:
         preds = []
         for row in X:
             xn = [(row[j] - self.means[j]) / self.stds[j] for j in range(len(row))]
-            acts, _ = self._forward(xn)
+            acts, _, _ = self._forward(xn, training=False)
             preds.append(acts[-1][0] * self.y_std + self.y_mean)
         return preds
 
@@ -132,6 +145,7 @@ def evaluate_mlp_cv(
     lr: float = 0.01,
     epochs: int = 45,
     l2: float = 1e-3,
+    dropout_rate: float = 0.0,
     seed: int = 42,
 ) -> Dict:
     n = len(X)
@@ -151,7 +165,14 @@ def evaluate_mlp_cv(
         y_te = [y[i] for i in range(n) if i in test_idx]
         if not X_tr or not X_te:
             continue
-        model = MLPRegressor(hidden_sizes=hidden_sizes, lr=lr, epochs=epochs, l2=l2, seed=seed + f)
+        model = MLPRegressor(
+            hidden_sizes=hidden_sizes,
+            lr=lr,
+            epochs=epochs,
+            l2=l2,
+            dropout_rate=dropout_rate,
+            seed=seed + f,
+        )
         model.fit(X_tr, y_tr)
         y_hat = model.predict(X_te)
         r2s.append(r2_score(y_te, y_hat))
@@ -163,4 +184,5 @@ def evaluate_mlp_cv(
         "mlp_rmse": round(mean(rmses), 4),
         "hidden_sizes": list(hidden_sizes),
         "epochs": epochs,
+        "dropout_rate": dropout_rate,
     }

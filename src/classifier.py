@@ -112,10 +112,6 @@ def train_and_evaluate_classifier(
     dim = len(X[0])
     n_classes = len(classes)
 
-    f_means = [mean([row[d] for row in X]) for d in range(dim)]
-    f_stds = [std_dev([row[d] for row in X], f_means[d]) or 1.0 for d in range(dim)]
-    X_norm = [[(row[d] - f_means[d]) / f_stds[d] for d in range(dim)] for row in X]
-
     indices = list(range(n))
     random.Random(seed).shuffle(indices)
     fold_accs = []
@@ -124,12 +120,15 @@ def train_and_evaluate_classifier(
         val_set = set(indices[f::folds])
         train_idx = [i for i in indices if i not in val_set]
         val_idx = [i for i in indices if i in val_set]
-        W, b = _fit_softmax(X_norm, y, train_idx, n_classes, dim, lr, cv_epochs, l2_reg)
+        tr_means = [mean([X[i][d] for i in train_idx]) for d in range(dim)]
+        tr_stds = [std_dev([X[i][d] for i in train_idx], tr_means[d]) or 1.0 for d in range(dim)]
+        X_fold_norm = [[(row[d] - tr_means[d]) / tr_stds[d] for d in range(dim)] for row in X]
+        W, b = _fit_softmax(X_fold_norm, y, train_idx, n_classes, dim, lr, cv_epochs, l2_reg)
 
         correct = 0
         for i in val_idx:
             logits = [
-                sum(W[c][d] * X_norm[i][d] for d in range(dim)) + b[c]
+                sum(W[c][d] * X_fold_norm[i][d] for d in range(dim)) + b[c]
                 for c in range(n_classes)
             ]
             pred = max(range(n_classes), key=lambda c: logits[c])
@@ -137,6 +136,9 @@ def train_and_evaluate_classifier(
                 correct += 1
         fold_accs.append(correct / len(val_idx))
 
+    f_means = [mean([row[d] for row in X]) for d in range(dim)]
+    f_stds = [std_dev([row[d] for row in X], f_means[d]) or 1.0 for d in range(dim)]
+    X_norm = [[(row[d] - f_means[d]) / f_stds[d] for d in range(dim)] for row in X]
     W_final, b_final = _fit_softmax(X_norm, y, list(range(n)), n_classes, dim, lr, final_epochs, l2_reg)
 
     return {

@@ -321,13 +321,13 @@
         0.5865
       ],
       "cv_5fold_accuracies": [
-        93.75,
+        92.92,
         95.42,
         92.92,
         96.25,
         93.33
       ],
-      "cv_mean_accuracy_pct": 94.33,
+      "cv_mean_accuracy_pct": 94.17,
       "leakage_audit": {
         "leakage_detected": true,
         "corr_with_row_mean": 0.8886,
@@ -703,12 +703,12 @@
       ],
       "cv_5fold_accuracies": [
         94.0,
-        89.67,
-        91.67,
-        92.67,
-        94.0
+        89.33,
+        91.33,
+        92.33,
+        93.67
       ],
-      "cv_mean_accuracy_pct": 92.4,
+      "cv_mean_accuracy_pct": 92.13,
       "leakage_audit": {
         "leakage_detected": true,
         "corr_with_row_mean": 0.9337,

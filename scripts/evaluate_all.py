@@ -57,7 +57,13 @@ def _run_vn_student_criterion_and_mlp_demo():
     if len(X) < 30:
         return None, None, None
     crit = k_fold_r2_and_permutation_test(X, y, n_splits=5, n_perm=50, l2=1.0, seed=42)
-    mlp = evaluate_mlp_cv(X, y, n_splits=5, hidden_sizes=(16, 8), lr=0.01, epochs=45, l2=1e-3, seed=42)
+    mlp = evaluate_mlp_cv(X, y, n_splits=5, hidden_sizes=(16, 8), lr=0.01, epochs=45, l2=1e-3, dropout_rate=0.0, seed=42)
+    mlp_drop = evaluate_mlp_cv(X, y, n_splits=5, hidden_sizes=(16, 8), lr=0.01, epochs=45, l2=1e-3, dropout_rate=0.15, seed=42)
+    mlp["with_dropout_015"] = {
+        "mlp_r2": mlp_drop["mlp_r2"],
+        "mlp_rmse": mlp_drop["mlp_rmse"],
+        "dropout_rate": mlp_drop["dropout_rate"],
+    }
     eda_dif = run_real_vn_eda_and_dif(csv_path)
     return crit, mlp, eda_dif
 
@@ -148,9 +154,15 @@ def main():
         lines.append(f"| `{sc['scale']}` | {sc['n']} | {sc['mean']:.3f} | **{sc['alpha']:.4f}** |")
 
     if criterion_demo and mlp_demo:
+        drop_info = mlp_demo.get("with_dropout_015")
+        drop_text = (
+            f" | Neural MLP + Dropout({drop_info['dropout_rate']}) $R^2 = `{drop_info['mlp_r2']}`$ ($RMSE = `{drop_info['mlp_rmse']}`$)"
+            if drop_info
+            else ""
+        )
         lines += [
             "",
-            f"- **So sánh Dự báo Tiêu chí (`BI` từ `PU, PEOU, SE, ATT, FC`, 5-Fold CV)**: Dummy $R^2 = `{criterion_demo['dummy_r2']}`$ | Ridge $R^2 = `{criterion_demo['ridge_r2']}`$ (Permutation $p = `{criterion_demo['perm_p_value']}`$) | Neural MLP (`{mlp_demo['hidden_sizes']}`) $R^2 = `{mlp_demo['mlp_r2']}`$ ($RMSE = `{mlp_demo['mlp_rmse']}`$).",
+            f"- **So sánh Dự báo Tiêu chí (`BI` từ `PU, PEOU, SE, ATT, FC`, 5-Fold CV)**: Dummy $R^2 = `{criterion_demo['dummy_r2']}`$ | Ridge $R^2 = `{criterion_demo['ridge_r2']}`$ (Permutation $p = `{criterion_demo['perm_p_value']}`$) | Neural MLP (`{mlp_demo['hidden_sizes']}`) $R^2 = `{mlp_demo['mlp_r2']}`$ ($RMSE = `{mlp_demo['mlp_rmse']}`$){drop_text}.",
         ]
 
     if eda_dif_demo:
