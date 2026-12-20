@@ -1,0 +1,332 @@
+{
+  "dataset_type": "SYNTHETIC_APP_TEST_DEMO",
+  "description": "Bo du lieu mo phong danh rieng cho kiem thu giao dien va tinh nang App Desktop / Web (khong dung cho ket luan thuc nghiem khoa hoc).",
+  "default_password": "Test@123",
+  "sjt_profiles": {
+    "high": {
+      "SJT01": "B",
+      "SJT02": "C",
+      "SJT03": "A",
+      "SJT04": "C",
+      "SJT05": "B",
+      "SJT06": "C",
+      "SJT07": "C",
+      "SJT08": "B",
+      "SJT09": "C",
+      "SJT10": "C",
+      "SJT11": "C",
+      "SJT12": "B"
+    },
+    "medium": {
+      "SJT01": "B",
+      "SJT02": "C",
+      "SJT03": "A",
+      "SJT04": "C",
+      "SJT05": "B",
+      "SJT06": "C",
+      "SJT07": "B",
+      "SJT08": "C",
+      "SJT09": "B",
+      "SJT10": "A",
+      "SJT11": "A",
+      "SJT12": "A"
+    },
+    "low": {
+      "SJT01": "A",
+      "SJT02": "B",
+      "SJT03": "B",
+      "SJT04": "D",
+      "SJT05": "C",
+      "SJT06": "D",
+      "SJT07": "B",
+      "SJT08": "C",
+      "SJT09": "B",
+      "SJT10": "A",
+      "SJT11": "A",
+      "SJT12": "A"
+    }
+  },
+  "accounts": [
+    {
+      "username": "cv_daotao_01",
+      "full_name": "Nguyễn Minh Châu",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Đào tạo",
+      "tenure_group": "3-5 năm",
+      "oecd_tier": "Chuyên viên",
+      "sjt_profile": "high",
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2025-2026", "avg_score": 2.95, "rank_label": "TC1 / CB2", "scores": [3.2, 3.3, 2.2, 2.5, 3.1, 3.4], "days_ago": 210 },
+        { "period_type": "semester", "term_label": "HK2 2025-2026", "avg_score": 3.48, "rank_label": "TC2 (Thành thạo)", "scores": [3.7, 3.6, 3.0, 3.2, 3.6, 3.8], "days_ago": 120 },
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 4.02, "rank_label": "TC2 (Thành thạo)", "scores": [4.2, 4.1, 3.8, 3.9, 4.0, 4.1], "days_ago": 35 },
+        { "period_type": "month", "term_label": "Tháng 10/2026", "avg_score": 3.62, "rank_label": "TC2 (Thành thạo)", "scores": [3.8, 3.7, 3.2, 3.5, 3.7, 3.8], "days_ago": 60 },
+        { "period_type": "month", "term_label": "Tháng 11/2026", "avg_score": 3.88, "rank_label": "TC2 (Thành thạo)", "scores": [4.0, 3.9, 3.6, 3.8, 3.9, 4.1], "days_ago": 30 },
+        { "period_type": "month", "term_label": "Tháng 12/2026", "avg_score": 4.15, "rank_label": "NC1 (Nâng cao)", "scores": [4.3, 4.2, 4.0, 4.0, 4.1, 4.3], "days_ago": 2 }
+      ],
+      "idp_demo": {
+        "target_score": 4.3,
+        "updates": [
+          {
+            "index": 0,
+            "status": "completed",
+            "evidence_url": "https://uet.vnu.edu.vn/minh-chung/daotao-01-kpi",
+            "evidence_note": "Đã hoàn thành báo cáo đối chiếu quy chế đào tạo mới.",
+            "review_status": "approved",
+            "reviewer_note": "Minh chứng đầy đủ, đạt yêu cầu.",
+            "reviewed_by": "daotao_admin"
+          },
+          {
+            "index": 1,
+            "status": "completed",
+            "evidence_url": "https://uet.vnu.edu.vn/minh-chung/daotao-01-ai",
+            "evidence_note": "Đã ẩn danh hóa bảng dữ liệu sinh viên trước khi tổng hợp.",
+            "review_status": "unreviewed",
+            "reviewer_note": "",
+            "reviewed_by": ""
+          }
+        ]
+      }
+    },
+    {
+      "username": "cv_daotao_02",
+      "full_name": "Trần Quốc Bảo",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Đào tạo",
+      "tenure_group": "6-10 năm",
+      "oecd_tier": "Chuyên viên chính",
+      "sjt_profile": "medium",
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.78, "rank_label": "TC2 (Thành thạo)", "scores": [4.1, 4.0, 3.2, 3.8, 3.9, 3.7], "days_ago": 14 }
+      ],
+      "idp_demo": {
+        "target_score": 4.1,
+        "updates": [
+          {
+            "index": 0,
+            "status": "in_progress",
+            "evidence_url": "https://uet.vnu.edu.vn/minh-chung/daotao-02-iso",
+            "evidence_note": "Đang hoàn thiện sơ đồ quy trình ISO đăng ký học phần.",
+            "review_status": "needs_revision",
+            "reviewer_note": "Cần bổ sung phụ lục mẫu phản hồi sinh viên.",
+            "reviewed_by": "tccb_chuyenvien"
+          }
+        ]
+      }
+    },
+    {
+      "username": "cv_daotao_03",
+      "full_name": "Lê Thị Kim Ngân",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Đào tạo",
+      "tenure_group": "6-10 năm",
+      "oecd_tier": "Chuyên viên chính",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.85, "rank_label": "TC2 (Thành thạo)", "scores": [4.0, 4.1, 3.5, 3.7, 3.8, 4.0], "days_ago": 12 }
+      ]
+    },
+    {
+      "username": "cv_daotao_04",
+      "full_name": "Phạm Đức Thắng",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Đào tạo",
+      "tenure_group": "3-5 năm",
+      "oecd_tier": "Chuyên viên",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.55, "rank_label": "TC2 (Thành thạo)", "scores": [3.6, 3.7, 3.4, 3.5, 3.6, 3.5], "days_ago": 11 }
+      ]
+    },
+    {
+      "username": "cv_daotao_05",
+      "full_name": "Vũ Ngọc Diệp",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Đào tạo",
+      "tenure_group": "6-10 năm",
+      "oecd_tier": "Chuyên viên chính",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.92, "rank_label": "TC2 (Thành thạo)", "scores": [4.1, 4.0, 3.7, 3.9, 3.9, 3.9], "days_ago": 9 }
+      ]
+    },
+    {
+      "username": "cv_daotao_06",
+      "full_name": "Đặng Hải Nam",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Đào tạo",
+      "tenure_group": "6-10 năm",
+      "oecd_tier": "Chuyên viên chính",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.68, "rank_label": "TC2 (Thành thạo)", "scores": [3.8, 3.8, 3.5, 3.6, 3.7, 3.7], "days_ago": 8 }
+      ]
+    },
+    {
+      "username": "cv_hcth_01",
+      "full_name": "Hoàng Thị Thanh Mai",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Hành chính - Tổng hợp",
+      "tenure_group": ">10 năm",
+      "oecd_tier": "Chuyên viên chính",
+      "sjt_profile": "low",
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2025-2026", "avg_score": 3.52, "rank_label": "TC2 (Thành thạo)", "scores": [4.2, 4.0, 2.5, 3.2, 3.6, 3.6], "days_ago": 200 },
+        { "period_type": "semester", "term_label": "HK2 2025-2026", "avg_score": 3.40, "rank_label": "TC1 / CB2", "scores": [4.1, 3.9, 2.3, 3.0, 3.6, 3.5], "days_ago": 110 },
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.12, "rank_label": "TC1 / CB2", "scores": [4.0, 3.8, 2.0, 2.7, 3.2, 3.0], "days_ago": 5 }
+      ],
+      "idp_demo": {
+        "target_score": 3.8,
+        "updates": [
+          {
+            "index": 0,
+            "status": "completed",
+            "evidence_url": "https://uet.vnu.edu.vn/minh-chung/hcth-01-eoffice",
+            "evidence_note": "Hoàn thành thực hành lọc văn bản và theo dõi E-Office.",
+            "review_status": "unreviewed",
+            "reviewer_note": "",
+            "reviewed_by": ""
+          }
+        ]
+      }
+    },
+    {
+      "username": "cv_hcth_02",
+      "full_name": "Bùi Văn Sơn",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Hành chính - Tổng hợp",
+      "tenure_group": "6-10 năm",
+      "oecd_tier": "Chuyên viên chính",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.42, "rank_label": "TC1 / CB2", "scores": [3.8, 3.7, 2.8, 3.3, 3.5, 3.4], "days_ago": 16 }
+      ]
+    },
+    {
+      "username": "cv_hcth_03",
+      "full_name": "Đỗ Thị Phương Linh",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Hành chính - Tổng hợp",
+      "tenure_group": "3-5 năm",
+      "oecd_tier": "Chuyên viên",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.35, "rank_label": "TC1 / CB2", "scores": [3.6, 3.6, 2.9, 3.2, 3.4, 3.4], "days_ago": 15 }
+      ]
+    },
+    {
+      "username": "cv_hcth_04",
+      "full_name": "Phan Trung Kiên",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Hành chính - Tổng hợp",
+      "tenure_group": "<3 năm",
+      "oecd_tier": "Chuyên viên",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.20, "rank_label": "TC1 / CB2", "scores": [3.3, 3.3, 3.0, 3.1, 3.3, 3.2], "days_ago": 13 }
+      ]
+    },
+    {
+      "username": "cv_hcth_05",
+      "full_name": "Ngô Thị Thu Trang",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Hành chính - Tổng hợp",
+      "tenure_group": "<3 năm",
+      "oecd_tier": "Chuyên viên",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.28, "rank_label": "TC1 / CB2", "scores": [3.4, 3.5, 2.9, 3.2, 3.4, 3.3], "days_ago": 10 }
+      ]
+    },
+    {
+      "username": "cv_hcth_06",
+      "full_name": "Lý Minh Tuấn",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Hành chính - Tổng hợp",
+      "tenure_group": "3-5 năm",
+      "oecd_tier": "Chuyên viên",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.48, "rank_label": "TC2 (Thành thạo)", "scores": [3.7, 3.7, 3.1, 3.4, 3.5, 3.5], "days_ago": 7 }
+      ]
+    },
+    {
+      "username": "cv_cntt_01",
+      "full_name": "Đinh Quang Huy",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Công nghệ thông tin",
+      "tenure_group": "3-5 năm",
+      "oecd_tier": "Chuyên viên",
+      "sjt_profile": "high",
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 4.35, "rank_label": "NC1 (Nâng cao)", "scores": [3.9, 4.1, 4.8, 4.6, 4.3, 4.4], "days_ago": 6 }
+      ],
+      "idp_demo": {
+        "target_score": 4.5,
+        "updates": [
+          {
+            "index": 0,
+            "status": "completed",
+            "evidence_url": "https://uet.vnu.edu.vn/minh-chung/cntt-01-security",
+            "evidence_note": "Đã rà soát phân quyền và bật MFA toàn bộ tài khoản phòng.",
+            "review_status": "approved",
+            "reviewer_note": "Thực hiện tốt, đủ điều kiện làm Mentor.",
+            "reviewed_by": "daotao_admin"
+          }
+        ]
+      }
+    },
+    {
+      "username": "cv_cntt_02",
+      "full_name": "Trương Gia Hân",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Công nghệ thông tin",
+      "tenure_group": "<3 năm",
+      "oecd_tier": "Chuyên viên",
+      "sjt_profile": "medium",
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 4.05, "rank_label": "TC2 (Thành thạo)", "scores": [3.6, 3.8, 4.5, 4.4, 4.0, 4.0], "days_ago": 6 }
+      ]
+    },
+    {
+      "username": "cv_cntt_03",
+      "full_name": "Mai Thế Anh",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Công nghệ thông tin",
+      "tenure_group": "6-10 năm",
+      "oecd_tier": "Chuyên viên chính",
+      "sjt_profile": null,
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 4.22, "rank_label": "NC1 (Nâng cao)", "scores": [4.0, 4.1, 4.6, 4.5, 4.1, 4.0], "days_ago": 4 }
+      ]
+    },
+    {
+      "username": "cv_taichinh_01",
+      "full_name": "Võ Thị Bích Hạnh",
+      "role_type": "Chuyên viên hành chính",
+      "unit": "Phòng Tài chính - Kế hoạch",
+      "tenure_group": ">10 năm",
+      "oecd_tier": "Lãnh đạo phòng",
+      "sjt_profile": "medium",
+      "assessments": [
+        { "period_type": "semester", "term_label": "HK1 2026-2027", "avg_score": 3.95, "rank_label": "TC2 (Thành thạo)", "scores": [4.3, 4.2, 3.4, 3.8, 4.0, 4.0], "days_ago": 3 }
+      ]
+    }
+  ],
+  "appeals": [
+    {
+      "staff_id": "CV_0104",
+      "requested_by": "daotao_admin",
+      "note": "Đề nghị bổ sung minh chứng khóa tập huấn AI hành chính tháng 11/2026."
+    },
+    {
+      "staff_id": "CV_0219",
+      "requested_by": "tccb_chuyenvien",
+      "note": "Rà soát điểm chỉ báo GRP1_1 sau khi hoàn thành chuyên đề Luật GDĐH."
+    },
+    {
+      "staff_id": "CV_0312",
+      "requested_by": "daotao_admin",
+      "note": "Kiểm tra lại kết quả thực hành chữ ký số và bảo mật 2FA."
+    }
+  ]
+}
