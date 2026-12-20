@@ -192,6 +192,8 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                     data.get("role_or_type", ""),
                     data.get("unit", ""),
                     data.get("password", ""),
+                    tenure_group=data.get("tenure_group", ""),
+                    oecd_tier=data.get("oecd_tier", ""),
                 )
                 self._send_json({"portal": portal, "account": acc}, status=201)
             except ValueError as ex:
@@ -229,6 +231,8 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                     data.get("role_type", "Giáo viên"),
                     data.get("unit", ""),
                     data.get("password", ""),
+                    tenure_group=data.get("tenure_group", "<3 năm"),
+                    oecd_tier=data.get("oecd_tier", "Chuyên viên"),
                 )
                 auth = STORE.authenticate("learner", data.get("username", ""), data.get("password", ""))
                 cookie = f"learner_session={auth['token']}; Path=/; HttpOnly; SameSite=Lax"

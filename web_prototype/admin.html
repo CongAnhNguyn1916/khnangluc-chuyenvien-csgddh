@@ -81,8 +81,8 @@
     @media (max-width: 900px) {
       .app-shell { flex-direction: column; }
       .sidebar { width: 100%; height: auto; position: static; padding: 14px 16px; }
-      .sb-nav { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-      .nav-item { white-space: nowrap; padding: 8px 12px; }
+      .sb-nav { flex-direction: row; flex-wrap: wrap; gap: 6px; padding-bottom: 4px; }
+      .nav-item { white-space: nowrap; padding: 7px 11px; font-size: 12px; }
       .main-area { padding: 16px 14px 40px; }
     }
 
@@ -275,6 +275,26 @@
               <tbody id="liveAnalyticsBody"></tbody>
             </table>
           </div>
+          <div class="grid-equal" style="margin-top:16px;margin-bottom:0;">
+            <div>
+              <h4 style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;">⏳ Phân tổ theo Nhóm Thâm niên (by_tenure)</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Nhóm thâm niên</th><th>Số bài làm</th><th>Điểm TB</th><th>Trạng thái</th></tr></thead>
+                  <tbody id="liveTenureBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h4 style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;">🏅 Phân tổ theo Ngạch / Bậc vị trí (by_oecd_tier)</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Ngạch / Bậc</th><th>Số bài làm</th><th>Điểm TB</th><th>Trạng thái</th></tr></thead>
+                  <tbody id="liveTierBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -362,7 +382,7 @@
               <h4 style="font-size:13.5px;margin-bottom:10px;">➕ Cấp tài khoản mới</h4>
               <form onsubmit="issueNewAccount(event)">
                 <div class="field"><label>Cấp vào kho dữ liệu</label>
-                  <select id="newAccPortal">
+                  <select id="newAccPortal" onchange="toggleLearnerMetaFields()">
                     <option value="learner">Kho Học viên / Giáo viên (/hocvien — learner_portal.db)</option>
                     <option value="admin">Kho Quản trị Phòng Đào tạo (/admin — admin_portal.db)</option>
                   </select>
@@ -371,6 +391,25 @@
                 <div class="field"><label>Họ và tên</label><input id="newAccName" type="text" required placeholder="vd: Nguyễn Văn A" /></div>
                 <div class="field"><label>Vai trò / Đối tượng</label><input id="newAccRole" type="text" required value="Chuyên viên hành chính" /></div>
                 <div class="field"><label>Đơn vị</label><input id="newAccUnit" type="text" required value="Phòng Đào tạo" /></div>
+                <div id="learnerMetaFields" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div class="field">
+                    <label>Nhóm thâm niên</label>
+                    <select id="newAccTenure">
+                      <option value="<3 năm">&lt;3 năm</option>
+                      <option value="3-5 năm">3-5 năm</option>
+                      <option value="6-10 năm">6-10 năm</option>
+                      <option value=">10 năm">&gt;10 năm</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Ngạch / Bậc vị trí</label>
+                    <select id="newAccTier">
+                      <option value="Chuyên viên">Chuyên viên</option>
+                      <option value="Chuyên viên chính">Chuyên viên chính</option>
+                      <option value="Lãnh đạo phòng">Lãnh đạo phòng</option>
+                    </select>
+                  </div>
+                </div>
                 <div class="field"><label>Mật khẩu khởi tạo (≥ 6 ký tự)</label><input id="newAccPass" type="text" required value="Demo@123" /></div>
                 <button type="submit" class="btn-primary">Cấp tài khoản ngay</button>
                 <div id="issueToast" class="toast-ok"></div>
@@ -401,6 +440,15 @@
       document.getElementById('sec-' + secId).classList.add('active');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
+      if (secId === 'overview') loadLiveAnalytics();
+      else if (secId === 'reviews') loadAdminLearningPlans();
+      else if (secId === 'accounts') loadIssuedAccounts();
+    }
+
+    function toggleLearnerMetaFields() {
+      const box = document.getElementById('learnerMetaFields');
+      const portal = document.getElementById('newAccPortal').value;
+      if (box) box.style.display = portal === 'learner' ? 'grid' : 'none';
     }
 
     function fillDemoAdmin() {
@@ -480,7 +528,9 @@
         html += `<tr><td><span class="badge badge-blue">Kho Admin</span></td><td><strong>${escapeHtml(a.username)}</strong></td><td>${escapeHtml(a.full_name)}</td><td>${escapeHtml(a.role)} — ${escapeHtml(a.unit)}</td></tr>`;
       });
       data.learner_accounts.forEach(a => {
-        html += `<tr><td><span class="badge badge-purple">Kho Học viên</span></td><td><strong>${escapeHtml(a.username)}</strong></td><td>${escapeHtml(a.full_name)}</td><td>${escapeHtml(a.role_type)} — ${escapeHtml(a.unit)}</td></tr>`;
+        const metaParts = [a.tenure_group, a.oecd_tier].filter(Boolean).map(v => escapeHtml(v)).join(' • ');
+        const metaHtml = metaParts ? `<br/><span style="font-size:11px;color:var(--muted);">${metaParts}</span>` : '';
+        html += `<tr><td><span class="badge badge-purple">Kho Học viên</span></td><td><strong>${escapeHtml(a.username)}</strong></td><td>${escapeHtml(a.full_name)}</td><td>${escapeHtml(a.role_type)} — ${escapeHtml(a.unit)}${metaHtml}</td></tr>`;
       });
       document.getElementById('issuedAccountsBody').innerHTML = html;
     }
@@ -488,15 +538,18 @@
     async function issueNewAccount(e) {
       e.preventDefault();
       const toast = document.getElementById('issueToast');
+      const portalVal = document.getElementById('newAccPortal').value;
       const res = await fetch('/api/admin/accounts', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          portal: document.getElementById('newAccPortal').value,
+          portal: portalVal,
           username: document.getElementById('newAccUser').value,
           full_name: document.getElementById('newAccName').value,
           role_or_type: document.getElementById('newAccRole').value,
           unit: document.getElementById('newAccUnit').value,
-          password: document.getElementById('newAccPass').value
+          password: document.getElementById('newAccPass').value,
+          tenure_group: portalVal === 'learner' ? document.getElementById('newAccTenure').value : '',
+          oecd_tier: portalVal === 'learner' ? document.getElementById('newAccTier').value : ''
         })
       });
       const d = await res.json();
@@ -612,24 +665,31 @@
       });
     }
 
+    function renderPrivacyBucketRows(tbodyId, rows, labelKey, emptyText) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      if (!rows || rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${emptyText}</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(item => `
+        <tr>
+          <td><strong>${escapeHtml(item[labelKey])}</strong></td>
+          <td>${item.suppressed ? '<em>Ẩn (n &lt; 5 / bổ sung)</em>' : escapeHtml(item.count)}</td>
+          <td>${item.suppressed ? '<em>Ẩn chống suy ngược</em>' : `<strong>${escapeHtml(item.avg_score)} / 5.00</strong>`}</td>
+          <td><span class="badge ${item.suppressed ? 'badge-amber' : 'badge-green'}">${item.suppressed ? 'Đã ẩn danh' : 'Đủ ngưỡng hiển thị'}</span></td>
+        </tr>
+      `).join('');
+    }
+
     async function loadLiveAnalytics() {
       const res = await fetch('/api/admin/analytics');
       if (!res.ok) return;
       const data = await res.json();
       document.getElementById('liveAnalyticsBadge').textContent = `Tổng bài làm thật: ${data.total_assessments}`;
-      const tbody = document.getElementById('liveAnalyticsBody');
-      if (!data.units || data.units.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Chưa có bài tự đánh giá nào được lưu từ cổng /hocvien.</td></tr>';
-      } else {
-        tbody.innerHTML = data.units.map(u => `
-          <tr>
-            <td><strong>${escapeHtml(u.unit)}</strong></td>
-            <td>${u.suppressed ? '<em>Ẩn (n &lt; 5 / bổ sung)</em>' : escapeHtml(u.count)}</td>
-            <td>${u.suppressed ? '<em>Ẩn để chống suy ngược</em>' : `<strong>${escapeHtml(u.avg_score)} / 5.00</strong>`}</td>
-            <td><span class="badge ${u.suppressed ? 'badge-amber' : 'badge-green'}">${u.suppressed ? 'Đã ẩn danh' : 'Đủ ngưỡng hiển thị'}</span></td>
-          </tr>
-        `).join('');
-      }
+      renderPrivacyBucketRows('liveAnalyticsBody', data.units, 'unit', 'Chưa có bài tự đánh giá nào được lưu từ cổng /hocvien.');
+      renderPrivacyBucketRows('liveTenureBody', data.by_tenure ? data.by_tenure.groups : [], 'group', 'Chưa có dữ liệu phân tổ thâm niên.');
+      renderPrivacyBucketRows('liveTierBody', data.by_oecd_tier ? data.by_oecd_tier.groups : [], 'group', 'Chưa có dữ liệu phân tổ ngạch / bậc.');
       const abody = document.getElementById('liveAppealsBody');
       if (abody) {
         if (!data.appeals || data.appeals.length === 0) {
@@ -718,7 +778,7 @@
             <td><strong>${escapeHtml(it.title)}</strong><br/><span style="font-size:11.5px;color:var(--muted);">${escapeHtml(it.micro_task)}</span></td>
             <td><strong>${escapeHtml(statusTxt[it.status] || it.status)}</strong><br/>${evHtml}<br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(it.evidence_note || '')}</span></td>
             <td>${rvBadge[it.review_status] || rvBadge.unreviewed}<br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(it.reviewer_note || '')}</span></td>
-            <td style="min-width:190px;">
+            <td style="min-width:230px;">
               <input id="rv-note-${it.id}" type="text" placeholder="Ghi chú duyệt..." value="${escapeHtml(it.reviewer_note || '')}" style="width:100%;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;font-size:11.5px;margin-bottom:6px;" />
               <div style="display:flex;gap:6px;">
                 <button type="button" onclick="reviewLearningPlan(${it.id}, 'approved')" style="flex:1;border:none;background:#059669;color:#fff;padding:5px 7px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">Duyệt</button>

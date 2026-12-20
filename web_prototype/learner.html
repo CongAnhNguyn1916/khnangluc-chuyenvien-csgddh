@@ -108,8 +108,9 @@
     .sjt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 900px) { .sjt-grid { grid-template-columns: 1fr; } }
     .sjt-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
-    .sjt-opt { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--slate); background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; cursor: pointer; }
+    .sjt-opt { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--slate); background: #fff; border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; cursor: pointer; transition: all 0.15s ease; }
     .sjt-opt:hover { border-color: var(--teal); background: #f0fdfa; }
+    .sjt-opt.picked { border-color: var(--teal); background: #ccfbf1; color: var(--teal-dark); font-weight: 600; }
     .btn-ghost { border: 1px solid #0f766e; background: #f0fdfa; color: var(--teal-dark); padding: 7px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .btn-ghost:hover { background: #ccfbf1; }
     .card-header {
@@ -255,7 +256,7 @@
             </div>
           </div>
           <div class="chart-wrap">
-            <svg id="trendLineSvg" viewBox="0 0 540 235" style="width:100%;max-width:540px;height:auto;"></svg>
+            <svg id="trendLineSvg" viewBox="0 0 540 235" style="width:100%;max-width:540px;height:auto;overflow:visible;"></svg>
           </div>
           <p style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:4px;">
             Đường liền thể hiện điểm trung bình từng học kỳ; đường đứt nét là mốc chuẩn Thành thạo (4.0/5.0).
@@ -281,7 +282,7 @@
             <span class="badge badge-sky">Nhìn rõ vùng cao – vùng hụt</span>
           </div>
           <div class="chart-wrap">
-            <svg id="domainAreaSvg" viewBox="0 0 540 235" style="width:100%;max-width:540px;height:auto;"></svg>
+            <svg id="domainAreaSvg" viewBox="0 0 540 235" style="width:100%;max-width:540px;height:auto;overflow:visible;"></svg>
           </div>
           <div id="domainQuickNote" style="margin-top:8px;font-size:12.5px;color:var(--slate);"></div>
         </div>
@@ -393,7 +394,11 @@
       <div class="card" style="margin-bottom:20px;">
         <div class="card-header">
           <h3>🧭 Kiểm tra Tình huống Thực tế SJT (12 câu • GRP1–GRP5)</h3>
-          <span class="badge badge-teal" id="sjtStatusBadge">Chưa nộp bài</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-sky" id="sjtCountBadge">Đã chọn: 0/12 câu</span>
+            <button type="button" class="btn-ghost" onclick="fillSampleSjt()">⚡ Điền mẫu nhanh 12 câu</button>
+            <span class="badge badge-teal" id="sjtStatusBadge">Chưa nộp bài</span>
+          </div>
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
           Đánh giá độc lập khả năng xử lý tình huống hành chính, bảo vệ dữ liệu cá nhân (Luật 91/2025/QH15), ứng dụng AI có kiểm soát và an toàn số.
@@ -595,10 +600,11 @@
       const svg = document.getElementById('domainAreaSvg');
       if (!svg) return;
       const labels = ['1.Thông tin', '2.Giao tiếp', '3.Sáng tạo', '4.An toàn', '5.Cá nhân hóa', '6.AI'];
-      const W = 540, H = 235, padL = 42, padR = 26, padT = 24, padB = 40;
-      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const W = 540, H = 235, padL = 48, padR = 34, padT = 24, padB = 40;
+      const plotLeft = padL + 24;
+      const plotW = W - plotLeft - padR, plotH = H - padT - padB;
       const yFor = (v) => padT + (1 - Math.max(0, Math.min(5, v)) / 5) * plotH;
-      const xFor = (i) => padL + (i * plotW) / (labels.length - 1);
+      const xFor = (i) => plotLeft + (i * plotW) / (labels.length - 1);
 
       let html = `
         <defs>
@@ -611,7 +617,7 @@
 
       for (let v = 1; v <= 5; v++) {
         const y = yFor(v);
-        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${v === 4 ? '#0284c7' : '#e2e8f0'}" stroke-width="1" ${v === 4 ? 'stroke-dasharray="5,4"' : ''}/>`;
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR + 8}" y2="${y.toFixed(1)}" stroke="${v === 4 ? '#0284c7' : '#e2e8f0'}" stroke-width="1" ${v === 4 ? 'stroke-dasharray="5,4"' : ''}/>`;
         html += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${v}.0</text>`;
       }
 
@@ -645,8 +651,9 @@
     function drawSemesterTrendChart(chronoItems) {
       const svg = document.getElementById('trendLineSvg');
       if (!svg) return;
-      const W = 540, H = 235, padL = 42, padR = 28, padT = 26, padB = 42;
-      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const W = 540, H = 235, padL = 48, padR = 46, padT = 26, padB = 42;
+      const plotLeft = padL + 26;
+      const plotW = W - plotLeft - padR, plotH = H - padT - padB;
       const yFor = (v) => padT + (1 - Math.max(0, Math.min(5, v)) / 5) * plotH;
 
       let html = `
@@ -660,7 +667,7 @@
 
       for (let v = 1; v <= 5; v++) {
         const y = yFor(v);
-        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${v === 4 ? '#059669' : '#e2e8f0'}" stroke-width="1" ${v === 4 ? 'stroke-dasharray="5,4"' : ''}/>`;
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR + 8}" y2="${y.toFixed(1)}" stroke="${v === 4 ? '#059669' : '#e2e8f0'}" stroke-width="1" ${v === 4 ? 'stroke-dasharray="5,4"' : ''}/>`;
         html += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${v}.0</text>`;
       }
 
@@ -671,7 +678,7 @@
       }
 
       const n = chronoItems.length;
-      const xFor = (i) => n === 1 ? (padL + plotW / 2) : (padL + (i * plotW) / (n - 1));
+      const xFor = (i) => n === 1 ? (plotLeft + plotW / 2) : (plotLeft + (i * plotW) / (n - 1));
       const pts = chronoItems.map((it, i) => [xFor(i), yFor(it.avg_score)]);
 
       if (n >= 2) {
@@ -935,6 +942,39 @@
 
     let sjtQuestions = [];
 
+    function updateSjtSelectionUI(changedInput) {
+      if (changedInput && changedInput.name) {
+        document.querySelectorAll(`input[name="${changedInput.name}"]`).forEach(inp => {
+          const lbl = inp.closest('.sjt-opt');
+          if (lbl) lbl.classList.toggle('picked', inp.checked);
+        });
+      }
+      const total = sjtQuestions.length || 12;
+      let count = 0;
+      for (const q of sjtQuestions) {
+        if (document.querySelector(`input[name="sjt_${q.id}"]:checked`)) count++;
+      }
+      const badge = document.getElementById('sjtCountBadge');
+      if (badge) {
+        badge.textContent = `Đã chọn: ${count}/${total} câu`;
+        badge.className = count === total ? 'badge badge-mint' : 'badge badge-sky';
+      }
+    }
+
+    function fillSampleSjt() {
+      const sampleKeys = ['A', 'B', 'C', 'B', 'A', 'C', 'B', 'A', 'D', 'B', 'A', 'C'];
+      sjtQuestions.forEach((q, idx) => {
+        const optKeys = Object.keys(q.options || {});
+        const preferred = sampleKeys[idx % sampleKeys.length];
+        const chosen = optKeys.includes(preferred) ? preferred : optKeys[0];
+        const inp = document.querySelector(`input[name="sjt_${q.id}"][value="${chosen}"]`);
+        if (inp) {
+          inp.checked = true;
+          updateSjtSelectionUI(inp);
+        }
+      });
+    }
+
     async function loadSjt() {
       const res = await fetch('/api/learner/sjt');
       if (!res.ok) return;
@@ -945,7 +985,7 @@
         wrap.innerHTML = sjtQuestions.map((q, idx) => {
           const opts = Object.entries(q.options || {}).map(([k, txt]) => `
             <label class="sjt-opt">
-              <input type="radio" name="sjt_${escapeHtml(q.id)}" value="${escapeHtml(k)}" />
+              <input type="radio" name="sjt_${escapeHtml(q.id)}" value="${escapeHtml(k)}" onchange="updateSjtSelectionUI(this)" />
               <span><strong>${escapeHtml(k)}.</strong> ${escapeHtml(txt)}</span>
             </label>
           `).join('');
@@ -961,6 +1001,7 @@
           `;
         }).join('');
       }
+      updateSjtSelectionUI(null);
       const attempts = data.attempts || [];
       const badge = document.getElementById('sjtStatusBadge');
       if (attempts.length > 0 && badge) {

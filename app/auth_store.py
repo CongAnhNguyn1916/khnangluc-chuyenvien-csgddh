@@ -153,14 +153,14 @@ class DualPortalStore:
             if cur.fetchone()["c"] == 0:
                 now = int(time.time())
                 seeds = [
-                    ("giaovien01", "Lê Minh Anh", "Giáo viên", "Trường THCS Thực hành", "Gv@12345"),
-                    ("hocsinh01", "Phạm Gia Bảo", "Học sinh / Sinh viên", "Khoa Công nghệ thông tin", "Hs@12345"),
+                    ("giaovien01", "Lê Minh Anh", "Giáo viên", "Trường THCS Thực hành", "Gv@12345", "3-5 năm", "Chuyên viên"),
+                    ("hocsinh01", "Phạm Gia Bảo", "Học sinh / Sinh viên", "Khoa Công nghệ thông tin", "Hs@12345", "<3 năm", "Chuyên viên"),
                 ]
-                for uname, fname, rtype, unit, pwd in seeds:
+                for uname, fname, rtype, unit, pwd, tgroup, otier in seeds:
                     ph, salt = _hash_password(pwd)
                     conn.execute(
-                        "INSERT INTO accounts (username, full_name, role_type, unit, password_hash, salt, is_active, created_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?)",
-                        (uname, fname, rtype, unit, ph, salt, now),
+                        "INSERT INTO accounts (username, full_name, role_type, unit, password_hash, salt, tenure_group, oecd_tier, is_active, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)",
+                        (uname, fname, rtype, unit, ph, salt, tgroup, otier, now),
                     )
             cnt_ass = conn.execute("SELECT COUNT(*) AS c FROM assessments").fetchone()["c"]
             if cnt_ass == 0:
@@ -299,9 +299,10 @@ class DualPortalStore:
     def list_accounts(self, portal: str) -> List[Dict]:
         db_path = self._db_path_for(portal)
         col = "role" if portal == "admin" else "role_type"
+        extra = ", tenure_group, oecd_tier" if portal == "learner" else ""
         with self._connect(db_path) as conn:
             rows = conn.execute(
-                f"SELECT id, username, full_name, {col}, unit, is_active, created_at FROM accounts ORDER BY id DESC"
+                f"SELECT id, username, full_name, {col}, unit{extra}, is_active, created_at FROM accounts ORDER BY id DESC"
             ).fetchall()
             return [dict(r) for r in rows]
 

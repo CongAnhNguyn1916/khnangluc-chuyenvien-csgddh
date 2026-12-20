@@ -31,7 +31,8 @@
       margin-bottom: 12px;
     }
     h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
-    .sub { font-size: 14px; color: #cbd5e1; max-width: 680px; margin: 0 auto; line-height: 1.6; }
+    .sub { font-size: 14px; color: #cbd5e1; max-width: 700px; margin: 0 auto; line-height: 1.65; }
+    .sub code { background: rgba(255,255,255,0.14); color: #e2e8f0; padding: 2px 7px; border-radius: 5px; font-size: 12.5px; }
     .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
     .portal-card {
@@ -51,25 +52,31 @@
     .tag-learner { background: #ccfbf1; color: #0f766e; }
     .portal-card h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
     .portal-card p { font-size: 13.5px; color: #475569; line-height: 1.6; margin-bottom: 16px; }
+    .feature-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .fpill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1px solid transparent; }
+    .fpill-blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .fpill-teal { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
     .meta {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       font-size: 12px;
       color: #334155;
       margin-bottom: 18px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
+    .meta code { background: #e2e8f0; color: #0f172a; padding: 1px 6px; border-radius: 5px; font-size: 11.5px; font-weight: 600; }
     .btn {
       display: block;
       text-align: center;
       text-decoration: none;
-      padding: 12px 18px;
+      padding: 12px 14px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       color: #fff;
+      line-height: 1.3;
     }
     .btn-admin { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
     .btn-learner { background: linear-gradient(135deg, #0f766e, #0284c7); }
@@ -81,7 +88,7 @@
     <div class="hero">
       <div class="badge">VN-DIGCOMP 3.0 • KIẾN TRÚC 2 CỔNG TÁCH BIỆT</div>
       <h1>HỆ THỐNG ĐÁNH GIÁ & CỐ VẤN NĂNG LỰC CSGD ĐẠI HỌC</h1>
-      <p class="sub">Hai phân hệ được tách thành 2 trang đăng nhập độc lập với 2 cơ sở dữ liệu tài khoản riêng biệt (`admin_portal.db` & `learner_portal.db`), đảm bảo phân quyền chặt chẽ.</p>
+      <p class="sub">Hai phân hệ được tách thành 2 trang đăng nhập độc lập với 2 cơ sở dữ liệu tài khoản riêng biệt (<code>admin_portal.db</code> &amp; <code>learner_portal.db</code>), đảm bảo phân quyền chặt chẽ.</p>
     </div>
 
     <div class="cards">
@@ -89,7 +96,13 @@
         <div>
           <span class="tag tag-admin">KHO TÀI KHOẢN A • QUẢN TRỊ VIÊN</span>
           <h2>🏛️ Cổng Phòng Đào tạo & Tổ chức – Cán bộ</h2>
-          <p>Dành riêng cho lãnh đạo phòng, chuyên viên TCCB xem Heatmap đơn vị, điều chỉnh trọng số AHP theo 5 vị trí việc làm, xem AI cố vấn và quản lý cấp tài khoản.</p>
+          <p>Dành riêng cho lãnh đạo phòng và chuyên viên TCCB theo dõi Heatmap đơn vị, thống kê ẩn danh đa chiều, điều chỉnh trọng số AHP theo 5 vị trí việc làm, duyệt minh chứng học tập IDP và quản lý cấp tài khoản.</p>
+          <div class="feature-pills">
+            <span class="fpill fpill-blue">Heatmap &amp; Ẩn danh n ≥ 5</span>
+            <span class="fpill fpill-blue">AHP 5 Vị trí</span>
+            <span class="fpill fpill-blue">Duyệt Minh chứng IDP</span>
+            <span class="fpill fpill-blue">Sao lưu SHA-256</span>
+          </div>
           <div class="meta">
             <strong>Đường dẫn:</strong> <code>/admin</code><br/>
             <strong>Ổ nhớ:</strong> <code>storage/admin_portal.db</code> (chỉ tài khoản được cấp)<br/>
@@ -103,7 +116,13 @@
         <div>
           <span class="tag tag-learner">KHO TÀI KHOẢN B • NGƯỜI HỌC / TỰ ĐÁNH GIÁ</span>
           <h2>🎮 Cổng Tự đánh giá Giáo viên, Học sinh & Chuyên viên</h2>
-          <p>Dành cho giáo viên, học sinh/sinh viên và cán bộ tự chẩn đoán thiếu sót qua 6 miền năng lực số, xem sơ đồ Radar, nhận lộ trình 15 phút/ngày và lưu lịch sử cá nhân.</p>
+          <p>Dành cho giáo viên, học sinh/sinh viên và cán bộ tự chẩn đoán thiếu sót qua 6 miền năng lực số, theo dõi tiến bộ qua từng kỳ, làm bài tình huống SJT 12 câu và thực thi lộ trình học tập cá nhân 30–60–90 ngày.</p>
+          <div class="feature-pills">
+            <span class="fpill fpill-teal">Biểu đồ Xu hướng &amp; Miền</span>
+            <span class="fpill fpill-teal">IDP 30–60–90 ngày</span>
+            <span class="fpill fpill-teal">SJT 12 Tình huống</span>
+            <span class="fpill fpill-teal">Chữ ký HMAC-SHA256</span>
+          </div>
           <div class="meta">
             <strong>Đường dẫn:</strong> <code>/hocvien</code><br/>
             <strong>Ổ nhớ:</strong> <code>storage/learner_portal.db</code> (tài khoản cấp & tự đăng ký)<br/>
