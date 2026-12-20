@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Kiểm tra Data Contract & Schema cho các bảng dữ liệu cốt lõi và dữ liệu mô phỏng."""
-
 import csv
 import os
 import sys

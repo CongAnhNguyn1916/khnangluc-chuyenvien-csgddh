@@ -1,5 +1,3 @@
-"""Unit tests cho DualPortalStore: tách biệt hoàn toàn 2 kho tài khoản Admin và Learner."""
-
 import os
 import sys
 import tempfile
@@ -15,7 +13,6 @@ class TestDualPortalStore(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             store = DualPortalStore(tmp)
 
-            # Tài khoản admin không thể đăng nhập ở cổng learner và ngược lại
             self.assertIsNone(store.authenticate("learner", "daotao_admin", "Admin@123"))
             self.assertIsNone(store.authenticate("admin", "giaovien01", "Gv@12345"))
 
@@ -24,7 +21,6 @@ class TestDualPortalStore(unittest.TestCase):
             self.assertIsNotNone(admin_auth)
             self.assertIsNotNone(learner_auth)
 
-            # Token bên learner không hợp lệ ở kho admin và ngược lại
             self.assertIsNone(store.get_user_by_token("admin", learner_auth["token"]))
             self.assertIsNone(store.get_user_by_token("learner", admin_auth["token"]))
             self.assertEqual(store.get_user_by_token("admin", admin_auth["token"])["username"], "daotao_admin")

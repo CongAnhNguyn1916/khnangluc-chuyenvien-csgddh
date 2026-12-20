@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Xuất báo cáo kiểm thử pipeline trung thực (phân biệt rõ Synthetic Demo và Khảo sát thật)."""
-
 import csv
 import json
 import os

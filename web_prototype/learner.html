@@ -100,6 +100,18 @@
       background: var(--card); border-radius: 16px; padding: 20px 22px;
       border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); min-width: 0;
     }
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0 14px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #0f766e, #059669); width: 0%; transition: width 0.25s ease; }
+    .idp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .idp-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 13px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .idp-input { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; background: #fff; }
+    .sjt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 900px) { .sjt-grid { grid-template-columns: 1fr; } }
+    .sjt-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+    .sjt-opt { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--slate); background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 6px; cursor: pointer; }
+    .sjt-opt:hover { border-color: var(--teal); background: #f0fdfa; }
+    .btn-ghost { border: 1px solid #0f766e; background: #f0fdfa; color: var(--teal-dark); padding: 7px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .btn-ghost:hover { background: #ccfbf1; }
     .card-header {
       display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
       padding-bottom: 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 8px;
@@ -365,6 +377,33 @@
         <div id="saveToast" class="toast-ok"></div>
       </div>
 
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <h3>🎯 Khung Học tập Cá nhân (IDP 30–60–90 ngày)</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-sky" id="idpProgressLabel">Tiến độ: 0% (0/0)</span>
+            <button type="button" class="btn-ghost" onclick="generateLearningPlan()">✨ Tạo / Cập nhật lộ trình</button>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="idpProgressFill"></div></div>
+        <div id="idpToast" class="toast-ok" style="margin-bottom:10px;"></div>
+        <div id="idpContainer" class="idp-grid"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <h3>🧭 Kiểm tra Tình huống Thực tế SJT (12 câu • GRP1–GRP5)</h3>
+          <span class="badge badge-teal" id="sjtStatusBadge">Chưa nộp bài</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+          Đánh giá độc lập khả năng xử lý tình huống hành chính, bảo vệ dữ liệu cá nhân (Luật 91/2025/QH15), ứng dụng AI có kiểm soát và an toàn số.
+        </p>
+        <div id="sjtQuestionsWrap" class="sjt-grid"></div>
+        <button type="button" class="save-btn" style="background:linear-gradient(135deg,#0284c7,#0f766e);" onclick="submitSjtAnswers()">✅ Nộp bài Tình huống SJT & Xem giải thích</button>
+        <div id="sjtErr" class="err-msg" style="margin-top:8px;"></div>
+        <div id="sjtResultWrap" style="margin-top:12px;"></div>
+      </div>
+
       <!-- LỊCH SỬ TỰ ĐÁNH GIÁ -->
       <div class="card">
         <div class="card-header">
@@ -465,6 +504,8 @@
         document.getElementById('learnerUserLabel').textContent = `${d.user.full_name} (${d.user.role_type})`;
         renderLearnerDiagnosis();
         await loadHistoryAndTrend();
+        await loadLearningPlan();
+        await loadSjt();
       } else {
         document.getElementById('loginView').style.display = 'flex';
         document.getElementById('appView').style.display = 'none';
@@ -789,6 +830,203 @@
           <td>[${(it.scores || []).map(x => Number(x).toFixed(1)).join(', ')}]</td>
         </tr>`;
       }).join('');
+    }
+
+    function safeHttpUrl(url) {
+      const s = String(url || '').trim();
+      if (s.startsWith('https://') || s.startsWith('http://')) return s;
+      return '';
+    }
+
+    async function loadLearningPlan() {
+      const res = await fetch('/api/learner/learning-plan');
+      if (!res.ok) return;
+      const data = await res.json();
+      renderLearningPlan(data.items || [], data.summary || { total: 0, completed: 0, completion_pct: 0, approved: 0 });
+    }
+
+    function renderLearningPlan(items, summary) {
+      const pct = Number(summary.completion_pct || 0);
+      const lbl = document.getElementById('idpProgressLabel');
+      const fill = document.getElementById('idpProgressFill');
+      if (lbl) lbl.textContent = `Tiến độ: ${pct}% (${summary.completed || 0}/${summary.total || 0}) • Đã duyệt: ${summary.approved || 0}`;
+      if (fill) fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      const wrap = document.getElementById('idpContainer');
+      if (!wrap) return;
+      if (!items.length) {
+        wrap.innerHTML = '<div style="font-size:13px;color:var(--muted);">Chưa có lộ trình 30–60–90 ngày. Bấm "Tạo / Cập nhật lộ trình" để hệ thống xây dựng kế hoạch dựa trên điểm đánh giá và SJT gần nhất.</div>';
+        return;
+      }
+      const reviewMap = {
+        approved: { cls: 'badge-mint', txt: 'Đã duyệt' },
+        needs_revision: { cls: 'badge-amber', txt: 'Cần bổ sung' },
+        unreviewed: { cls: 'badge-sky', txt: 'Chờ rà soát' }
+      };
+      wrap.innerHTML = items.map(it => {
+        const rv = reviewMap[it.review_status] || reviewMap.unreviewed;
+        const safeUrl = safeHttpUrl(it.evidence_url);
+        const linkHtml = safeUrl
+          ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:#0284c7;font-weight:700;">Xem minh chứng đã lưu ↗</a>`
+          : '';
+        const rvNote = it.reviewer_note
+          ? `<div style="font-size:12px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;"><strong>Phản hồi (${escapeHtml(it.reviewed_by || 'Quản trị')}):</strong> ${escapeHtml(it.reviewer_note)}</div>`
+          : '';
+        return `
+          <div class="idp-card">
+            <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span class="badge badge-teal">Mốc ${escapeHtml(it.milestone_days)} ngày • ${escapeHtml(it.domain_code)}</span>
+              <span class="badge ${rv.cls}">${rv.txt}</span>
+            </div>
+            <div style="font-size:14px;font-weight:800;color:var(--navy);">${escapeHtml(it.title)}</div>
+            <div style="font-size:12.5px;color:var(--slate);">${escapeHtml(it.micro_task)}</div>
+            <div style="font-size:11.5px;color:var(--muted);">Hạn đề xuất: <strong>${escapeHtml(it.due_date)}</strong> ${it.integrity_verified ? '• ✓ HMAC' : '• ⚠ Sai lệch HMAC'}</div>
+            <select id="idp-status-${it.id}" class="idp-input">
+              <option value="pending" ${it.status === 'pending' ? 'selected' : ''}>Chưa bắt đầu</option>
+              <option value="in_progress" ${it.status === 'in_progress' ? 'selected' : ''}>Đang thực hiện</option>
+              <option value="completed" ${it.status === 'completed' ? 'selected' : ''}>Đã hoàn thành</option>
+            </select>
+            <input id="idp-url-${it.id}" class="idp-input" type="url" placeholder="Liên kết minh chứng (https://...)" value="${escapeHtml(it.evidence_url || '')}" />
+            <input id="idp-note-${it.id}" class="idp-input" type="text" placeholder="Ghi chú ngắn về kết quả thực hành" value="${escapeHtml(it.evidence_note || '')}" />
+            ${linkHtml}
+            ${rvNote}
+            <button type="button" class="btn-ghost" onclick="saveLearningPlanItem(${it.id})">💾 Lưu tiến độ mục này</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function generateLearningPlan() {
+      const res = await fetch('/api/learner/learning-plan/generate', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ target_score: 3.8, scores: currentScores })
+      });
+      const toast = document.getElementById('idpToast');
+      if (res.ok) {
+        const d = await res.json();
+        renderLearningPlan(d.items || [], d.summary || {});
+        if (toast) {
+          toast.textContent = '✅ Đã tạo lộ trình học tập cá nhân 30–60–90 ngày và ký HMAC-SHA256.';
+          toast.style.display = 'block';
+        }
+      }
+    }
+
+    async function saveLearningPlanItem(itemId) {
+      const status = document.getElementById(`idp-status-${itemId}`).value;
+      const evidence_url = document.getElementById(`idp-url-${itemId}`).value.trim();
+      const evidence_note = document.getElementById(`idp-note-${itemId}`).value.trim();
+      const res = await fetch('/api/learner/learning-plan/update', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ item_id: itemId, status, evidence_url, evidence_note })
+      });
+      const toast = document.getElementById('idpToast');
+      const d = await res.json();
+      if (res.ok) {
+        if (toast) {
+          toast.textContent = `✅ Đã lưu tiến độ mục #${itemId}.`;
+          toast.style.display = 'block';
+        }
+        await loadLearningPlan();
+      } else if (toast) {
+        toast.textContent = `⚠ ${d.error || 'Không thể lưu tiến độ.'}`;
+        toast.style.display = 'block';
+      }
+    }
+
+    let sjtQuestions = [];
+
+    async function loadSjt() {
+      const res = await fetch('/api/learner/sjt');
+      if (!res.ok) return;
+      const data = await res.json();
+      sjtQuestions = data.questions || [];
+      const wrap = document.getElementById('sjtQuestionsWrap');
+      if (wrap) {
+        wrap.innerHTML = sjtQuestions.map((q, idx) => {
+          const opts = Object.entries(q.options || {}).map(([k, txt]) => `
+            <label class="sjt-opt">
+              <input type="radio" name="sjt_${escapeHtml(q.id)}" value="${escapeHtml(k)}" />
+              <span><strong>${escapeHtml(k)}.</strong> ${escapeHtml(txt)}</span>
+            </label>
+          `).join('');
+          return `
+            <div class="sjt-card">
+              <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                <strong style="font-size:12.5px;color:var(--teal-dark);">Câu ${idx + 1} (${escapeHtml(q.id)})</strong>
+                <span class="badge badge-sky">${escapeHtml(q.group)} • ${escapeHtml(q.ai_tag)}</span>
+              </div>
+              <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px;">${escapeHtml(q.scenario)}</div>
+              ${opts}
+            </div>
+          `;
+        }).join('');
+      }
+      const attempts = data.attempts || [];
+      const badge = document.getElementById('sjtStatusBadge');
+      if (attempts.length > 0 && badge) {
+        const last = attempts[0];
+        badge.className = 'badge badge-mint';
+        badge.textContent = `Gần nhất: ${Number(last.overall_score).toFixed(2)}/5.00 (${Number(last.accuracy_pct).toFixed(1)}% chọn tối ưu)`;
+      }
+    }
+
+    async function submitSjtAnswers() {
+      const err = document.getElementById('sjtErr');
+      if (err) err.style.display = 'none';
+      const answers = {};
+      for (const q of sjtQuestions) {
+        const picked = document.querySelector(`input[name="sjt_${q.id}"]:checked`);
+        if (!picked) {
+          if (err) {
+            err.textContent = `Vui lòng chọn đáp án cho câu ${q.id} trước khi nộp bài.`;
+            err.style.display = 'block';
+          }
+          return;
+        }
+        answers[q.id] = picked.value;
+      }
+      const res = await fetch('/api/learner/sjt/submit', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ answers })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        if (err) {
+          err.textContent = data.error || 'Không thể chấm bài SJT.';
+          err.style.display = 'block';
+        }
+        return;
+      }
+      const r = data.result;
+      const badge = document.getElementById('sjtStatusBadge');
+      if (badge) {
+        badge.className = 'badge badge-mint';
+        badge.textContent = `Điểm SJT: ${Number(r.overall_score).toFixed(2)}/5.00 (${Number(r.accuracy_pct).toFixed(1)}%)`;
+      }
+      const groupBadges = Object.entries(r.group_scores || {})
+        .map(([g, sc]) => `<span class="badge badge-teal" style="margin-right:6px;margin-bottom:4px;">${escapeHtml(g)}: ${Number(sc).toFixed(2)}/5.0</span>`)
+        .join('');
+      const detailRows = (r.details || []).map(d => `
+        <tr>
+          <td><strong>${escapeHtml(d.id)}</strong></td>
+          <td>${escapeHtml(d.group)}</td>
+          <td>${escapeHtml(d.selected)} / <strong>${escapeHtml(d.best_option)}</strong></td>
+          <td>${Number(d.score).toFixed(1)}</td>
+          <td>${escapeHtml(d.explanation)}</td>
+        </tr>
+      `).join('');
+      document.getElementById('sjtResultWrap').innerHTML = `
+        <div class="mentor-box ${r.overall_score >= 3.8 ? 'up' : ''}">
+          <div class="mentor-headline">Kết quả SJT: ${Number(r.overall_score).toFixed(2)}/5.00 • Đúng tối ưu ${escapeHtml(r.best_matches)}/${escapeHtml(r.total_items)} câu (${Number(r.accuracy_pct).toFixed(1)}%)</div>
+          <div style="margin-bottom:10px;">${groupBadges}</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mã</th><th>Nhóm</th><th>Bạn chọn / Tối ưu</th><th>Điểm</th><th>Giải thích</th></tr></thead>
+              <tbody>${detailRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
     }
 
     window.addEventListener('DOMContentLoaded', checkLearnerSession);

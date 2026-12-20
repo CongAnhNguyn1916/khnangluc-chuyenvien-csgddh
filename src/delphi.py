@@ -1,5 +1,3 @@
-"""Module kiểm định đồng thuận Delphi (IQR, % đồng ý, Kendall's W) và giá trị nội dung (CVI, Aiken's V)."""
-
 from typing import Dict, List
 
 
@@ -14,7 +12,6 @@ def _quantile(sorted_vals: List[float], q: float) -> float:
 
 
 def compute_iqr(scores: List[float]) -> float:
-    """Tính khoảng tứ phân vị (IQR = Q3 - Q1)."""
     if not scores:
         return 0.0
     s = sorted(scores)
@@ -22,7 +19,6 @@ def compute_iqr(scores: List[float]) -> float:
 
 
 def compute_aikens_v(scores: List[float], min_scale: float = 1.0, max_scale: float = 5.0) -> float:
-    """Tính chỉ số giá trị nội dung Aiken's V = sum(s_i - lo) / (n * (hi - lo))."""
     if not scores or max_scale <= min_scale:
         return 0.0
     n = len(scores)
@@ -31,10 +27,6 @@ def compute_aikens_v(scores: List[float], min_scale: float = 1.0, max_scale: flo
 
 
 def compute_cvi(relevance_matrix: List[List[float]], relevant_threshold: float = 3.0) -> Dict:
-    """
-    Tính I-CVI cho từng chỉ báo và S-CVI/Ave trên thang 4 mức.
-    relevance_matrix: danh sách các chuyên gia, mỗi hàng là điểm cho k chỉ báo.
-    """
     if not relevance_matrix or not relevance_matrix[0]:
         return {"i_cvi": [], "s_cvi_ave": 0.0}
     n_experts = len(relevance_matrix)
@@ -48,7 +40,6 @@ def compute_cvi(relevance_matrix: List[List[float]], relevant_threshold: float =
 
 
 def _average_ranks_with_ties(row: List[float]) -> tuple:
-    """Gán hạng trung bình khi có giá trị bằng nhau và trả về hệ số hiệu chỉnh T."""
     n = len(row)
     indexed = sorted(enumerate(row), key=lambda x: x[1])
     ranks = [0.0] * n
@@ -69,10 +60,6 @@ def _average_ranks_with_ties(row: List[float]) -> tuple:
 
 
 def compute_kendalls_w(ratings_matrix: List[List[float]]) -> float:
-    """
-    Tính hệ số đồng thuận Kendall's W (có hiệu chỉnh hạng bằng nhau).
-    ratings_matrix: m chuyên gia (hàng) x n chỉ báo (cột).
-    """
     m = len(ratings_matrix)
     if m < 2 or not ratings_matrix[0]:
         return 0.0
@@ -103,7 +90,6 @@ def evaluate_delphi_round(
     pct_agree_min: float = 75.0,
     agree_threshold: float = 4.0,
 ) -> Dict:
-    """Đánh giá kết quả một vòng Delphi cho từng chỉ báo và toàn bảng."""
     item_results = {}
     consensus_count = 0
     item_keys = list(items_ratings.keys())
@@ -126,7 +112,6 @@ def evaluate_delphi_round(
             "consensus_reached": ok,
         }
 
-    # Chuyển sang ma trận chuyên gia x chỉ báo nếu các chỉ báo có cùng số lượng chuyên gia
     n_experts = len(items_ratings[item_keys[0]]) if item_keys else 0
     kendalls_w = 0.0
     if item_keys and all(len(items_ratings[k]) == n_experts for k in item_keys) and n_experts >= 2:

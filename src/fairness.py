@@ -1,15 +1,9 @@
-"""Module Kiểm tra Thiên lệch Câu hỏi (DIF) & Ẩn danh Chống suy ngược (Privacy Suppression v3)."""
-
 from typing import Dict, List
 
 from src.psychometrics import mean
 
 
 def apply_privacy_suppression(unit_counts: Dict[str, int], min_group_size: int = 5) -> Dict:
-    """
-    Áp dụng ẩn danh nhóm nhỏ (Primary Suppression) và ẩn danh bổ sung (Complementary Suppression)
-    để ngăn suy ngược cá nhân từ tổng toàn trường.
-    """
     suppressed = {}
     primary_hidden = []
     safe_units = []
@@ -22,7 +16,6 @@ def apply_privacy_suppression(unit_counts: Dict[str, int], min_group_size: int =
             suppressed[unit] = cnt
             safe_units.append((unit, cnt))
 
-    # Nếu chỉ có đúng 1 đơn vị bị ẩn, tổng trừ đi các đơn vị còn lại sẽ lộ giá trị đơn vị đó -> phải ẩn thêm 1 đơn vị nhỏ nhất
     complementary_hidden = []
     if len(primary_hidden) == 1 and safe_units:
         smallest_safe = min(safe_units, key=lambda x: x[1])[0]
@@ -46,10 +39,6 @@ def check_group_dif_mean_diff(
     focal_group: str,
     dif_threshold: float = 0.50,
 ) -> Dict:
-    """
-    Sàng lọc DIF sơ bộ theo tầng tổng điểm (thấp/trung bình/cao):
-    So sánh hiệu điểm trung bình câu hỏi giữa nhóm tham chiếu và nhóm đối chiếu trong cùng tầng năng lực.
-    """
     if not records:
         return {"dif_flagged": False, "mean_abs_diff": 0.0, "strata_checked": 0}
 

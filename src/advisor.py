@@ -1,5 +1,3 @@
-"""Module AI Cố vấn Chẩn đoán Thiếu sót & Đề xuất Lộ trình Bồi dưỡng Cá nhân."""
-
 from typing import Dict, List
 
 
@@ -65,7 +63,6 @@ def advise_he_staff(
     target: float = 4.0,
     gap_threshold: float = 3.5,
 ) -> Dict:
-    """Chẩn đoán khoảng trống năng lực có trọng số AHP và sinh lộ trình 30-60-90 ngày cho Chuyên viên ĐH."""
     keys = ["GRP1", "GRP2", "GRP3", "GRP4", "GRP5"]
     weighted_index = round(sum(scores[i] * ahp_weights[i] for i in range(5)), 3)
 
@@ -99,7 +96,6 @@ def advise_he_staff(
 
 
 def advise_teacher_or_student(scores: List[float], target: float = 4.0, gap_threshold: float = 3.5) -> Dict:
-    """Chẩn đoán thiếu sót 6 miền năng lực số (CV 3456) cho Giáo viên / Học sinh."""
     keys = ["D1", "D2", "D3", "D4", "D5", "D6"]
     avg = round(sum(scores) / len(scores), 3)
     gaps = []

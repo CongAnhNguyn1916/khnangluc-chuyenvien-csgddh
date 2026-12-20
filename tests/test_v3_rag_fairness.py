@@ -1,5 +1,3 @@
-"""Unit tests cho mô-đun v3: LegalKnowledgeBase (RAG vòng đời văn bản) & Fairness/Privacy Suppression."""
-
 import os
 import sys
 import unittest
@@ -49,12 +47,10 @@ class TestV3RagAndFairness(unittest.TestCase):
         counts = {"DaoTao": 45, "TCCB": 12, "PhapChe": 3, "TaiChinh": 10}
         sup = apply_privacy_suppression(counts, min_group_size=5)
         self.assertEqual(sup["primary_suppressed"], ["PhapChe"])
-        # Vì chỉ có 1 nhóm < 5 nên nhóm nhỏ thứ hai (TaiChinh=10) cũng phải bị ẩn bổ sung
         self.assertEqual(sup["complementary_suppressed"], ["TaiChinh"])
         self.assertIsNone(sup["display_counts"]["PhapChe"])
         self.assertIsNone(sup["display_counts"]["TaiChinh"])
 
-        # DIF giả lập: ở cùng tầng tổng điểm, nhóm B cao hơn nhóm A đúng 1.5 điểm ở câu item_cntt
         records = []
         for i in range(18):
             tot = 10 + (i % 3) * 10

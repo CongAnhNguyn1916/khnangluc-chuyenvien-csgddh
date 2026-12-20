@@ -85,6 +85,9 @@ flowchart LR
 | `UC-09` | Theo dõi biểu đồ năng lực đa chiều | Người học / Chuyên viên | Xem Biểu đồ Radar tổng quan, Biểu đồ miền 6 nhóm và Biểu đồ đường xu hướng 1 đường; lọc lịch sử theo `Tất cả / Học kỳ / Tháng` qua `GET /api/learner/assessments?period_type=...`. |
 | `UC-10` | Nhận cố vấn học tập theo phong cách thầy/cô | Người học / Chuyên viên | Engine `advise_semester_trend()` phân tích độ dốc giữa các kỳ/tháng gần nhất: nếu đi lên thì khích lệ duy trì, nếu đi xuống thì nhắc nhở điểm hụt và đề xuất hành động cụ thể theo vai trò. |
 | `UC-11` | Kiểm chứng toàn vẹn dữ liệu cá nhân | Người học / Chuyên viên | Hệ thống kiểm tra chữ ký `HMAC-SHA256` của từng bản ghi lưu trữ và hiển thị trạng thái toàn vẹn (`vault_integrity`) ngay trên bảng lịch sử cá nhân. |
+| `UC-12` | Lập kế hoạch học tập cá nhân 30–60–90 ngày (IDP) | Người học / Chuyên viên | Sinh 3–6 nhiệm vụ vi mô theo khoảng trống năng lực và điểm SJT qua `POST /api/learner/learning-plan/generate`, cập nhật tiến độ kèm minh chứng `http(s)` (chặn IDOR/BOLA `403`). |
+| `UC-13` | Kiểm tra tình huống thực tế SJT (12 câu) | Người học / Chuyên viên | Làm 12 tình huống `GRP1`–`GRP5` qua `GET /api/learner/sjt` và chấm điểm + giải thích theo nhóm qua `POST /api/learner/sjt/submit`. |
+| `UC-14` | Duyệt minh chứng & phản hồi học tập | Quản trị viên | Xem toàn bộ kế hoạch học tập và duyệt (`approved` / `needs_revision`) kèm ghi chú qua `GET /api/admin/learning-plans` và `POST /api/admin/learning-plans/review`. |
 
 ---
 
@@ -131,27 +134,33 @@ Các biện pháp an toàn dữ liệu và quản trị AI đã triển khai tro
 | `src/fairness.py` | Kiểm tra thiên lệch câu hỏi theo nhóm (DIF) và ẩn danh/gộp nhóm nhỏ (`suppression`) |
 | `src/rag_legal.py` | Cơ sở tri thức văn bản pháp quy có kiểm tra trạng thái hiệu lực và từ chối trả lời khi thiếu căn cứ |
 | `src/semantic_crosswalk.py` | Đối chuẩn truy hồi văn bản/chỉ báo giữa BM25 baseline và Char-Ngram TF-IDF Cosine (`MRR@5`, `Recall@5`) |
+| `src/sjt.py` | Ngân hàng 12 câu kiểm tra tình huống thực tế (`GRP1`–`GRP5`), chấm điểm độc lập kèm giải thích |
+| `src/learning_plan.py` | Bộ sinh lộ trình học tập cá nhân 30–60–90 ngày và tổng hợp `%` tiến độ |
 | `src/train_competency_framework.py` | Pipeline chạy tổng hợp kiểm chứng, huấn luyện demo và phát hiện rò rỉ nhãn |
 
 ### API chính của máy chủ (`app/server.py`)
 
 | Nhóm endpoint | Phương thức | Mô tả |
 | :--- | :--- | :--- |
+| `/healthz` | `GET` | Kiểm tra trạng thái máy chủ và các phiên bản migration CSDL |
 | `/`, `/admin`, `/hocvien` | `GET` | Phục vụ trang chọn cổng, Cổng Quản trị và Cổng Tự đánh giá |
 | `/api/model`, `/api/roles` | `GET` | Trả về tham số khung mô hình demo và cấu hình 5 nhóm vị trí việc làm |
 | `/api/predict` | `POST` | Tính bậc năng lực, khoảng trống theo vị trí và khuyến nghị 30-60-90 ngày |
 | `/api/admin/login`, `/api/admin/logout`, `/api/admin/me` | `POST`, `GET` | Xác thực và quản lý phiên riêng của quản trị viên |
 | `/api/admin/accounts`, `/api/admin/appeals` | `GET`, `POST` | Quản lý tài khoản cấp phát và xử lý khiếu nại đánh giá |
-| `/api/admin/analytics` | `GET` | Số liệu tổng hợp đơn vị áp dụng ngưỡng ẩn danh $n \ge 5$ |
+| `/api/admin/analytics` | `GET` | Số liệu tổng hợp theo đơn vị, thâm niên (`by_tenure`) và cấp bậc (`by_oecd_tier`) áp dụng ngưỡng ẩn danh $n \ge 5$ |
+| `/api/admin/learning-plans`, `/api/admin/learning-plans/review` | `GET`, `POST` | Danh sách và duyệt minh chứng lộ trình học tập cá nhân |
 | `/api/admin/backup` | `POST` | Tạo bản sao lưu trực tuyến CSDL SQLite kèm `SHA-256` (chỉ Admin) |
 | `/api/learner/register`, `/api/learner/login`, `/api/learner/logout`, `/api/learner/me` | `POST`, `GET` | Đăng ký, đăng nhập và quản lý phiên của người học/chuyên viên |
 | `/api/learner/assessments` | `GET`, `POST` | Lưu mới hoặc truy vấn lịch sử đánh giá theo `?period_type=semester\|month`, kèm `trend_advice` và `vault_integrity` |
+| `/api/learner/learning-plan`, `/api/learner/learning-plan/generate`, `/api/learner/learning-plan/update` | `GET`, `POST` | Quản lý lộ trình học tập cá nhân 30–60–90 ngày có chữ ký `HMAC-SHA256` và chặn sửa chéo tài khoản |
+| `/api/learner/sjt`, `/api/learner/sjt/submit` | `GET`, `POST` | Lấy đề và nộp bài kiểm tra tình huống SJT 12 câu |
 
 ---
 
 ## 6. Phân hạng dữ liệu và minh bạch khoa học
 
-Toàn bộ dữ liệu trong kho lưu trữ được phân tách thành 3 hạng rõ ràng theo [`docs/DATA_POLICY.md`](docs/DATA_POLICY.md) và mô tả nguồn tại [`docs/DATA_CARDS/`](docs/DATA_CARDS/):
+Toàn bộ dữ liệu trong kho lưu trữ được phân tách rõ nguồn gốc theo mô tả tại [`docs/DATA_CARDS/`](docs/DATA_CARDS/):
 
 1. **Dữ liệu mở Việt Nam (`datasets/04_vietnam_reference_datasets/`)**: Các bộ dữ liệu công bố mở trên OSF (như khảo sát chấp nhận AI của sinh viên ĐH Việt Nam $N = 789$, dữ liệu sáng tạo số học sinh $N = 1.061$). Nhóm dữ liệu này dùng để **kiểm chứng các hàm tâm trắc học ($\alpha, \omega$), đối chứng mô hình Ridge/MLP và kiểm tra DIF trên phản hồi người thật** — không dùng làm bằng chứng thực nghiệm trực tiếp cho ngạch chuyên viên hành chính.
 2. **Dữ liệu khung chuẩn & tham chiếu (`datasets/01_vietnam_frameworks/`, `02_external_reference_datasets/`)**: Bảng mã chỉ báo CV 3456 (265 chỉ báo), bộ khung DigComp 2.2/3.0, DigCompEdu, biểu mẫu tham khảo và danh mục tài liệu.
@@ -165,7 +174,11 @@ Danh mục 24 tài liệu tham khảo chính thức (văn bản pháp quy VN, Di
 
 ```text
 ├── app/
-│   ├── server.py                            # Web Server & REST API (/admin, /hocvien, /api/*)
+│   ├── server.py                            # Web Server & REST API (/admin, /hocvien, /healthz, /api/*)
+│   ├── fastapi_app.py                       # Adapter FastAPI tùy chọn dùng chung logic app/routes.py
+│   ├── routes.py                            # Các hàm xử lý route độc lập framework
+│   ├── api_schemas.py                       # Kiểm tra dữ liệu đầu vào bằng Pydantic v2
+│   ├── migrations.py                        # Migration SQLite có phiên bản (v1–v4)
 │   ├── auth_store.py                        # Kho SQLite tách biệt (0o700/0o600), HMAC-SHA256 & sao lưu
 │   └── desktop_app.py                       # Trình khởi chạy ứng dụng Desktop độc lập
 ├── configs/
@@ -176,30 +189,25 @@ Danh mục 24 tài liệu tham khảo chính thức (văn bản pháp quy VN, Di
 │   ├── 01_vietnam_frameworks/               # Mã chỉ báo CV 3456, 10 biểu mẫu, danh mục 24 tài liệu
 │   ├── 02_external_reference_datasets/      # Dữ liệu tham chiếu quốc tế (DigComp, Harvard/OSF)
 │   ├── 03_synthetic_demo_datasets/          # Dữ liệu mô phỏng (Synthetic Demo) phục vụ test & UI
-│   └── 04_vietnam_reference_datasets/       # Dữ liệu mở Việt Nam từ OSF
+│   ├── 04_vietnam_reference_datasets/       # Dữ liệu mở Việt Nam từ OSF
+│   └── 05_real_study_templates/             # 3 mẫu CSV chuẩn để thu thập dữ liệu Delphi, AHP & khảo sát thật
 ├── docs/
 │   ├── REFERENCES.md                        # Danh mục 24 tài liệu tham khảo chính thức
-│   ├── KE_HOACH_NANG_CAP_V3.md              # Kiến trúc & kế hoạch nâng cấp v3
-│   ├── KE_HOACH_NANG_CAP_V2.md              # Kế hoạch chuẩn hóa khoa học v2
 │   ├── LEGAL_AI_GOVERNANCE.md               # Hồ sơ rủi ro AI & đối chiếu Luật 91/2025, 134/2025, NĐ 142/2026
-│   ├── DATA_POLICY.md                       # Quy định phân hạng dữ liệu & ẩn danh
-│   ├── DATA_CONTRACT.md                     # Đặc tả schema đầu vào
-│   ├── DATA_CARDS/                          # Data Cards mô tả nguồn gốc dữ liệu
-│   ├── DEPLOY_VA_TEN_MIEN.md                # Hướng dẫn triển khai Docker / Render & tên miền riêng
-│   ├── THIET_KE_HE_THONG_WEB_2_PHAN_HE_VA_DANH_GIA_CHUC_NANG.md
-│   ├── BAO_CAO_TOAN_DIEN_VA_SO_DO_TRUC_QUAN_AI_CO_VAN.md
-│   └── project_plan.md
+│   └── DATA_CARDS/                          # Data Cards mô tả nguồn gốc dữ liệu
 ├── models/                                  # Tham số mô hình demo (is_synthetic_demo: true)
 ├── outputs/                                 # Tóm tắt kết quả kiểm định kỹ thuật (JSON)
 ├── report/                                  # Báo cáo kiểm thử pipeline (Markdown)
 ├── scripts/
 │   ├── verify_schema.py                     # Kiểm tra Data Contract & Schema (8 bảng cốt lõi)
 │   ├── evaluate_all.py                      # Chạy đánh giá toàn pipeline & sinh báo cáo
-│   └── check_quality_gates.py               # Kiểm tra tự động 5 cổng chất lượng G1-G5
-├── src/                                     # 14 mô-đun tâm trắc học, AHP, IRT/CAT, ML, AI Cố vấn & RAG
-├── tests/                                   # 9 tệp kiểm thử đơn vị (30 test cases)
+│   ├── check_quality_gates.py               # Kiểm tra tự động 5 cổng chất lượng G1-G5
+│   └── real_study_ingest.py                 # Kiểm tra mẫu CSV & phân tích dữ liệu khảo sát thật
+├── src/                                     # 16 mô-đun tâm trắc học, AHP, IRT/CAT, SJT, IDP, ML, AI Cố vấn & RAG
+├── tests/                                   # 12 tệp kiểm thử đơn vị (41 test cases)
 ├── web_prototype/                           # Giao diện 2 cổng (portal_home, admin, learner) & cấu hình PWA
-├── Dockerfile & render.yaml                 # Cấu hình đóng gói & triển khai Web
+├── Dockerfile, docker-compose.yml & render.yaml # Cấu hình đóng gói & triển khai Web
+├── pyproject.toml                           # Đặc tả đóng gói PEP 621
 ├── run_app.sh & run_app.bat                 # Khởi chạy nhanh chế độ Desktop trên Linux / Windows
 ├── CITATION.cff & LICENSE                   # Siêu dữ liệu trích dẫn & Giấy phép MIT
 └── requirements.txt                         # Thư viện phụ thuộc (PyYAML)
@@ -233,7 +241,7 @@ python3 app/server.py
 run_app.bat         # Windows
 ```
 
-Hướng dẫn triển khai trực tuyến và gắn tên miền riêng xem tại [`docs/DEPLOY_VA_TEN_MIEN.md`](docs/DEPLOY_VA_TEN_MIEN.md).
+Cấu hình triển khai container hóa đặt tại `Dockerfile`, `docker-compose.yml` và `render.yaml` (kèm healthcheck `/healthz`).
 
 ---
 

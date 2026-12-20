@@ -1,5 +1,3 @@
-"""Module phân tích thứ bậc AHP (Saaty 1-9, Eigenvector, CR, và tổng hợp đa chuyên gia AIJ)."""
-
 import math
 import random
 from typing import Dict, List
@@ -9,7 +7,6 @@ VALID_SAATY_VALUES = sorted(list(range(1, 10)) + [1.0 / k for k in range(2, 10)]
 
 
 def validate_saaty_matrix(matrix: List[List[float]], tol: float = 0.02) -> Dict:
-    """Kiểm tra ma trận so sánh cặp có tuân thủ thang Saaty 1-9 và tính nghịch đảo hay không."""
     n = len(matrix)
     if n == 0 or any(len(row) != n for row in matrix):
         return {"valid": False, "reason": "Ma trận không vuông hoặc rỗng."}
@@ -30,7 +27,6 @@ def validate_saaty_matrix(matrix: List[List[float]], tol: float = 0.02) -> Dict:
 def solve_ahp_pairwise_matrix(
     criteria_names: List[str], pairwise_matrix: List[List[float]], cr_threshold: float = 0.10
 ) -> Dict:
-    """Giải vector trọng số AHP và kiểm định tỷ số nhất quán CR."""
     n = len(pairwise_matrix)
     if n == 0 or len(criteria_names) != n:
         raise ValueError("Ma trận so sánh cặp phải vuông và khớp số lượng tiêu chí.")
@@ -76,10 +72,6 @@ def aggregate_ahp_experts(
     n_bootstrap: int = 200,
     seed: int = 42,
 ) -> Dict:
-    """
-    Tổng hợp ma trận AHP của nhiều chuyên gia bằng trung bình hình học (AIJ),
-    lọc chuyên gia không nhất quán (CR >= cr_threshold) và tính khoảng tin cậy bootstrap 95%.
-    """
     valid_matrices = []
     expert_crs = []
     for mat in expert_matrices:

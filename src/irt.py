@@ -1,18 +1,14 @@
-"""Module Lý thuyết Đáp ứng Câu hỏi (IRT 2PL) & Đánh giá Thích ứng Trên Máy tính (CAT)."""
-
 import math
 import random
 from typing import Dict, List, Optional, Tuple
 
 
 def prob_2pl(theta: float, a: float, b: float) -> float:
-    """Xác suất trả lời đúng mô hình 2 tham số (2PL): P(X=1|theta)."""
     z = max(-30.0, min(30.0, a * (theta - b)))
     return 1.0 / (1.0 + math.exp(-z))
 
 
 def fisher_info_2pl(theta: float, a: float, b: float) -> float:
-    """Thông tin Fisher tại mức năng lực theta cho câu hỏi (a, b)."""
     p = prob_2pl(theta, a, b)
     return (a ** 2) * p * (1.0 - p)
 
@@ -27,11 +23,6 @@ def estimate_theta_eap(
     grid_max: float = 4.0,
     n_quad: int = 41,
 ) -> Tuple[float, float]:
-    """
-    Ước lượng năng lực theta bằng phương pháp EAP (Expected A Posteriori) với tiên nghiệm N(0,1).
-    responses: danh sách các bộ (a, b, resp in {0, 1}).
-    Trả về (theta_hat, standard_error).
-    """
     if not responses:
         return 0.0, 1.0
 
@@ -57,7 +48,6 @@ def estimate_theta_eap(
 
 
 class AdaptiveCATSession:
-    """Phiên đánh giá thích ứng (Computerized Adaptive Testing) chọn câu hỏi theo thông tin Fisher tối đa."""
 
     def __init__(
         self,
@@ -107,7 +97,6 @@ def simulate_cat_session(
     max_items: int = 30,
     seed: int = 42,
 ) -> Dict:
-    """Mô phỏng một phiên CAT cho người làm có năng lực thực true_theta."""
     rng = random.Random(seed)
     session = AdaptiveCATSession(item_bank, se_stop=se_stop, min_items=min_items, max_items=max_items)
     while not session.is_finished():
@@ -128,10 +117,6 @@ def simulate_cat_session(
 
 
 class MultiDomainCATSession:
-    """
-    CAT phân tầng cho 5 nhóm năng lực (v3): đảm bảo mỗi nhóm có số câu tối thiểu,
-    kiểm soát tần suất phơi bày câu hỏi (exposure_counts) và giới hạn tổng số câu (<= 15 phút).
-    """
 
     def __init__(
         self,
@@ -164,7 +149,6 @@ class MultiDomainCATSession:
         return all_min_met and all_se_met
 
     def _target_domain(self) -> str:
-        # Ưu tiên miền chưa đủ số câu tối thiểu; nếu đã đủ hết thì chọn miền có SE lớn nhất
         under_min = [d for d in self.domains if len(self.domain_responses[d]) < self.min_items_per_domain]
         if under_min:
             return min(under_min, key=lambda d: len(self.domain_responses[d]))

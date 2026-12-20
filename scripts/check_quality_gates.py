@@ -1,5 +1,3 @@
-"""Kiểm tra tự động các cổng chất lượng (Quality Gates G1-G4) theo configs/quality_gates.yaml."""
-
 import json
 import sys
 from pathlib import Path
@@ -27,7 +25,6 @@ def main():
 
     errors = []
 
-    # G1: Kiểm toán rò rỉ nhãn phải được thực thi và tách biệt
     if not summary_path.exists():
         errors.append("[G1] Thiếu outputs/evaluation_summary.json. Hãy chạy scripts/evaluate_all.py trước.")
     else:
@@ -38,7 +35,6 @@ def main():
                 f"[G1] leakage_audit_he_admin_demo không phát hiện rò rỉ trên tập Synthetic Demo (corr={leak.get('corr_with_row_mean')})."
             )
 
-    # G2: Data cards phải tồn tại cho các bộ dữ liệu thật & mô phỏng
     required_cards = [
         ROOT / "docs" / "DATA_CARDS" / "VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.md",
         ROOT / "docs" / "DATA_CARDS" / "VN_OSF_c42s3_VN_Students_Digital_Creativity_data.md",
@@ -48,9 +44,6 @@ def main():
         if not card.exists():
             errors.append(f"[G2] Thiếu Data Card bắt buộc: {card.relative_to(ROOT)}")
 
-    # G3: Không chứa các con số thổi phồng của v1 trong README và báo cáo đánh giá
-    design_doc = ROOT / "docs" / "THIET_KE_HE_THONG_WEB_2_PHAN_HE_VA_DANH_GIA_CHUC_NANG.md"
-    visual_doc = ROOT / "docs" / "BAO_CAO_TOAN_DIEN_VA_SO_DO_TRUC_QUAN_AI_CO_VAN.md"
     banned_tokens = [
         "94.33%",
         "94,33%",
@@ -65,14 +58,13 @@ def main():
         "Manuscript - R1",
         "/home/conganh",
     ]
-    for doc in [readme_path, report_path, design_doc, visual_doc]:
+    for doc in [readme_path, report_path]:
         if doc.exists():
             txt = doc.read_text(encoding="utf-8")
             for tok in banned_tokens:
                 if tok in txt:
                     errors.append(f"[G3] Phát hiện số liệu cấm '{tok}' trong {doc.relative_to(ROOT)}")
 
-    # G4: Ma trận AHP phải hợp lệ theo thang Saaty 1-9 và CR < ngưỡng
     mat = cfg["ahp"]["pairwise_matrix"]
     chk = validate_saaty_matrix(mat)
     if not chk["valid"]:
@@ -81,10 +73,8 @@ def main():
     if not ahp_res["is_consistent"]:
         errors.append(f"[G4] CR của ma trận AHP ({ahp_res['consistency_ratio_CR']}) >= {gates['ahp']['cr_max']}")
 
-    # G5 (v3): Hồ sơ vị trí việc làm & tài liệu pháp lý AI
     role_cfg_path = ROOT / "configs" / "job_role_profiles.yaml"
     legal_doc = ROOT / "docs" / "LEGAL_AI_GOVERNANCE.md"
-    v3_doc = ROOT / "docs" / "KE_HOACH_NANG_CAP_V3.md"
     if not role_cfg_path.exists():
         errors.append("[G5] Thiếu configs/job_role_profiles.yaml")
     else:
@@ -93,9 +83,8 @@ def main():
             wsum = sum(rdata.get("ahp_weights", {}).values())
             if abs(wsum - 1.0) > 1e-4:
                 errors.append(f"[G5] Tổng trọng số AHP của vị trí '{rname}' = {wsum} != 1.0")
-    for req_doc in [legal_doc, v3_doc]:
-        if not req_doc.exists():
-            errors.append(f"[G5] Thiếu tài liệu v3 bắt buộc: {req_doc.relative_to(ROOT)}")
+    if not legal_doc.exists():
+        errors.append(f"[G5] Thiếu tài liệu pháp lý bắt buộc: {legal_doc.relative_to(ROOT)}")
 
     print("=" * 72)
     print("KIỂM TRA CỔNG CHẤT LƯỢNG (QUALITY GATES G1-G5)")

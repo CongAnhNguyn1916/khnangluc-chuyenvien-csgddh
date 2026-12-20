@@ -1,8 +1,3 @@
-# Hồ sơ năng lực & trọng số AHP theo từng nhóm vị trí việc làm (Job Role Profiles - v3)
-# Lưu ý tách bạch khái niệm:
-#   - AHP weight (w_k): Mức độ quan trọng của nhóm năng lực đối với vị trí việc làm (tổng = 1.0).
-#   - IRT ability (theta_k): Mức năng lực ước lượng của cá nhân trên từng miền từ phản hồi bài đánh giá.
-
 scoring_separation_policy:
   ahp_role: "importance_weight_by_job_role"
   irt_role: "latent_ability_estimate_with_se"

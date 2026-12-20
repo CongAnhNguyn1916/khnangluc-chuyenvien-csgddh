@@ -1,15 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Pipeline Chạy Thử Nghiệm & Kiểm Định Cấu Trúc Mô Hình Khung Năng Lực Chuyên Viên Hành Chính CSGD ĐH.
-
-CẢNH BÁO TÍNH TRUNG THỰC KHOA HỌC:
-- Các tệp trong `datasets/03_synthetic_demo_datasets/` là DỮ LIỆU MÔ PHỎNG (Synthetic Demo),
-  KHÔNG phải dữ liệu khảo sát thật.
-- Độ chính xác phân loại khi dự báo nhãn cắt ngưỡng từ chính điểm trung bình đặc trưng bị rò rỉ nhãn
-  (Label Leakage) và chỉ dùng để kiểm chứng tính thông suốt của pipeline phần mềm.
-"""
-
 import csv
 import json
 import os
@@ -44,7 +32,6 @@ def main():
     print("CHẠY PIPELINE KIỂM THỬ MÔ HÌNH (LƯU Ý: DỮ LIỆU SYNTHETIC DEMO CHƯA PHẢI KHẢO SÁT THẬT)")
     print("=" * 88)
 
-    # --- A. Chuyên viên Hành chính CSGD ĐH (Synthetic Demo N = 1,200) ---
     he_path = os.path.join(ds_synthetic, "SYNTHETIC_DEMO_HE_Admin_N1200.csv")
     with open(he_path, "r", encoding="utf-8-sig") as f:
         he_rows = list(csv.reader(f))
@@ -99,7 +86,6 @@ def main():
     print(f"  + Leakage detected: {he_clf['leakage_audit']['leakage_detected']} (corr={he_clf['leakage_audit']['corr_with_row_mean']})")
     print(f"  + {he_clf['leakage_audit']['warning']}")
 
-    # --- B. Phụ lục Mở rộng: Giáo viên THCS & CV 3456 (Synthetic Demo N = 1,500) ---
     gv_path = os.path.join(ds_synthetic, "SYNTHETIC_DEMO_VN_Teachers_N1500.csv")
     with open(gv_path, "r", encoding="utf-8-sig") as f:
         gv_rows = list(csv.reader(f))
@@ -148,7 +134,6 @@ def main():
         seed=cfg["classifier"]["seed"],
     )
 
-    # --- C. Tham khảo tính Alpha trên dữ liệu sinh viên ĐH Việt Nam thật (N = 789) ---
     vn_ref = {}
     ai_vn_path = os.path.join(ds_vietnam, "VN_OSF_d2v5r_AI_Acceptance_HE_Vietnam_GenZ_edu789.csv")
     if os.path.exists(ai_vn_path):

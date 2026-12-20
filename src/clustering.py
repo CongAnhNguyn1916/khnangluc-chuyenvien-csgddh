@@ -1,5 +1,3 @@
-"""Module phân cụm hồ sơ năng lực K-Means (Unsupervised Competency Profiling)."""
-
 import math
 from typing import Dict, List
 
@@ -13,7 +11,6 @@ def euclidean_dist(a: List[float], b: List[float]) -> float:
 def train_kmeans_profiles(
     features: List[List[float]], feature_names: List[str], k: int = 4, max_iter: int = 40
 ) -> Dict:
-    """Phân cụm hồ sơ năng lực thành K nhóm trình độ từ thấp đến cao."""
     n = len(features)
     if n == 0:
         raise ValueError("Dữ liệu đầu vào rỗng.")

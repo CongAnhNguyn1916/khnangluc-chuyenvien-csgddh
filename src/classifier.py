@@ -1,5 +1,3 @@
-"""Module huấn luyện, dự báo bậc năng lực và kiểm tra rò rỉ nhãn (Label Leakage Check)."""
-
 import math
 import random
 from typing import Dict, List
@@ -17,15 +15,10 @@ def softmax(logits: List[float]) -> List[float]:
 def detect_label_leakage(
     X: List[List[float]], y_labels: List[str], feature_names: List[str], corr_threshold: float = 0.85
 ) -> Dict:
-    """
-    Kiểm tra xem nhãn mục tiêu y_labels có bị rò rỉ trực tiếp từ tổ hợp tuyến tính /
-    trung bình của các đặc trưng đầu vào X hay không (tương quan r >= corr_threshold).
-    """
     classes = sorted(list(set(y_labels)))
     if len(classes) <= 1 or len(X) == 0:
         return {"leakage_detected": False, "corr_with_row_mean": 0.0, "max_feature_corr": 0.0}
 
-    # Mã hóa nhãn theo thứ tự tăng dần dựa trên điểm trung bình của đặc trưng để đo tương quan đơn điệu
     class_means = {}
     for c in classes:
         rows_c = [mean(X[i]) for i in range(len(X)) if y_labels[i] == c]
@@ -102,7 +95,6 @@ def train_and_evaluate_classifier(
     l2_reg: float = 0.001,
     seed: int = 2026,
 ) -> Dict:
-    """Huấn luyện và đánh giá chéo K-Fold Cross-Validation kèm kiểm tra rò rỉ nhãn."""
     leakage_audit = detect_label_leakage(X, y_labels, feature_names)
 
     classes = sorted(list(set(y_labels)))
@@ -156,7 +148,6 @@ def train_and_evaluate_classifier(
 
 
 def predict_competency_class(model_dict: Dict, features: List[float]) -> Dict:
-    """Dự báo bậc năng lực và xác suất cho một hồ sơ mới."""
     means = model_dict["scaler_mean"]
     stds = model_dict["scaler_std"]
     W = model_dict["weights"]

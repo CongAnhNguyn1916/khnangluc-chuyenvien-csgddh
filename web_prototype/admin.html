@@ -200,6 +200,7 @@
           <button type="button" class="nav-item active" onclick="switchSection('overview', this)">📊 Tổng quan & Heatmap</button>
           <button type="button" class="nav-item" onclick="switchSection('framework', this)">🌳 Khung 5 Nhóm – 21 Chỉ báo</button>
           <button type="button" class="nav-item" onclick="switchSection('staff', this)">🤖 Hồ sơ Cán bộ & AI IDP</button>
+          <button type="button" class="nav-item" onclick="switchSection('reviews', this)">📚 Duyệt Học tập (IDP)</button>
           <button type="button" class="nav-item" onclick="switchSection('accounts', this)">🔐 Quản lý Tài khoản</button>
         </nav>
       </div>
@@ -333,6 +334,22 @@
         </div>
       </section>
 
+      <section id="sec-reviews" class="section-view">
+        <div class="card">
+          <div class="card-header">
+            <h3>📚 Duyệt Minh chứng & Lộ trình Học tập Cá nhân (IDP 30–60–90 ngày)</h3>
+            <span class="badge badge-blue" id="adminReviewSummaryBadge">Đang tải...</span>
+          </div>
+          <div id="adminReviewToast" class="toast-ok" style="margin-bottom:10px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Học viên / Đơn vị</th><th>Nhóm & Mốc</th><th>Nhiệm vụ</th><th>Tiến độ & Minh chứng</th><th>Trạng thái duyệt</th><th>Thao tác</th></tr></thead>
+              <tbody id="adminReviewsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- MỤC 4: QUẢN LÝ CẤP TÀI KHOẢN -->
       <section id="sec-accounts" class="section-view">
         <div class="card">
@@ -403,6 +420,7 @@
         renderFrameworkTree();
         loadIssuedAccounts();
         loadLiveAnalytics();
+        loadAdminLearningPlans();
       } else {
         document.getElementById('loginView').style.display = 'flex';
         document.getElementById('appView').style.display = 'none';
@@ -660,6 +678,73 @@
         <button type="button" class="appeal-btn" onclick="submitAppeal('${st.id}')">📩 Đề nghị rà soát điểm / Gửi minh chứng (Lưu vào DB)</button>
         <div id="appealToast" class="toast-ok"></div>
       `;
+    }
+
+    function safeHttpUrl(url) {
+      const s = String(url || '').trim();
+      if (s.startsWith('https://') || s.startsWith('http://')) return s;
+      return '';
+    }
+
+    async function loadAdminLearningPlans() {
+      const res = await fetch('/api/admin/learning-plans');
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = data.items || [];
+      const sum = data.summary || { total: 0, completed: 0, approved: 0 };
+      const badge = document.getElementById('adminReviewSummaryBadge');
+      if (badge) badge.textContent = `Tổng: ${sum.total} • Hoàn thành: ${sum.completed} • Đã duyệt: ${sum.approved}`;
+      const tbody = document.getElementById('adminReviewsBody');
+      if (!tbody) return;
+      if (!items.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">Chưa có học viên nào tạo lộ trình 30–60–90 ngày.</td></tr>';
+        return;
+      }
+      const statusTxt = { pending: 'Chưa làm', in_progress: 'Đang làm', completed: 'Hoàn thành' };
+      const rvBadge = {
+        approved: '<span class="badge badge-green">Đã duyệt</span>',
+        needs_revision: '<span class="badge badge-amber">Cần bổ sung</span>',
+        unreviewed: '<span class="badge badge-blue">Chờ duyệt</span>'
+      };
+      tbody.innerHTML = items.map(it => {
+        const safeUrl = safeHttpUrl(it.evidence_url);
+        const evHtml = safeUrl
+          ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;">Mở minh chứng ↗</a>`
+          : '<span style="color:var(--muted);">Chưa đính kèm</span>';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(it.full_name || it.username)}</strong><br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(it.role_type || '')} • ${escapeHtml(it.unit || '')}</span></td>
+            <td><span class="badge badge-purple">${escapeHtml(it.domain_code)}</span><br/><span style="font-size:11px;">${escapeHtml(it.milestone_days)} ngày</span></td>
+            <td><strong>${escapeHtml(it.title)}</strong><br/><span style="font-size:11.5px;color:var(--muted);">${escapeHtml(it.micro_task)}</span></td>
+            <td><strong>${escapeHtml(statusTxt[it.status] || it.status)}</strong><br/>${evHtml}<br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(it.evidence_note || '')}</span></td>
+            <td>${rvBadge[it.review_status] || rvBadge.unreviewed}<br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(it.reviewer_note || '')}</span></td>
+            <td style="min-width:190px;">
+              <input id="rv-note-${it.id}" type="text" placeholder="Ghi chú duyệt..." value="${escapeHtml(it.reviewer_note || '')}" style="width:100%;padding:5px 7px;border:1px solid #cbd5e1;border-radius:6px;font-size:11.5px;margin-bottom:6px;" />
+              <div style="display:flex;gap:6px;">
+                <button type="button" onclick="reviewLearningPlan(${it.id}, 'approved')" style="flex:1;border:none;background:#059669;color:#fff;padding:5px 7px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">Duyệt</button>
+                <button type="button" onclick="reviewLearningPlan(${it.id}, 'needs_revision')" style="flex:1;border:none;background:#d97706;color:#fff;padding:5px 7px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">Bổ sung</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function reviewLearningPlan(itemId, reviewStatus) {
+      const noteEl = document.getElementById(`rv-note-${itemId}`);
+      const reviewer_note = noteEl ? noteEl.value.trim() : '';
+      const res = await fetch('/api/admin/learning-plans/review', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ item_id: itemId, review_status: reviewStatus, reviewer_note })
+      });
+      const toast = document.getElementById('adminReviewToast');
+      if (res.ok) {
+        if (toast) {
+          toast.textContent = `✅ Đã cập nhật trạng thái duyệt cho mục #${itemId}.`;
+          toast.style.display = 'block';
+        }
+        await loadAdminLearningPlans();
+      }
     }
 
     window.addEventListener('DOMContentLoaded', checkAdminSession);

@@ -1,5 +1,3 @@
-"""Unit tests cho các mô-đun v2: Delphi, AHP AIJ/Saaty, IRT/CAT và Criterion ML."""
-
 import os
 import sys
 import unittest
@@ -66,7 +64,6 @@ class TestV2Modules(unittest.TestCase):
         self.assertLessEqual(sim["se"], 0.36)
 
     def test_criterion_ridge_beats_dummy_and_permutation(self):
-        # Dữ liệu tuyến tính có nhiễu nhẹ: tín hiệu rõ rệt
         X = [[float(i), float(i % 5)] for i in range(1, 61)]
         y = [2.0 * row[0] - 0.5 * row[1] + (1 if i % 2 == 0 else -1) for i, row in enumerate(X)]
         res = k_fold_r2_and_permutation_test(X, y, n_splits=5, n_perm=30, l2=0.1, seed=42)

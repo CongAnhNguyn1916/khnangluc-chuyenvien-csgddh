@@ -1,0 +1,9 @@
+expert_id,round_no,indicator_code,relevance_score,clarity_score,comment
+EXP_01,1,GRP1_1,4,4,
+EXP_01,1,GRP1_2,4,3,
+EXP_01,1,GRP2_1,4,4,
+EXP_01,1,GRP3_6,4,4,
+EXP_02,1,GRP1_1,4,4,
+EXP_02,1,GRP1_2,3,4,
+EXP_02,1,GRP2_1,4,4,
+EXP_02,1,GRP3_6,4,4,

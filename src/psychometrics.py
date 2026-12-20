@@ -1,5 +1,3 @@
-"""Module thống kê tâm trắc học: Cronbach's Alpha, CITC và Alpha-if-deleted."""
-
 import math
 from dataclasses import dataclass
 from typing import List, Optional
@@ -7,7 +5,6 @@ from typing import List, Optional
 
 @dataclass
 class ItemReliabilityStat:
-    """Chỉ số độ tin cậy của từng biến quan sát."""
 
     item_name: str
     mean: float
@@ -18,7 +15,6 @@ class ItemReliabilityStat:
 
 @dataclass
 class ScaleReliabilityReport:
-    """Báo cáo độ tin cậy tổng hợp của một thang đo."""
 
     scale_name: str
     n_samples: int
@@ -59,7 +55,6 @@ def pearson_corr(x: List[float], y: List[float]) -> float:
 
 
 def compute_cronbach_alpha(matrix: List[List[float]]) -> float:
-    """Tính hệ số Cronbach's Alpha cho ma trận (N mẫu x K biến)."""
     n = len(matrix)
     k = len(matrix[0]) if n > 0 else 0
     if n <= 1 or k <= 1:
@@ -75,7 +70,6 @@ def compute_cronbach_alpha(matrix: List[List[float]]) -> float:
 def evaluate_scale_reliability(
     scale_name: str, item_names: List[str], matrix: List[List[float]]
 ) -> ScaleReliabilityReport:
-    """Đánh giá đầy đủ độ tin cậy của thang đo gồm Cronbach's Alpha và CITC."""
     n = len(matrix)
     k = len(item_names)
     alpha = compute_cronbach_alpha(matrix)

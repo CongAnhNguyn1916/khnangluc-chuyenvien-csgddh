@@ -1,13 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Web Server & REST API nhẹ (Zero-Dependency) phục vụ 2 Cổng Đăng nhập & 2 Kho Tài khoản Tách biệt:
-  - /         : Trang chọn cổng
-  - /admin    : Cổng Quản trị Phòng Đào tạo / TCCB (kho storage/admin_portal.db)
-  - /hocvien  : Cổng Tự đánh giá Giáo viên / Học sinh / Chuyên viên (kho storage/learner_portal.db)
-Chạy lệnh: python3 app/server.py (Mặc định mở tại http://localhost:8080)
-"""
-
 import json
 import os
 import sys
@@ -22,6 +12,16 @@ if PROJ_ROOT not in sys.path:
     sys.path.insert(0, PROJ_ROOT)
 
 from app.auth_store import DualPortalStore
+from app.routes import (
+    build_health_payload,
+    handle_admin_list_learning_plans,
+    handle_admin_review_learning_plan,
+    handle_generate_learning_plan,
+    handle_get_learning_plan,
+    handle_get_sjt,
+    handle_submit_sjt,
+    handle_update_learning_plan,
+)
 from src.advisor import advise_he_staff, advise_semester_trend, advise_teacher_or_student
 from src.classifier import predict_competency_class
 
@@ -85,7 +85,10 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-        if path in ("/", "/index.html"):
+        if path == "/healthz":
+            status, payload = build_health_payload(STORE)
+            self._send_json(payload, status=status)
+        elif path in ("/", "/index.html"):
             self._send_html(HOME_PATH)
         elif path in ("/admin", "/admin/"):
             self._send_html(ADMIN_PATH)
@@ -124,6 +127,10 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                 analytics = STORE.get_live_unit_analytics(min_group_size=5)
                 analytics["appeals"] = STORE.list_appeals(limit=20)
                 self._send_json(analytics)
+        elif path == "/api/admin/learning-plans":
+            user = STORE.get_user_by_token("admin", self._get_cookie("admin_session"))
+            status, payload = handle_admin_list_learning_plans(STORE, user)
+            self._send_json(payload, status=status)
         elif path == "/api/learner/me":
             user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
             if not user:
@@ -146,6 +153,14 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                     "trend_advice": trend_advice,
                     "vault_integrity": STORE.verify_learner_vault_integrity(user["id"]),
                 })
+        elif path == "/api/learner/learning-plan":
+            user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
+            status, payload = handle_get_learning_plan(STORE, user)
+            self._send_json(payload, status=status)
+        elif path == "/api/learner/sjt":
+            user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
+            status, payload = handle_get_sjt(STORE, user)
+            self._send_json(payload, status=status)
         else:
             self._send_json({"error": "Not found"}, status=404)
 
@@ -194,6 +209,10 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": "Unauthorized"}, status=401)
                 return
             self._send_json({"backup": STORE.create_safe_backup()}, status=201)
+        elif path == "/api/admin/learning-plans/review":
+            user = STORE.get_user_by_token("admin", self._get_cookie("admin_session"))
+            status, payload = handle_admin_review_learning_plan(STORE, user, data)
+            self._send_json(payload, status=status)
         elif path == "/api/learner/login":
             auth = STORE.authenticate("learner", data.get("username", ""), data.get("password", ""))
             if not auth:
@@ -241,6 +260,18 @@ class CompetencyAppHandler(BaseHTTPRequestHandler):
                 "trend_advice": trend_advice,
                 "vault_integrity": STORE.verify_learner_vault_integrity(user["id"]),
             }, status=201)
+        elif path == "/api/learner/learning-plan/generate":
+            user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
+            status, payload = handle_generate_learning_plan(STORE, user, data)
+            self._send_json(payload, status=status)
+        elif path == "/api/learner/learning-plan/update":
+            user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
+            status, payload = handle_update_learning_plan(STORE, user, data)
+            self._send_json(payload, status=status)
+        elif path == "/api/learner/sjt/submit":
+            user = STORE.get_user_by_token("learner", self._get_cookie("learner_session"))
+            status, payload = handle_submit_sjt(STORE, user, data)
+            self._send_json(payload, status=status)
         elif path == "/api/predict":
             model = load_model()
             role = data.get("role", "he_admin")

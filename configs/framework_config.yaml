@@ -1,5 +1,3 @@
-# Cấu hình Trung tâm Dự án Khung Năng lực Chuyên viên Hành chính CSGD ĐH
-# Lưu ý: Các bộ dữ liệu trong 03_synthetic_demo_datasets chỉ dùng để minh họa pipeline & giao diện, KHÔNG phải dữ liệu khảo sát thật.
 project:
   name: "Xây dựng khung năng lực cho chuyên viên hành chính tại CSGD ĐH"
   owner: "CongAnhNguyn1916 (CongAnhNguyen1916)"
@@ -15,15 +13,12 @@ paths:
   report_output: "report/evaluation_report.md"
 
 ahp:
-  # Đồng bộ 100% tên biến với cột dữ liệu trong SYNTHETIC_DEMO_HE_Admin_N1200.csv
   criteria:
     - "Mean_GRP1_Admin_Expertise"
     - "Mean_GRP2_Professional_Skills"
     - "Mean_GRP3_Digital_Competence"
     - "Mean_GRP4_Core_Soft_Skills"
     - "Mean_GRP5_Ethics_Attitude"
-  # Ma trận so sánh cặp tuân thủ nghiêm ngặt thang đo Saaty 1-9 (1, 2, 3 và nghịch đảo 1/2=0.5, 1/3=0.3333)
-  # Giá trị minh họa cấu trúc AHP (chưa phải dữ liệu chuyên gia thật)
   pairwise_matrix:
     - [1.0,    0.5,    1.0,    2.0,    2.0]
     - [2.0,    1.0,    1.0,    2.0,    3.0]

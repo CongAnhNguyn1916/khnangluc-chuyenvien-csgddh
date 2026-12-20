@@ -1,5 +1,3 @@
-"""Module kiểm định giá trị tiêu chí ngoài (Criterion Validity) bằng hồi quy Ridge, baseline và hoán vị."""
-
 import random
 from typing import Dict, List, Tuple
 
@@ -7,7 +5,6 @@ from src.psychometrics import mean, std_dev
 
 
 def _solve_linear_system(A: List[List[float]], b: List[float]) -> List[float]:
-    """Giải hệ phương trình tuyến tính Ax = b bằng khử Gauss có chọn trụ."""
     n = len(b)
     M = [A[i][:] + [b[i]] for i in range(n)]
     for col in range(n):
@@ -27,7 +24,6 @@ def _solve_linear_system(A: List[List[float]], b: List[float]) -> List[float]:
 
 
 def fit_ridge_regression(X: List[List[float]], y: List[float], l2: float = 1.0) -> Dict:
-    """Huấn luyện hồi quy Ridge chuẩn hóa trên tập X, y."""
     n = len(X)
     d = len(X[0])
     means = [mean([X[i][j] for i in range(n)]) for j in range(d)]
@@ -108,9 +104,6 @@ def k_fold_r2_and_permutation_test(
     l2: float = 1.0,
     seed: int = 42,
 ) -> Dict:
-    """
-    So sánh mô hình Ridge với Dummy baseline qua K-Fold CV và kiểm định hoán vị (Permutation Test).
-    """
     obs_r2, dummy_r2 = _cv_r2(X, y, n_splits=n_splits, l2=l2, seed=seed)
     rng = random.Random(seed)
     exceed = 0

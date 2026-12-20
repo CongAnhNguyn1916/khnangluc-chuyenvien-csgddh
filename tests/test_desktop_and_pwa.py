@@ -1,5 +1,3 @@
-"""Unit tests cho Desktop App launcher và các endpoint PWA."""
-
 import json
 import os
 import sys

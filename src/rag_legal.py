@@ -1,5 +1,3 @@
-"""Module Quản lý Vòng đời Tri thức Pháp quy & Truy hồi có Trích dẫn (Legal RAG v3)."""
-
 import hashlib
 import math
 import re
@@ -18,7 +16,7 @@ class LegalDocument:
     issuer: str
     issue_date: str
     effective_date: str
-    status: str  # "active", "amended", "repealed"
+    status: str
     clause_id: str
     content: str
     expiry_date: Optional[str] = None
@@ -30,7 +28,6 @@ class LegalDocument:
 
 
 class LegalKnowledgeBase:
-    """Kho tri thức pháp quy: lọc văn bản hết hiệu lực, truy hồi BM25 nhẹ và từ chối khi thiếu căn cứ."""
 
     def __init__(self, docs: Optional[List[LegalDocument]] = None):
         self.docs: List[LegalDocument] = docs[:] if docs else []
@@ -67,7 +64,6 @@ class LegalKnowledgeBase:
                 "citations": [],
             }
 
-        # Tính IDF đơn giản trên tập văn bản còn hiệu lực
         n_docs = len(pool)
         doc_tokens = [set(_tokenize(f"{d.title} {d.clause_id} {d.content}")) for d in pool]
         scored = []

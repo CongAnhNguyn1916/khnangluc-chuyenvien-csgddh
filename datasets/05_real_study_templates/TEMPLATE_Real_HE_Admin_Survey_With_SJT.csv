@@ -1,0 +1,3 @@
+respondent_id,university_code,unit,tenure_group,oecd_tier,gender,GRP1_1,GRP1_2,GRP2_1,GRP2_2,GRP3_1,GRP3_2,GRP4_1,GRP4_2,GRP5_1,GRP5_2,SJT_Score_Independent,Annual_Perf_Rating
+REAL_001,UNI_A,Phòng Đào tạo,3-5 năm,Chuyên viên,Nam,4,4,3,4,4,3,4,3,4,4,3.8,4
+REAL_002,UNI_A,Phòng Tổ chức - Cán bộ,6-10 năm,Chuyên viên chính,Nữ,3,4,4,4,3,3,3,4,4,4,4.1,4
